@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>What's the vibe, The Founder? — Timmy AI</title>
+  <meta name="description" content="Timmy AI — Expert Advisor Terbaik di Dunia untuk The Founder dengan dukungan Brain Knowledge Base Firestore.">
+
+  <!-- Google Fonts: Manrope, DM Sans, Roboto Mono (Identical to /founder theme) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Marked Markdown & Highlight.js -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+  <!-- Custom Stylesheet matching /founder design system -->
+  <link rel="stylesheet" href="/tenants/founder/assets/chat.css?v=3.5">
+</head>
+<body class="initial-hero">
+
+  <!-- Subtle Acid/Emerald Ambient Glow Backdrop -->
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- App Layout Shell -->
+  <div class="app-layout">
+
+    <!-- Unified Site Header matching /founder -->
+    <header class="site-header">
+      <nav class="nav container" aria-label="Primary">
+        <a class="brand" data-route="/" href="/founder">
+          <strong>TIMMY AI</strong>
+          <span>Expert Advisor • Timmy AI</span>
+        </a>
+
+        <button class="menu-toggle" id="chat-menu-toggle" aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+
+        <div class="nav-links">
+          <a data-route="/robots" href="/founder/robots">Robot Arsenal</a>
+          <a data-route="/portal" href="/founder/portal">Client Portal</a>
+          <a data-route="/performance" href="/founder/performance">Performance</a>
+          <a data-route="/research" href="/founder/research">Research</a>
+          <a data-route="/terminal" href="/founder/terminal">Terminal MT5</a>
+          <a data-route="/about" href="/founder/about">About</a>
+          <button id="open-brain-btn" class="nav-tool-btn" type="button" title="Kelola Dokumen Brain Firestore">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2a4.5 4.5 0 0 0-4.5 4.5c0 1.08.38 2.08 1.02 2.85A4.48 4.48 0 0 0 7 12c0 1.5.74 2.83 1.88 3.65A4.5 4.5 0 0 0 12 22a4.5 4.5 0 0 0 3.12-6.35A4.5 4.5 0 0 0 17 12a4.48 4.48 0 0 0-1.52-2.65A4.5 4.5 0 0 0 12 2z"/>
+            </svg>
+            <span>Brain</span>
+            <span class="brain-badge" id="brain-count-badge">0</span>
+          </button>
+          <button id="new-chat-btn" class="nav-tool-btn" type="button" title="Mulai Percakapan Baru">
+            <span>+ Reset</span>
+          </button>
+          <a class="nav-cta" data-route="/chat" href="/founder/chat" aria-current="page">Terminal</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="main-container">
+
+      <!-- HERO SECTION (Identical Systematic Theme) -->
+      <section class="hero-section" id="hero-section">
+        <div class="hero-content">
+          <div class="eyebrow">AI / 01 • Systematic Expert Advisor</div>
+          <h1 class="hero-heading">What's the vibe, <em>The Founder?</em></h1>
+          <p class="hero-subtext">Timmy AI siap menganalisis struktur pasar, validasi strategi trading, dan manajemen risiko Anda.</p>
+
+          <!-- Prompt Suggestions matching /founder topics -->
+          <div class="prompt-grid">
+            <button type="button" class="prompt-card" data-prompt="Bagaimana cara menganalisis market regime saat ini dan mengonfirmasinya?">
+              <span class="prompt-no">01 / MARKET</span>
+              <strong>Market regime analysis</strong>
+              <small>Structure, liquidity &amp; context &rarr;</small>
+            </button>
+            <button type="button" class="prompt-card" data-prompt="Bagaimana proses validasi strategi trading agar robust dan tidak overfit?">
+              <span class="prompt-no">02 / STRATEGY</span>
+              <strong>Strategy validation</strong>
+              <small>Hypothesis, backtest &amp; walk-forward &rarr;</small>
+            </button>
+            <button type="button" class="prompt-card" data-prompt="Jelaskan arsitektur Expert Advisor yang tangguh dan siap produksi.">
+              <span class="prompt-no">03 / ROBOT</span>
+              <strong>Expert Advisor design</strong>
+              <small>Signals, execution &amp; error handling &rarr;</small>
+            </button>
+            <button type="button" class="prompt-card" data-prompt="Rancang framework manajemen risiko dan drawdown limit yang ketat.">
+              <span class="prompt-no">04 / RISK</span>
+              <strong>Risk &amp; capital control</strong>
+              <small>Sizing, exposure &amp; max DD limit &rarr;</small>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MESSAGES CONVERSATION AREA (1040px Wide Natural Flow) -->
+      <section class="chat-viewport" id="chat-viewport" style="display: none;">
+        <div class="messages-container" id="messages-container">
+          <!-- Live conversation messages stream here -->
+        </div>
+
+        <!-- Stream Indicator -->
+        <div class="stream-indicator" id="stream-indicator" style="display: none;">
+          <div class="stream-indicator-content">
+            <span class="pulse-indicator"></span>
+            <span id="stream-text">Timmy AI reasoning through the system...</span>
+            <button id="stop-stream-btn" class="stop-btn" type="button" title="Hentikan Streaming (Esc)">Stop</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- FLOATING PILL CHAT BAR -->
+      <div class="pill-wrapper" id="pill-wrapper">
+        <form id="chat-form" class="pill-form">
+          <div class="pill-bar">
+            <!-- Left Action / Plus Button -->
+            <button type="button" id="pill-plus-btn" class="pill-btn pill-btn-plus" title="Menu Cepat &amp; Upload Brain">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+
+            <!-- Dynamic Multiline Textarea (Enter = Newline, Ctrl+Enter / Send = Submit) -->
+            <textarea
+              id="prompt-input"
+              class="pill-input pill-textarea"
+              placeholder="Ask Timmy anything about markets or systems..."
+              rows="1"
+              autocomplete="off"
+              spellcheck="false"
+            ></textarea>
+
+            <!-- Model Dropdown Pill -->
+            <div class="model-dropdown-container">
+              <button type="button" id="model-pill-btn" class="model-pill-btn" title="Pilih Model AI">
+                <span id="current-model-name">DeepSeek</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              
+              <!-- Model Options Popup Menu -->
+              <div class="model-menu" id="model-menu" style="display: none;">
+                <div class="model-menu-title">MODEL SELECTION</div>
+                <button type="button" class="model-menu-item active" data-model="deepseek-chat" data-short="DeepSeek">
+                  <span class="model-item-title">DeepSeek V3 / Chat</span>
+                  <span class="model-item-sub">Fast Systematic Inference</span>
+                </button>
+                <button type="button" class="model-menu-item" data-model="deepseek-reasoner" data-short="Reasoner">
+                  <span class="model-item-title">DeepSeek R1 / Reasoner</span>
+                  <span class="model-item-sub">Deep Mathematical Reasoning</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Voice / Microphone Input Button -->
+            <button type="button" id="mic-btn" class="pill-btn pill-btn-mic" title="Bicara dengan Suara (Speech Recognition)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="23"></line>
+                <line x1="8" y1="23" x2="16" y2="23"></line>
+              </svg>
+            </button>
+
+            <!-- Send Button (Acid Lime Primary Style) -->
+            <button type="submit" id="send-btn" class="pill-btn pill-btn-send" title="Kirim Pesan (Ctrl+Enter)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- QUICK ACTION DROPDOWN (Triggered by + button) -->
+  <div class="plus-popup-menu" id="plus-popup-menu" style="display: none;">
+    <button type="button" class="plus-menu-item" id="menu-upload-brain">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="17 8 12 3 7 8"></polyline>
+        <line x1="12" y1="3" x2="12" y2="15"></line>
+      </svg>
+      <div>
+        <div class="menu-item-text">Upload Brain Dokumen</div>
+        <div class="menu-item-sub">Simpan PDF, TXT, MD ke founder_brain</div>
+      </div>
+    </button>
+    <button type="button" class="plus-menu-item" id="menu-view-brain">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+        <line x1="3" y1="9" x2="21" y2="9"></line>
+        <line x1="9" y1="21" x2="9" y2="9"></line>
+      </svg>
+      <div>
+        <div class="menu-item-text">Bank Pengetahuan</div>
+        <div class="menu-item-sub">Lihat daftar memori Firestore aktif</div>
+      </div>
+    </button>
+  </div>
+
+  <!-- BRAIN MANAGEMENT MODAL -->
+  <div class="modal-overlay" id="brain-modal" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <div class="modal-icon">🧠</div>
+          <div>
+            <h2 class="modal-title">The Founder Knowledge Base</h2>
+            <p class="modal-sub">Isolated Firestore Collection: <code>founder_brain</code></p>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" id="close-brain-modal" aria-label="Tutup">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Admin Token Settings Row -->
+        <div class="token-settings-row">
+          <input type="password" id="admin-token-input" class="admin-token-field" placeholder="Admin Token (opsional bila diproteksi)">
+          <button type="button" id="save-token-btn" class="token-save-btn">Simpan</button>
+        </div>
+
+        <!-- Upload Dropzone Area -->
+        <div class="dropzone-box" id="dropzone-box">
+          <input type="file" id="brain-file-input" accept=".pdf,.txt,.md,.json,.mq5,.mq4" style="display: none;">
+          <div class="dropzone-content">
+            <div class="upload-cloud-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </div>
+            <div class="dropzone-title">Upload Dokumen / Kode EA</div>
+            <div class="dropzone-hints">PDF, TXT, Markdown, JSON, atau MQL5 (.mq5) hingga 15MB</div>
+          </div>
+        </div>
+
+        <!-- Direct Notes Input -->
+        <div class="manual-input-toggle">
+          <button type="button" id="toggle-manual-note-btn" class="toggle-btn">
+            <span>+ Tulis Catatan Pengetahuan Manual</span>
+          </button>
+        </div>
+        <div class="manual-input-box" id="manual-note-container" style="display: none;">
+          <input type="text" id="manual-title-input" class="manual-title" placeholder="Judul topik pengetahuan...">
+          <textarea id="manual-text-input" class="manual-textarea" rows="4" placeholder="Tulis konteks strategi atau referensi sistem trading..."></textarea>
+          <button type="button" id="save-manual-note-btn" class="btn-save-note">Simpan ke Brain</button>
+        </div>
+
+        <!-- Upload Progress Indicator -->
+        <div class="upload-progress-card" id="upload-progress-card" style="display: none;">
+          <div class="progress-info">
+            <span id="upload-filename">filename.pdf</span>
+            <span id="upload-status-text">Memproses &amp; menyimpan vektor...</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progress-bar-fill"></div>
+          </div>
+        </div>
+
+        <!-- Stored Brain Documents -->
+        <div class="brain-list-section">
+          <div class="section-title-row">
+            <h3>Memori Sistem Aktif (<span id="stored-docs-count">0</span>)</h3>
+            <button type="button" id="refresh-brain-btn" class="btn-refresh" title="Muat Ulang">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <polyline points="1 20 1 14 7 14"></polyline>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+              </svg>
+              <span>Refresh</span>
+            </button>
+          </div>
+
+          <div class="brain-items-list" id="brain-items-list">
+            <div class="empty-brain-state" id="empty-brain-state">
+              Belum ada dokumen. Unggah dokumen untuk grounding memori Timmy AI.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="modal-done-btn" id="done-brain-btn">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- FLOATING QUICK ACCESS DOCK PILL -->
+  <a class="floating-arsenal-pill" data-route="/robots" href="/founder/robots" title="Explore Robot Arsenal & Import EA">
+    <span class="pulse-live"></span>
+    <div class="f-pill-text">
+      <strong>Robot Arsenal</strong>
+      <small>04 Active EAs &bull; Import .mq5</small>
+    </div>
+    <span class="f-pill-arrow">&rarr;</span>
+  </a>
+
+  <!-- Custom App Script for The Founder Chat -->
+  <script src="/tenants/founder/assets/chat.js?v=3.0" defer></script>
+</body>
+</html>

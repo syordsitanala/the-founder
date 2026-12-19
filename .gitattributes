@@ -1,0 +1,23 @@
+# Text files are stored and checked out with LF on every platform.
+# The strategy registry and the Phase 5 canary pin SHA-256 hashes of the
+# strategy sources (src/strategies/**); a CRLF checkout, which Windows gives by
+# default (core.autocrlf=true), changes those hashes and the canary refuses the
+# strategy. Keep this file.
+* text=auto eol=lf
+
+# Windows-native files keep CRLF in the working tree (still LF in the repo).
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.mq5 text eol=crlf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.ogg binary
+*.mp3 binary
+*.pdf binary
+*.zip binary

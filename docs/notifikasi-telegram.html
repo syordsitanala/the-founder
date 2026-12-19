@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Kapan Notifikasi Telegram Muncul</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 16mm 16mm; }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+    color: #23282e;
+    font-size: 10.5pt;
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  h1 {
+    font-size: 21pt;
+    line-height: 1.2;
+    margin: 0 0 4px 0;
+    letter-spacing: -0.4px;
+  }
+
+  .sub {
+    color: #6b7280;
+    font-size: 10pt;
+    margin: 0 0 22px 0;
+  }
+
+  h2 {
+    font-size: 13pt;
+    margin: 26px 0 8px 0;
+    padding-bottom: 5px;
+    border-bottom: 1.5px solid #e3e6ea;
+    letter-spacing: -0.2px;
+  }
+
+  h3 {
+    font-size: 11pt;
+    margin: 16px 0 6px 0;
+  }
+
+  p { margin: 0 0 10px 0; }
+
+  ul, ol { margin: 0 0 10px 0; padding-left: 20px; }
+  li { margin-bottom: 5px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 14px 0;
+    font-size: 9.5pt;
+  }
+
+  th {
+    text-align: left;
+    background: #f3f5f7;
+    padding: 7px 9px;
+    border-bottom: 1.5px solid #d9dee3;
+    font-weight: 600;
+  }
+
+  td {
+    padding: 7px 9px;
+    border-bottom: 1px solid #ebeef1;
+    vertical-align: top;
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  .lead {
+    background: #f7f9fb;
+    border-left: 3px solid #1f6feb;
+    padding: 12px 15px;
+    margin: 0 0 20px 0;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .note {
+    background: #fff8e6;
+    border-left: 3px solid #d98f00;
+    padding: 11px 15px;
+    margin: 12px 0;
+    border-radius: 0 4px 4px 0;
+    font-size: 9.8pt;
+  }
+
+  .note b { color: #8a5a00; }
+
+  .card {
+    background: #11161c;
+    color: #e7edf3;
+    border-radius: 7px;
+    padding: 15px 17px;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 9pt;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    margin: 10px 0 6px 0;
+  }
+
+  .card .buy { color: #4ade80; font-weight: bold; }
+  .card .dim { color: #9aa7b4; font-style: italic; }
+  .card .num { color: #fbbf24; }
+  .card .rule { color: #3a4450; }
+
+  .caption { color: #6b7280; font-size: 8.8pt; margin: 0 0 14px 0; }
+
+  code {
+    background: #f1f3f5;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 9pt;
+  }
+
+  .ya { color: #15803d; font-weight: 600; }
+  .tidak { color: #b91c1c; font-weight: 600; }
+
+  .foot {
+    margin-top: 26px;
+    padding-top: 12px;
+    border-top: 1.5px solid #e3e6ea;
+    color: #6b7280;
+    font-size: 9pt;
+  }
+
+  .pagebreak { page-break-before: always; }
+
+  /* Jangan patahkan satuan yang hanya masuk akal kalau utuh: tabel aturan,
+     kartu contoh, dan kotak catatan. Judul ikut turun bersama isinya. */
+  table, .card, .note, .lead, .foot { page-break-inside: avoid; }
+  h2, h3 { page-break-after: avoid; }
+</style>
+</head>
+<body>
+
+<h1>Kapan Notifikasi Telegram Muncul</h1>
+<p class="sub">Panduan untuk anggota grup sinyal XAUUSD &middot; The Founder Quant &middot; 16 Oktober 2026</p>
+
+<div class="lead">
+  <b>Ringkasnya:</b> grup ini sengaja sepi. Sistem memeriksa pasar <b>setiap 15 menit</b>,
+  tapi hanya mengirim pesan ketika tiga timeframe pantauan sepakat ke arah yang sama.
+  Pemeriksaan tanpa kesepakatan menghasilkan <b>nol pesan</b> — bukan karena sistem mati, tapi
+  karena memang tidak ada yang layak dieksekusi. Hari biasa bisa lewat tanpa satu pun
+  sinyal, dan itu normal.
+</div>
+
+<h2>1. Kapan sistem memeriksa pasar</h2>
+
+<table>
+  <tr><th style="width:38%">Hal</th><th>Aturannya</th></tr>
+  <tr><td>Hari</td><td>Senin sampai Jumat. Sabtu dan Minggu tidak diperiksa sama sekali (pasar tutup).</td></tr>
+  <tr><td>Jam</td><td>07:00 sampai 23:00 WIB.</td></tr>
+  <tr><td>Jarak pemeriksaan</td><td>Setiap 15 menit — pada <code>:00</code>, <code>:15</code>, <code>:30</code>, dan <code>:45</code>. Totalnya 68 pemeriksaan per hari kerja.</td></tr>
+  <tr><td>Menit pengiriman</td><td>Empat menit pertama tiap slot. Pesan biasanya ber-timestamp seperti <code>14:00</code>, <code>14:16</code>, <code>14:31</code>.</td></tr>
+  <tr><td>Di luar jam itu</td><td>Tidak ada pemeriksaan dan tidak akan ada pesan.</td></tr>
+</table>
+
+<p>
+  Pemeriksaan tidak sama dengan pengiriman. Dari 68 pemeriksaan sehari, yang lolos
+  sampai jadi pesan bisa nol, bisa satu, jarang lebih dari dua.
+</p>
+
+<div class="note">
+  <b>Kenapa 15 menit, bukan setiap detik?</b> Penilaian hanya dihitung dari lilin
+  harga yang <b>sudah tutup</b>. Lilin yang sedang berjalan angkanya masih berubah
+  sampai ia tutup — sebuah timeframe bisa tampak memenuhi syarat di menit ke-7 lalu
+  gagal di menit ke-15. Menembak di tengah lilin berarti mengirim sinyal yang bisa
+  batal beberapa menit kemudian, padahal pesannya sudah telanjur Anda terima.
+  Lilin tercepat yang dipantau berdurasi 15 menit, jadi 15 menit adalah secepat-cepatnya
+  informasi baru benar-benar ada. Harga entry-nya sendiri tetap harga saat itu juga.
+</div>
+
+<h2>2. Tiga syarat sebuah sinyal boleh dikirim</h2>
+
+<p>Ketiganya harus terpenuhi sekaligus. Satu saja gagal, jam itu lewat tanpa pesan.</p>
+
+<table>
+  <tr><th style="width:26%">Syarat</th><th>Penjelasan</th></tr>
+  <tr>
+    <td><b>Konfirmasi penuh</b></td>
+    <td>Tiga timeframe pantauan (jangka pendek, menengah, dan panjang) harus
+        sama-sama cukup kuat ke arah yang sama — semuanya condong beli, atau
+        semuanya condong jual. Dua setuju dan satu ragu <b>tidak cukup</b>.</td>
+  </tr>
+  <tr>
+    <td><b>Data lengkap</b></td>
+    <td>Semua data harga harus berhasil ditarik dari terminal broker. Satu timeframe
+        gagal ditarik membatalkan pengiriman — sistem tidak menebak angka yang hilang.</td>
+  </tr>
+  <tr>
+    <td><b>Bukan pengulangan</b></td>
+    <td>Satu setup hanya dikirim satu kali. Selama setup sebelumnya masih berjalan,
+        tidak ada pesan susulan untuk setup yang sama.</td>
+  </tr>
+  <tr>
+    <td><b>Bukan jam berita</b></td>
+    <td>Bila ada rilis data ekonomi berdampak tinggi dalam <b>15 menit sebelum
+        atau sesudah</b> pemeriksaan, sinyal ditahan. Saat itu harga bergerak karena
+        berita, bukan karena struktur — dan spread melebar.</td>
+  </tr>
+</table>
+
+<div class="note">
+  <b>Kenapa harus ketiganya?</b> Sinyal yang cuma didukung sebagian timeframe adalah
+  sinyal yang kami sendiri tidak yakini. Lebih baik melewatkan peluang daripada
+  mengirim sesuatu yang tidak kami percayai.
+</div>
+
+<h2>3. Kapan sinyal berikutnya boleh muncul</h2>
+
+<p>Setelah satu sinyal keluar, pesan baru hanya dikirim bila terjadi salah satu dari ini:</p>
+
+<ul>
+  <li><b>Arah berbalik</b> — sebelumnya BUY, lalu seluruh timeframe berbalik ke SELL
+      (atau sebaliknya). Ini selalu dikirim, bahkan bila setup lama belum selesai.</li>
+  <li><b>Setup lama sudah selesai</b> — harga sudah menyentuh stop loss, atau sudah
+      mencapai target terakhir. Begitu setup tuntas, jalan terbuka untuk sinyal berikutnya.</li>
+</ul>
+
+<p>
+  Selama setup masih berjalan dan arah tidak berubah, grup akan diam. Diamnya sistem
+  di situ berarti <i>"posisi yang tadi masih berlaku"</i> — bukan berarti ada yang rusak.
+</p>
+
+<div class="pagebreak"></div>
+
+<h2>4. Bentuk pesan yang akan Anda terima</h2>
+
+<div class="card"><span class="buy">🟢 SINYAL BUY • XAUUSD</span>
+<span class="dim">Terkonfirmasi di seluruh timeframe pantauan</span>
+<span class="rule">━━━━━━━━━━━━━━━━━━━━</span>
+🕐 Jumat, 16 Oktober 2026 &middot; 14:00 WIB
+💰 Harga saat ini: <span class="num">4185.07</span>
+
+📍 <b>Entry</b>  <span class="num">4185.07</span>
+🛡 <b>Stop Loss</b>  <span class="num">4172.40</span>  <span class="dim">(risiko $12.67)</span>
+
+🎯 <b>TP1</b>  <span class="num">4197.74</span>  <span class="dim">(1:1)</span>
+🎯 <b>TP2</b>  <span class="num">4210.41</span>  <span class="dim">(1:2)</span>
+🎯 <b>TP3</b>  <span class="num">4223.08</span>  <span class="dim">(1:3)</span>
+<span class="rule">━━━━━━━━━━━━━━━━━━━━</span>
+🔐 <b>Breakeven</b>
+Saat harga menyentuh <span class="num">4197.74</span>, geser stop loss ke <span class="num">4185.07</span>.
+Mulai titik itu posisi tidak lagi bisa rugi.
+
+📈 <b>Trailing profit</b>
+Setelah <span class="num">4210.41</span>, ikuti harga dengan jarak <span class="num">$12.67</span>.
+<span class="rule">━━━━━━━━━━━━━━━━━━━━</span>
+⚠️ Setup batal bila harga menembus <span class="num">4172.40</span>.
+<span class="dim">Bukan nasihat keuangan. Risiko ditanggung masing-masing.</span></div>
+<p class="caption">Contoh tampilan — angkanya ilustrasi, bukan sinyal yang pernah dikirim.</p>
+
+<h3>Arti tiap baris</h3>
+
+<table>
+  <tr><th style="width:26%">Baris</th><th>Artinya</th></tr>
+  <tr><td><b>Entry</b></td><td>Harga masuk yang direncanakan.</td></tr>
+  <tr><td><b>Stop Loss</b></td><td>Batas kerugian. Angka dalam kurung adalah jarak harga dari entry ke stop.</td></tr>
+  <tr><td><b>TP1 / TP2 / TP3</b></td><td>Tiga target bertingkat. Rasio di sebelahnya membandingkan potensi untung terhadap risiko yang diambil.</td></tr>
+  <tr><td><b>Breakeven</b></td><td>Titik di mana stop loss digeser ke harga entry. Setelah itu, posisi paling buruk berakhir impas.</td></tr>
+  <tr><td><b>Trailing profit</b></td><td>Setelah target kedua, stop mengikuti harga dengan jarak tetap supaya keuntungan terkunci bertahap.</td></tr>
+  <tr><td><b>Setup batal</b></td><td>Harga yang membatalkan rencana sepenuhnya.</td></tr>
+</table>
+
+<p>
+  Entry, stop loss, dan seluruh target dihitung mesin dari struktur harga dan volatilitas
+  nyata. Tidak ada level yang dikarang.
+</p>
+
+<h2>5. Yang tidak akan Anda terima</h2>
+
+<table>
+  <tr><th style="width:38%">Hal</th><th>Status</th></tr>
+  <tr><td>Laporan analisa berkala</td><td class="tidak">Tidak dikirim</td></tr>
+  <tr><td>Nama indikator dan skor perhitungan</td><td class="tidak">Tidak dikirim</td></tr>
+  <tr><td>Rincian per timeframe</td><td class="tidak">Tidak dikirim</td></tr>
+  <tr><td>Sinyal pada Sabtu &amp; Minggu</td><td class="tidak">Tidak ada</td></tr>
+  <tr><td>Sinyal di luar 07:00–23:00 WIB</td><td class="tidak">Tidak ada</td></tr>
+  <tr><td>Pesan "tidak ada sinyal jam ini"</td><td class="tidak">Tidak dikirim</td></tr>
+</table>
+
+<p>
+  Cara perhitungannya memang tidak disiarkan — itu dapur kami. Yang dikirim adalah
+  yang perlu Anda eksekusi, bukan cara kami sampai ke sana.
+</p>
+
+<h2>6. Contoh nyata: kenapa hari ini sepi</h2>
+
+<p>Empat pemeriksaan sore pada Jumat, 16 Oktober 2026, dan alasan masing-masing tidak lolos:</p>
+
+<table>
+  <tr><th style="width:16%">Jam WIB</th><th style="width:30%">Kesepakatan timeframe</th><th>Hasil</th></tr>
+  <tr><td>17:00</td><td>Tidak sepakat</td><td>Jangka pendek berlawanan arah dengan yang lain</td></tr>
+  <tr><td>18:00</td><td>Hampir — dua kuat, satu lemah</td><td>Timeframe panjang belum cukup kuat</td></tr>
+  <tr><td>19:00</td><td>Tidak sepakat</td><td>Jangka pendek berlawanan arah</td></tr>
+  <tr><td>20:00</td><td>Tidak sepakat</td><td>Arahnya saling bertentangan</td></tr>
+</table>
+
+<p>
+  Jam 18:00 adalah contoh paling jelas: dua timeframe sudah kuat ke arah beli, tapi
+  yang ketiga masih ragu. Pada versi lama, pesan tetap keluar. Sekarang tidak.
+  <b>Sore tanpa pesan di atas adalah sistem yang bekerja, bukan sistem yang mati.</b>
+</p>
+
+<div class="pagebreak"></div>
+
+<h2>7. Batas yang perlu Anda tahu</h2>
+
+<p>Tiga hal yang sistem ini <i>tidak</i> lakukan. Disampaikan terus terang supaya Anda tidak mengandalkan sesuatu yang memang belum ada:</p>
+
+<ul>
+  <li>
+    <b>Penyaring berita bergantung pada kalender yang bisa dibaca.</b> Sinyal memang
+    ditahan di sekitar rilis data besar, tapi penyaring itu membaca kalender ekonomi
+    dari penyedia luar. Bila kalender itu sedang tidak bisa diakses, sinyal tetap
+    dikirim tanpa penyaring berita — sistem mencatat keadaan itu, tapi Anda tidak
+    melihatnya dari isi pesan. Kalau Anda bertrading tepat di jam rilis, tetap
+    periksa jadwalnya sendiri.
+  </li>
+  <li>
+    <b>Koneksi putus berarti sunyi, bukan tebakan.</b> Bila sambungan ke terminal broker
+    terganggu, sistem tidak mengarang harga — pemeriksaan itu lewat tanpa pesan.
+    Harga yang bukan berasal dari feed broker langsung ditolak, tidak sekadar diberi
+    peringatan. Grup sepi bisa berarti "tidak ada setup", bisa juga "data tidak
+    tersedia". Keduanya sama-sama berakhir tanpa pesan.
+  </li>
+  <li>
+    <b>Sinyal bukan jaminan.</b> Konfirmasi tiga timeframe meningkatkan kualitas setup,
+    bukan memastikan hasilnya. Stop loss ada karena sebagian sinyal memang akan salah.
+  </li>
+</ul>
+
+<h2>8. Notifikasi lain (khusus pemilik akun)</h2>
+
+<p>
+  Di luar grup sinyal, ada notifikasi yang dikirim ke <b>chat pribadi pemilik akun</b>,
+  bukan ke grup. Anggota grup tidak menerima ini.
+</p>
+
+<table>
+  <tr><th style="width:24%">Notifikasi</th><th style="width:20%">Waktu</th><th>Syarat</th></tr>
+  <tr>
+    <td><b>Rapor harian</b></td>
+    <td>23:59 WIB, setiap hari</td>
+    <td>Dikirim <b>meski koneksi ke terminal sedang putus</b> — nilai yang tidak diketahui ditulis <code>—</code> berikut sebabnya, bukan angka tebakan dan bukan pula didiamkan.</td>
+  </tr>
+  <tr>
+    <td><b>Briefing pagi</b> (pesan suara)</td>
+    <td>07:00 WIB, setiap hari</td>
+    <td>Sama. Bila harga emas atau kalender ekonomi tidak tersedia, naskahnya menyatakan itu apa adanya.</td>
+  </tr>
+  <tr>
+    <td><b>Sirene risiko</b></td>
+    <td>Sewaktu-waktu, saat ada posisi terbuka</td>
+    <td>Dipicu oleh margin menipis atau penurunan harian mendekati batas. Ada jeda minimal 15 menit antar alarm sejenis supaya tidak membanjiri.</td>
+  </tr>
+</table>
+
+<p>
+  Pengawas risiko memeriksa akun setiap 20 detik saat ada posisi terbuka, dan setiap
+  45 detik saat tidak ada. Tapi memeriksa bukan berarti mengirim — pesan hanya keluar
+  saat ambang batasnya benar-benar tersentuh.
+</p>
+
+<h2>9. Pertanyaan yang sering muncul</h2>
+
+<h3>Grup saya sepi seharian. Botnya mati?</h3>
+<p>
+  Hampir pasti tidak. Sepi adalah keadaan normal sistem ini. Sinyal hanya terbit saat
+  tiga timeframe sepakat, dan itu tidak terjadi tiap hari.
+</p>
+
+<h3>Kenapa tidak ada pesan "tidak ada sinyal saat ini" saja?</h3>
+<p>
+  Karena 68 pesan kosong sehari akan membuat pesan yang benar-benar penting tenggelam.
+  Grup ini dirancang supaya setiap notifikasi yang masuk layak dibuka.
+</p>
+
+<h3>Sinyalnya masuk jam 14:33, bukan 14:30. Telat?</h3>
+<p>
+  Tidak. Jendela pengirimannya memang empat menit pertama tiap slot, dengan sengaja —
+  supaya satu slot tidak terlewat hanya karena sistem kebetulan sedang diperbarui tepat
+  di menit awal.
+</p>
+
+<h3>Boleh saya minta sinyal di luar jadwal?</h3>
+<p>
+  Pemeriksaan manual hanya bisa dilakukan operator, dan hasilnya tetap tunduk pada
+  gerbang yang sama: bila tiga timeframe belum sepakat, tidak ada pesan yang keluar.
+  Memaksa pemeriksaan bukan berarti memaksa sinyal.
+</p>
+
+<div class="foot">
+  <b>Bukan nasihat keuangan.</b> Seluruh sinyal adalah hasil analisa teknikal otomatis
+  dan dapat salah. Keputusan membuka posisi beserta seluruh risikonya ada pada
+  masing-masing pembaca. Gunakan manajemen risiko dan jangan bertrading dengan dana
+  yang tidak siap Anda rugikan.
+</div>
+
+</body>
+</html>

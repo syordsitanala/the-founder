@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Martingale Trailing system architecture and risk framework.">
+  <title>Martingale Trailing | The Founder</title>
+  <link rel="stylesheet" href="/tenants/founder/assets/site.css?v=2">
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav container">
+    <a class="brand" data-route="/" href="/founder">
+      <strong>THE FOUNDER</strong>
+      <span>Expert Advisor</span>
+    </a>
+    <button class="menu-toggle" aria-expanded="false">Menu</button>
+    <div class="nav-links">
+      <a data-route="/performance" href="/founder/performance">Performance</a>
+      <a data-route="/research" href="/founder/research">Research</a>
+      <a data-route="/about" href="/founder/about">About</a>
+      <a class="nav-cta" data-route="/chat" href="/founder/chat">Talk to Timmy AI</a>
+    </div>
+  </nav>
+</header>
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a data-route="/robots" href="/founder/robots">&larr; Back to Robot Arsenal</a>
+        <span class="sep">/</span>
+        <span>Martingale Trailing</span>
+      </div>
+
+      <div class="eyebrow">Robot 04 / XAUUSD / M15 &bull; Counter-Trend Recovery</div>
+      <h1>Martingale Trailing.</h1>
+      <p>Counter-candle mean reversion engine equipped with absolute USD stop management, direction-locking martingale cycles, and profit-securing trailing stops.</p>
+      <div class="actions">
+        <a class="button primary" data-route="/robots" href="/founder/robots">&larr; Back to Robot Arsenal</a>
+        <a class="button" data-route="/chat?prompt=Explain%20the%20Martingale%20Trailing%20EA%20strategy" href="/founder/chat">Discuss with Timmy AI &rarr;</a>
+        <a class="button-sm" data-route="/performance" href="/founder/performance">Performance Method</a>
+        <a class="btn-import-ea" data-route="/robots?openUpload=1" href="/founder/robots?openUpload=1">+ Import EA (.mq5)</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="notice">
+        System specifications shown here are product architecture content, not an offer, recommendation, or verified performance claim. Live parameters and datasets require The Founder's approval before publication.
+      </div>
+      <div class="spec-grid">
+        <div class="spec">
+          <span>01 / Strategy</span>
+          <h3>Counter-candle reversal</h3>
+          <p>Enter opposite to the previous closed candle (Bullish candle triggers Sell, Bearish triggers Buy) targeting cyclical mean reversion.</p>
+        </div>
+        <div class="spec">
+          <span>02 / Asset & Quotes</span>
+          <h3>XAUUSD Gold engine</h3>
+          <p>Engineered with absolute USD price move triggers: SL $3.00, TP $10.00, eliminating broker 2/3-digit point ambiguities.</p>
+        </div>
+        <div class="spec">
+          <span>03 / Recovery</span>
+          <h3>Direction-lock martingale</h3>
+          <p>Upon an SL hit, multiplies lot by 2x and locks the trade direction until target resolution to conquer trending exhaustion.</p>
+        </div>
+        <div class="spec">
+          <span>04 / Risk Protection</span>
+          <h3>5-Step circuit breaker</h3>
+          <p>Capped strictly at 5 consecutive loss cycles (1-2-4-8-16) to protect capital and prevent margin depletion.</p>
+        </div>
+        <div class="spec">
+          <span>05 / Dynamic Exit</span>
+          <h3>Floating trailing stop</h3>
+          <p>Activates once profit reaches $6.00, trailing monotonically at a $5.00 distance to lock running gains.</p>
+        </div>
+        <div class="spec">
+          <span>06 / Execution</span>
+          <h3>Bar-open precision</h3>
+          <p>Signals execute strictly on the open of each new bar to guarantee reliable fill prices and avoid intrabar noise.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+<!-- FLOATING QUICK ACCESS DOCK PILL -->
+<a class="floating-arsenal-pill" data-route="/robots" href="/founder/robots" title="Explore Robot Arsenal & Import EA">
+  <span class="pulse-live"></span>
+  <div class="f-pill-text">
+    <strong>Robot Arsenal</strong>
+    <small>04 Active EAs &bull; Import .mq5</small>
+  </div>
+  <span class="f-pill-arrow">&rarr;</span>
+</a>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>The Founder / Martingale Trailing</span>
+    <span>Powered by Syord</span>
+  </div>
+</footer>
+<script src="/tenants/founder/assets/site.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,1272 @@
+{
+  "schema": "RESEARCH_10K_NATIVE010_FEASIBILITY_BLINDED_V1",
+  "runTimestampEpochMs": 1796323118387,
+  "elapsedSeconds": 141.03,
+  "antiLeakageScope": {
+    "preSliceOnly": true,
+    "continuousStartUtc": "2023-12-14T16:00:00.000Z",
+    "wfaUsableEndUtc": "2026-04-15T19:00:00.000Z",
+    "wfaFolds": [
+      {
+        "fold": 1,
+        "startIso": "2024-08-20T21:00:00.000Z",
+        "endIso": "2025-01-20T15:00:00.000Z"
+      },
+      {
+        "fold": 2,
+        "startIso": "2025-01-20T15:00:00.000Z",
+        "endIso": "2025-06-18T09:00:00.000Z"
+      },
+      {
+        "fold": 3,
+        "startIso": "2025-06-18T09:00:00.000Z",
+        "endIso": "2025-11-14T02:00:00.000Z"
+      },
+      {
+        "fold": 4,
+        "startIso": "2025-11-14T02:00:00.000Z",
+        "endIso": "2026-04-15T19:00:00.000Z"
+      }
+    ],
+    "sealedTailExcluded": true,
+    "lockedFilesModified": 0,
+    "registryMutated": false
+  },
+  "accountSpecs": {
+    "initialEquityUsd": 10000,
+    "minLot": 0.1,
+    "lotStep": 0.1,
+    "targetRiskPct": 0.6,
+    "minLotHardCeilingPct": 2.5,
+    "maxOpenHeatPct": 3.2,
+    "dailyLossCapPct": 3.5,
+    "phase5RollbackDdPct": 4.5,
+    "hwmKillSwitchPct": 10,
+    "clusterOpenCaps": {
+      "GOLD": 1,
+      "INDICES": 1,
+      "USD_MAJORS": 2,
+      "JPY_CROSSES": 1
+    }
+  },
+  "native10k010Results": {
+    "GEN0": {
+      "id": "GEN0",
+      "label": "Gen-0 Baseline (All 11 Pairs — Live Control)",
+      "oos4Fold_1x": {
+        "signalsAttempted": 695,
+        "executedTrades": 365,
+        "rejectedSignals": 330,
+        "rejectedPct": 47.48,
+        "rejectsByReason": {
+          "MAX_CONCURRENT_POSITIONS": 69,
+          "MAX_USD_DIRECTIONAL_CAP": 114,
+          "PORTFOLIO_HEAT_CAP": 64,
+          "MIN_LOT_CEILING_BREACH": 83
+        },
+        "dailyLossCapBlockedDays": 6,
+        "forcedMinLotCount": 237,
+        "forcedMinLotPct": 64.93,
+        "riskPerTradePct": {
+          "target": 0.6,
+          "mean": 0.95,
+          "median": 0.83,
+          "p95": 2.05,
+          "max": 2.5
+        },
+        "netR": -20.31,
+        "netPnlUsd": -517.98,
+        "netReturnPct": -5.18,
+        "profitFactorR": 0.89,
+        "profitFactorUsd": 0.97,
+        "monthlySharpe": -0.25,
+        "closedTradeMaxDdPct": 18.34,
+        "mtmMaxDdPct": 10.36,
+        "effectiveMaxDdPct": 18.34,
+        "breaches450Rollback": true,
+        "marginBelow450Pct": -13.84,
+        "maxLosingStreak": 10,
+        "breaches6SlStreakRollback": true,
+        "worstRealizedDayPct": -5.78,
+        "worstMtmDayPct": -5.21,
+        "worstSingleDayPct": -5.78,
+        "withinDailyCap350": false,
+        "killSwitchHits": 4,
+        "profitableFolds": "0/4",
+        "sliceBreakdown": [
+          {
+            "slice": 1,
+            "trades": 43,
+            "netR": -7.98,
+            "netPnlUsd": -977.26,
+            "mtmMaxDdPct": 10.17,
+            "killSwitchTripped": true
+          },
+          {
+            "slice": 2,
+            "trades": 83,
+            "netR": -4.36,
+            "netPnlUsd": 33.67,
+            "mtmMaxDdPct": 10.05,
+            "killSwitchTripped": true
+          },
+          {
+            "slice": 3,
+            "trades": 215,
+            "netR": -8.63,
+            "netPnlUsd": 439.36,
+            "mtmMaxDdPct": 10.05,
+            "killSwitchTripped": true
+          },
+          {
+            "slice": 4,
+            "trades": 24,
+            "netR": 0.66,
+            "netPnlUsd": -13.73,
+            "mtmMaxDdPct": 10.36,
+            "killSwitchTripped": true
+          }
+        ],
+        "byAsset": {
+          "GOLD": {
+            "signalsAttempted": 255,
+            "executedTrades": 126,
+            "rejectedSignals": 129,
+            "rejectedPct": 50.59,
+            "minLotCeilingRejects": 29,
+            "heatCapRejects": 9,
+            "forcedMinLotPct": 90.48,
+            "medianRiskPct": 0.98,
+            "p95RiskPct": 2.16,
+            "netR": 9.84,
+            "netPnlUsd": 584.85
+          },
+          "NAS100": {
+            "signalsAttempted": 257,
+            "executedTrades": 115,
+            "rejectedSignals": 142,
+            "rejectedPct": 55.25,
+            "minLotCeilingRejects": 54,
+            "heatCapRejects": 41,
+            "forcedMinLotPct": 100,
+            "medianRiskPct": 1.26,
+            "p95RiskPct": 2.22,
+            "netR": -6.75,
+            "netPnlUsd": 233.75
+          },
+          "FX": {
+            "signalsAttempted": 183,
+            "executedTrades": 124,
+            "rejectedSignals": 59,
+            "rejectedPct": 32.24,
+            "minLotCeilingRejects": 0,
+            "heatCapRejects": 14,
+            "forcedMinLotPct": 6.45,
+            "medianRiskPct": 0.47,
+            "p95RiskPct": 0.62,
+            "netR": -23.4,
+            "netPnlUsd": -1336.58
+          }
+        }
+      },
+      "oos4Fold_2x": {
+        "executedTrades": 289,
+        "netR": -31.09,
+        "netPnlUsd": -1830.18,
+        "profitFactorR": 0.79,
+        "profitFactorUsd": 0.87,
+        "effectiveMaxDdPct": 21.58,
+        "killSwitchHits": 4
+      },
+      "continuous24y_1x": {
+        "signalsAttempted": 309,
+        "executedTrades": 169,
+        "rejectedSignals": 140,
+        "rejectedPct": 45.31,
+        "rejectsByReason": {
+          "MAX_USD_DIRECTIONAL_CAP": 95,
+          "MAX_CONCURRENT_POSITIONS": 27,
+          "PORTFOLIO_HEAT_CAP": 18
+        },
+        "dailyLossCapBlockedDays": 2,
+        "forcedMinLotCount": 82,
+        "forcedMinLotPct": 48.52,
+        "riskPerTradePct": {
+          "target": 0.6,
+          "mean": 0.71,
+          "median": 0.59,
+          "p95": 1.32,
+          "max": 2.47
+        },
+        "netR": 2.99,
+        "netPnlUsd": 99.14,
+        "netReturnPct": 0.99,
+        "profitFactorR": 1.04,
+        "profitFactorUsd": 1.02,
+        "monthlySharpe": 0.11,
+        "closedTradeMaxDdPct": 8.83,
+        "mtmMaxDdPct": 10.05,
+        "effectiveMaxDdPct": 10.05,
+        "breaches450Rollback": true,
+        "marginBelow450Pct": -5.55,
+        "maxLosingStreak": 10,
+        "breaches6SlStreakRollback": true,
+        "worstRealizedDayPct": -3.91,
+        "worstMtmDayPct": -3.62,
+        "worstSingleDayPct": -3.91,
+        "withinDailyCap350": false,
+        "killSwitchHits": 1,
+        "byAsset": {
+          "GOLD": {
+            "signalsAttempted": 118,
+            "executedTrades": 55,
+            "rejectedSignals": 63,
+            "rejectedPct": 53.39,
+            "minLotCeilingRejects": 0,
+            "heatCapRejects": 11,
+            "forcedMinLotPct": 34.55,
+            "medianRiskPct": 0.54,
+            "p95RiskPct": 0.95,
+            "netR": -0.58,
+            "netPnlUsd": -166.15
+          },
+          "NAS100": {
+            "signalsAttempted": 83,
+            "executedTrades": 62,
+            "rejectedSignals": 21,
+            "rejectedPct": 25.3,
+            "minLotCeilingRejects": 0,
+            "heatCapRejects": 0,
+            "forcedMinLotPct": 100,
+            "medianRiskPct": 0.97,
+            "p95RiskPct": 1.6,
+            "netR": 4.1,
+            "netPnlUsd": 231.01
+          },
+          "FX": {
+            "signalsAttempted": 108,
+            "executedTrades": 52,
+            "rejectedSignals": 56,
+            "rejectedPct": 51.85,
+            "minLotCeilingRejects": 0,
+            "heatCapRejects": 7,
+            "forcedMinLotPct": 1.92,
+            "medianRiskPct": 0.45,
+            "p95RiskPct": 0.58,
+            "netR": -0.53,
+            "netPnlUsd": 34.28
+          }
+        }
+      },
+      "continuous24y_2x": {
+        "executedTrades": 46,
+        "netR": -8.37,
+        "netPnlUsd": -663.16,
+        "profitFactorR": 0.67,
+        "profitFactorUsd": 0.61,
+        "effectiveMaxDdPct": 10.14,
+        "killSwitchHits": 1
+      }
+    },
+    "S1": {
+      "id": "S1",
+      "label": "S1 — Gen-5 fde8d623 (Gold + 9 FX) [Current Shadow]",
+      "oos4Fold_1x": {
+        "signalsAttempted": 165,
+        "executedTrades": 163,
+        "rejectedSignals": 2,
+        "rejectedPct": 1.21,
+        "rejectsByReason": {
+          "MIN_LOT_CEILING_BREACH": 2
+        },
+        "dailyLossCapBlockedDays": 0,
+        "forcedMinLotCount": 137,
+        "forcedMinLotPct": 84.05,
+        "riskPerTradePct": {
+          "target": 0.6,
+          "mean": 1.1,
+          "median": 1.01,
+          "p95": 1.98,
+          "max": 2.42
+        },
+        "netR": 39.36,
+        "netPnlUsd": 6282.08,
+        "netReturnPct": 62.82,
+        "profitFactorR": 1.68,
+        "profitFactorUsd": 1.97,
+        "monthlySharpe": 2.14,
+        "closedTradeMaxDdPct": 6.34,
+        "mtmMaxDdPct": 6.62,
+        "effectiveMaxDdPct": 6.62,
+        "breaches450Rollback": true,
+        "marginBelow450Pct": -2.12,
+        "maxLosingStreak": 8,
+        "breaches6SlStreakRollback": true,
+        "worstRealizedDayPct": -1.83,
+        "worstMtmDayPct": -3.14,
+        "worstSingleDayPct": -3.14,
+        "withinDailyCap350": true,
+        "killSwitchHits": 0,
+        "profitableFolds": "4/4",
+        "sliceBreakdown": [
+          {
+            "slice": 1,
+            "trades": 51,
+            "netR": -0.81,
+            "netPnlUsd": 487.62,
+            "mtmMaxDdPct": 6.62,
+            "killSwitchTripped": false
+          },
+          {
+            "slice": 2,
+            "trades": 43,
+            "netR": 19.29,
+            "netPnlUsd": 2826.67,
+            "mtmMaxDdPct": 4.54,
+            "killSwitchTripped": false
+          },
+          {
+            "slice": 3,
+            "trades": 50,
+            "netR": 13.86,
+            "netPnlUsd": 1854.19,
+            "mtmMaxDdPct": 4.9,
+            "killSwitchTripped": false
+          },
+          {
+            "slice": 4,
+            "trades": 19,
+            "netR": 7.02,
+            "netPnlUsd": 1113.61,
+            "mtmMaxDdPct": 6.5,
+            "killSwitchTripped": false
+          }
+        ],
+        "byAsset": {
+          "GOLD": {
+            "signalsAttempted": 137,
+            "executedTrades": 135,
+            "rejectedSignals": 2,
+            "rejectedPct": 1.46,
+            "minLotCeilingRejects": 2,
+            "heatCapRejects": 0,
+            "forcedMinLotPct": 100,
+            "medianRiskPct": 1.12,
+            "p95RiskPct": 2.02,
+            "netR": 38.14,
+            "netPnlUsd": 6215.2
+          },
+          "NAS100": {
+            "signalsAttempted": 0,
+            "executedTrades": 0,
+            "rejectedSignals": 0,
+            "rejectedPct": 0,
+            "minLotCeilingRejects": 0,
+            "heatCapRejects": 0,
+            "forcedMinLotPct": 0,
+            "medianRiskPct": 0,
+            "p95RiskPct": 0,
+            "netR": 0,
+            "netPnlUsd": 0
+          },
+          "FX": {
+            "signalsAttempted": 28,
+            "executedTrades": 28,
+            "rejectedSignals": 0,
+            "rejectedPct": 0,
+            "minLotCeilingRejects": 0,
+            "heatCapRejects": 0,
+            "forcedMinLotPct": 7.14,
+            "medianRiskPct": 0.45,
+            "p95RiskPct": 0.6,
+            "netR": 1.22,
+            "netPnlUsd": 66.88
+          }
+        }
+      },
+      "oos4Fold_2x": {
+        "executedTrades": 162,
+        "netR": 27.31,
+        "netPnlUsd": 5155.41,
+        "profitFactorR": 1.42,
+        "profitFactorUsd": 1.71,
+        "effectiveMaxDdPct": 7.23,
+        "killSwitchHits": 0
+      },
+      "continuous24y_1x": {
+        "signalsAttempted": 87,
+        "executedTrades": 86,
+        "rejectedSignals": 1,
+        "rejectedPct": 1.15,
+        "rejectsByReason": {
+          "MAX_USD_DIRECTIONAL_CAP": 1
+        },
+        "dailyLossCapBlockedDays": 0,
+        "forcedMinLotCount": 51,
+        "forcedMinLotPct": 59.3,
+        "riskPerTradePct": {
+          "target": 0.6,
+          "mean": 0.74,
+          "median": 0.67,
+          "p95": 1.34,
+          "max": 1.54
+        },
+        "netR": -12.23,
+        "netPnlUsd": -834.29,
+        "netReturnPct": -8.34,
+        "profitFactorR": 0.72,
+        "profitFactorUsd": 0.71,
+        "monthlySharpe": -1.17,
+        "closedTradeMaxDdPct": 10.15,
+        "mtmMaxDdPct": 10.25,
+        "effectiveMaxDdPct": 10.25,
+        "breaches450Rollback": true,
+        "marginBelow450Pct": -5.75,
+        "maxLosingStreak": 8,
+        "breaches6SlStreakRollback": true,
+        "worstRealizedDayPct": -1.98,
+        "worstMtmDayPct": -1.98,
+        "worstSingleDayPct": -1.98,
+        "withinDailyCap350": true,
+        "killSwitchHits": 1,
+        "byAsset": {
+          "GOLD": {
+            "signalsAttempted": 63,
+            "executedTrades": 63,
+            "rejectedSignals": 0,
+            "rejectedPct": 0,
+            "minLotCeilingRejects": 0,
+            "heatCapRejects": 0,
+            "forcedMinLotPct": 79.37,
+            "medianRiskPct": 0.82,
+            "p95RiskPct": 1.37,
+            "netR": -6.12,
+            "netPnlUsd": -493.25
+          },
+          "NAS100": {
+            "signalsAttempted": 0,
+            "executedTrades": 0,
+            "rejectedSignals": 0,
+            "rejectedPct": 0,
+            "minLotCeilingRejects": 0,
+            "heatCapRejects": 0,
+            "forcedMinLotPct": 0,
+            "medianRiskPct": 0,
+            "p95RiskPct": 0,
+            "netR": 0,
+            "netPnlUsd": 0
+          },
+          "FX": {
+            "signalsAttempted": 24,
+            "executedTrades": 23,
+            "rejectedSignals": 1,
+            "rejectedPct": 4.17,
+            "minLotCeilingRejects": 0,
+            "heatCapRejects": 0,
+            "forcedMinLotPct": 4.35,
+            "medianRiskPct": 0.45,
+            "p95RiskPct": 0.57,
+            "netR": -6.11,
+            "netPnlUsd": -341.04
+          }
+        }
+      },
+      "continuous24y_2x": {
+        "executedTrades": 87,
+        "netR": -15.04,
+        "netPnlUsd": -850.11,
+        "profitFactorR": 0.67,
+        "profitFactorUsd": 0.73,
+        "effectiveMaxDdPct": 10.05,
+        "killSwitchHits": 1
+      }
+    },
+    "S2": {
+      "id": "S2",
+      "label": "S2 — Gen-5 fde8d623 (9 FX Only, Ex-Gold & Ex-NAS100)",
+      "oos4Fold_1x": {
+        "signalsAttempted": 28,
+        "executedTrades": 28,
+        "rejectedSignals": 0,
+        "rejectedPct": 0,
+        "rejectsByReason": {},
+        "dailyLossCapBlockedDays": 0,
+        "forcedMinLotCount": 3,
+        "forcedMinLotPct": 10.71,
+        "riskPerTradePct": {
+          "target": 0.6,
+          "mean": 0.48,
+          "median": 0.48,
+          "p95": 0.63,
+          "max": 0.66
+        },
+        "netR": 2.75,
+        "netPnlUsd": 154.64,
+        "netReturnPct": 1.55,
+        "profitFactorR": 1.26,
+        "profitFactorUsd": 1.31,
+        "monthlySharpe": 0.67,
+        "closedTradeMaxDdPct": 1.75,
+        "mtmMaxDdPct": 2.05,
+        "effectiveMaxDdPct": 2.05,
+        "breaches450Rollback": false,
+        "marginBelow450Pct": 2.45,
+        "maxLosingStreak": 3,
+        "breaches6SlStreakRollback": false,
+        "worstRealizedDayPct": -0.68,
+        "worstMtmDayPct": -0.74,
+        "worstSingleDayPct": -0.74,
+        "withinDailyCap350": true,
+        "killSwitchHits": 0,
+        "profitableFolds": "3/4",
+        "sliceBreakdown": [
+          {
+            "slice": 1,
+            "trades": 6,
+            "netR": 0.03,
+            "netPnlUsd": 7.67,
+            "mtmMaxDdPct": 0.77,
+            "killSwitchTripped": false
+          },
+          {
+            "slice": 2,
+            "trades": 8,
+            "netR": -1.52,
+            "netPnlUsd": -85.48,
+            "mtmMaxDdPct": 2.05,
+            "killSwitchTripped": false
+          },
+          {
+            "slice": 3,
+            "trades": 7,
+            "netR": 2.04,
+            "netPnlUsd": 101.37,
+            "mtmMaxDdPct": 1.14,
+            "killSwitchTripped": false
+          },
+          {
+            "slice": 4,
+            "trades": 7,
+            "netR": 2.2,
+            "netPnlUsd": 131.11,
+            "mtmMaxDdPct": 0.95,
+            "killSwitchTripped": false
+          }
+        ],
+        "byAsset": {
+          "GOLD": {
+            "signalsAttempted": 0,
+            "executedTrades": 0,
+            "rejectedSignals": 0,
+            "rejectedPct": 0,
+            "minLotCeilingRejects": 0,
+            "heatCapRejects": 0,
+            "forcedMinLotPct": 0,
+            "medianRiskPct": 0,
+            "p95RiskPct": 0,
+            "netR": 0,
+            "netPnlUsd": 0
+          },
+          "NAS100": {
+            "signalsAttempted": 0,
+            "executedTrades": 0,
+            "rejectedSignals": 0,
+            "rejectedPct": 0,
+            "minLotCeilingRejects": 0,
+            "heatCapRejects": 0,
+            "forcedMinLotPct": 0,
+            "medianRiskPct": 0,
+            "p95RiskPct": 0,
+            "netR": 0,
+            "netPnlUsd": 0
+          },
+          "FX": {
+            "signalsAttempted": 28,
+            "executedTrades": 28,
+            "rejectedSignals": 0,
+            "rejectedPct": 0,
+            "minLotCeilingRejects": 0,
+            "heatCapRejects": 0,
+            "forcedMinLotPct": 10.71,
+            "medianRiskPct": 0.48,
+            "p95RiskPct": 0.63,
+            "netR": 2.75,
+            "netPnlUsd": 154.64
+          }
+        }
+      },
+      "oos4Fold_2x": {
+        "executedTrades": 28,
+        "netR": 0.7,
+        "netPnlUsd": 75.79,
+        "profitFactorR": 1.06,
+        "profitFactorUsd": 1.13,
+        "effectiveMaxDdPct": 2.47,
+        "killSwitchHits": 0
+      },
+      "continuous24y_1x": {
+        "signalsAttempted": 54,
+        "executedTrades": 54,
+        "rejectedSignals": 0,
+        "rejectedPct": 0,
+        "rejectsByReason": {},
+        "dailyLossCapBlockedDays": 0,
+        "forcedMinLotCount": 6,
+        "forcedMinLotPct": 11.11,
+        "riskPerTradePct": {
+          "target": 0.6,
+          "mean": 0.48,
+          "median": 0.47,
+          "p95": 0.65,
+          "max": 0.69
+        },
+        "netR": -6.48,
+        "netPnlUsd": -301.38,
+        "netReturnPct": -3.01,
+        "profitFactorR": 0.76,
+        "profitFactorUsd": 0.76,
+        "monthlySharpe": -0.53,
+        "closedTradeMaxDdPct": 6.02,
+        "mtmMaxDdPct": 6.25,
+        "effectiveMaxDdPct": 6.25,
+        "breaches450Rollback": true,
+        "marginBelow450Pct": -1.75,
+        "maxLosingStreak": 6,
+        "breaches6SlStreakRollback": true,
+        "worstRealizedDayPct": -0.98,
+        "worstMtmDayPct": -0.98,
+        "worstSingleDayPct": -0.98,
+        "withinDailyCap350": true,
+        "killSwitchHits": 0,
+        "byAsset": {
+          "GOLD": {
+            "signalsAttempted": 0,
+            "executedTrades": 0,
+            "rejectedSignals": 0,
+            "rejectedPct": 0,
+            "minLotCeilingRejects": 0,
+            "heatCapRejects": 0,
+            "forcedMinLotPct": 0,
+            "medianRiskPct": 0,
+            "p95RiskPct": 0,
+            "netR": 0,
+            "netPnlUsd": 0
+          },
+          "NAS100": {
+            "signalsAttempted": 0,
+            "executedTrades": 0,
+            "rejectedSignals": 0,
+            "rejectedPct": 0,
+            "minLotCeilingRejects": 0,
+            "heatCapRejects": 0,
+            "forcedMinLotPct": 0,
+            "medianRiskPct": 0,
+            "p95RiskPct": 0,
+            "netR": 0,
+            "netPnlUsd": 0
+          },
+          "FX": {
+            "signalsAttempted": 54,
+            "executedTrades": 54,
+            "rejectedSignals": 0,
+            "rejectedPct": 0,
+            "minLotCeilingRejects": 0,
+            "heatCapRejects": 0,
+            "forcedMinLotPct": 11.11,
+            "medianRiskPct": 0.47,
+            "p95RiskPct": 0.65,
+            "netR": -6.48,
+            "netPnlUsd": -301.38
+          }
+        }
+      },
+      "continuous24y_2x": {
+        "executedTrades": 54,
+        "netR": -9.36,
+        "netPnlUsd": -459.89,
+        "profitFactorR": 0.69,
+        "profitFactorUsd": 0.68,
+        "effectiveMaxDdPct": 6.95,
+        "killSwitchHits": 0
+      }
+    },
+    "S3": {
+      "id": "S3",
+      "label": "S3 — Gen-5 fde8d623 (Gold + 9 FX) + NAS100 C4 (H1 Hybrid)",
+      "oos4Fold_1x": {
+        "signalsAttempted": 207,
+        "executedTrades": 181,
+        "rejectedSignals": 26,
+        "rejectedPct": 12.56,
+        "rejectsByReason": {
+          "MIN_LOT_CEILING_BREACH": 13,
+          "PORTFOLIO_HEAT_CAP": 12,
+          "MAX_USD_DIRECTIONAL_CAP": 1
+        },
+        "dailyLossCapBlockedDays": 2,
+        "forcedMinLotCount": 165,
+        "forcedMinLotPct": 91.16,
+        "riskPerTradePct": {
+          "target": 0.6,
+          "mean": 1.39,
+          "median": 1.44,
+          "p95": 2.25,
+          "max": 2.47
+        },
+        "netR": 38.88,
+        "netPnlUsd": 6669.22,
+        "netReturnPct": 66.69,
+        "profitFactorR": 1.5,
+        "profitFactorUsd": 1.49,
+        "monthlySharpe": 1.77,
+        "closedTradeMaxDdPct": 10.67,
+        "mtmMaxDdPct": 10.65,
+        "effectiveMaxDdPct": 10.67,
+        "breaches450Rollback": true,
+        "marginBelow450Pct": -6.17,
+        "maxLosingStreak": 6,
+        "breaches6SlStreakRollback": true,
+        "worstRealizedDayPct": -4.15,
+        "worstMtmDayPct": -4.15,
+        "worstSingleDayPct": -4.15,
+        "withinDailyCap350": false,
+        "killSwitchHits": 2,
+        "profitableFolds": "2/4",
+        "sliceBreakdown": [
+          {
+            "slice": 1,
+            "trades": 13,
+            "netR": -6.24,
+            "netPnlUsd": -1066.75,
+            "mtmMaxDdPct": 10.65,
+            "killSwitchTripped": true
+          },
+          {
+            "slice": 2,
+            "trades": 67,
+            "netR": 22.76,
+            "netPnlUsd": 3625.76,
+            "mtmMaxDdPct": 7.25,
+            "killSwitchTripped": false
+          },
+          {
+            "slice": 3,
+            "trades": 94,
+            "netR": 27.66,
+            "netPnlUsd": 5122.89,
+            "mtmMaxDdPct": 7.99,
+            "killSwitchTripped": false
+          },
+          {
+            "slice": 4,
+            "trades": 7,
+            "netR": -5.3,
+            "netPnlUsd": -1012.68,
+            "mtmMaxDdPct": 10.12,
+            "killSwitchTripped": true
+          }
+        ],
+        "byAsset": {
+          "GOLD": {
+            "signalsAttempted": 96,
+            "executedTrades": 84,
+            "rejectedSignals": 12,
+            "rejectedPct": 12.5,
+            "minLotCeilingRejects": 1,
+            "heatCapRejects": 10,
+            "forcedMinLotPct": 98.81,
+            "medianRiskPct": 1.08,
+            "p95RiskPct": 1.66,
+            "netR": 29.26,
+            "netPnlUsd": 3946.55
+          },
+          "NAS100": {
+            "signalsAttempted": 94,
+            "executedTrades": 80,
+            "rejectedSignals": 14,
+            "rejectedPct": 14.89,
+            "minLotCeilingRejects": 12,
+            "heatCapRejects": 2,
+            "forcedMinLotPct": 100,
+            "medianRiskPct": 1.83,
+            "p95RiskPct": 2.35,
+            "netR": 9.73,
+            "netPnlUsd": 2701.2
+          },
+          "FX": {
+            "signalsAttempted": 17,
+            "executedTrades": 17,
+            "rejectedSignals": 0,
+            "rejectedPct": 0,
+            "minLotCeilingRejects": 0,
+            "heatCapRejects": 0,
+            "forcedMinLotPct": 11.76,
+            "medianRiskPct": 0.49,
+            "p95RiskPct": 0.61,
+            "netR": -0.11,
+            "netPnlUsd": 21.47
+          }
+        }
+      },
+      "oos4Fold_2x": {
+        "executedTrades": 177,
+        "netR": 26.42,
+        "netPnlUsd": 5461.05,
+        "profitFactorR": 1.32,
+        "profitFactorUsd": 1.38,
+        "effectiveMaxDdPct": 10.39,
+        "killSwitchHits": 2
+      },
+      "continuous24y_1x": {
+        "signalsAttempted": 62,
+        "executedTrades": 61,
+        "rejectedSignals": 1,
+        "rejectedPct": 1.61,
+        "rejectsByReason": {
+          "MAX_USD_DIRECTIONAL_CAP": 1
+        },
+        "dailyLossCapBlockedDays": 0,
+        "forcedMinLotCount": 44,
+        "forcedMinLotPct": 72.13,
+        "riskPerTradePct": {
+          "target": 0.6,
+          "mean": 1.05,
+          "median": 0.96,
+          "p95": 1.76,
+          "max": 2.31
+        },
+        "netR": 7.35,
+        "netPnlUsd": 1273.32,
+        "netReturnPct": 12.73,
+        "profitFactorR": 1.25,
+        "profitFactorUsd": 1.38,
+        "monthlySharpe": 0.46,
+        "closedTradeMaxDdPct": 10.29,
+        "mtmMaxDdPct": 10.29,
+        "effectiveMaxDdPct": 10.29,
+        "breaches450Rollback": true,
+        "marginBelow450Pct": -5.79,
+        "maxLosingStreak": 5,
+        "breaches6SlStreakRollback": false,
+        "worstRealizedDayPct": -2.59,
+        "worstMtmDayPct": -2.59,
+        "worstSingleDayPct": -2.59,
+        "withinDailyCap350": true,
+        "killSwitchHits": 1,
+        "byAsset": {
+          "GOLD": {
+            "signalsAttempted": 23,
+            "executedTrades": 23,
+            "rejectedSignals": 0,
+            "rejectedPct": 0,
+            "minLotCeilingRejects": 0,
+            "heatCapRejects": 0,
+            "forcedMinLotPct": 52.17,
+            "medianRiskPct": 0.6,
+            "p95RiskPct": 0.93,
+            "netR": 0.71,
+            "netPnlUsd": -11.95
+          },
+          "NAS100": {
+            "signalsAttempted": 31,
+            "executedTrades": 31,
+            "rejectedSignals": 0,
+            "rejectedPct": 0,
+            "minLotCeilingRejects": 0,
+            "heatCapRejects": 0,
+            "forcedMinLotPct": 100,
+            "medianRiskPct": 1.48,
+            "p95RiskPct": 1.95,
+            "netR": 8.12,
+            "netPnlUsd": 1361.72
+          },
+          "FX": {
+            "signalsAttempted": 8,
+            "executedTrades": 7,
+            "rejectedSignals": 1,
+            "rejectedPct": 12.5,
+            "minLotCeilingRejects": 0,
+            "heatCapRejects": 0,
+            "forcedMinLotPct": 14.29,
+            "medianRiskPct": 0.44,
+            "p95RiskPct": 0.64,
+            "netR": -1.48,
+            "netPnlUsd": -76.45
+          }
+        }
+      },
+      "continuous24y_2x": {
+        "executedTrades": 61,
+        "netR": 4.55,
+        "netPnlUsd": 1018.52,
+        "profitFactorR": 1.15,
+        "profitFactorUsd": 1.3,
+        "effectiveMaxDdPct": 10.03,
+        "killSwitchHits": 1
+      }
+    },
+    "S4": {
+      "id": "S4",
+      "label": "S4 — Gen-5 fde8d623 (9 FX Only) + NAS100 A2 (H1 Conservative)",
+      "oos4Fold_1x": {
+        "signalsAttempted": 86,
+        "executedTrades": 65,
+        "rejectedSignals": 21,
+        "rejectedPct": 24.42,
+        "rejectsByReason": {
+          "MIN_LOT_CEILING_BREACH": 21
+        },
+        "dailyLossCapBlockedDays": 0,
+        "forcedMinLotCount": 41,
+        "forcedMinLotPct": 63.08,
+        "riskPerTradePct": {
+          "target": 0.6,
+          "mean": 1.34,
+          "median": 1.55,
+          "p95": 2.42,
+          "max": 2.49
+        },
+        "netR": 7.18,
+        "netPnlUsd": 1302.32,
+        "netReturnPct": 13.02,
+        "profitFactorR": 1.36,
+        "profitFactorUsd": 1.55,
+        "monthlySharpe": 0.92,
+        "closedTradeMaxDdPct": 5.39,
+        "mtmMaxDdPct": 4.38,
+        "effectiveMaxDdPct": 5.39,
+        "breaches450Rollback": true,
+        "marginBelow450Pct": -0.89,
+        "maxLosingStreak": 2,
+        "breaches6SlStreakRollback": false,
+        "worstRealizedDayPct": -2.53,
+        "worstMtmDayPct": -2.52,
+        "worstSingleDayPct": -2.53,
+        "withinDailyCap350": true,
+        "killSwitchHits": 0,
+        "profitableFolds": "2/4",
+        "sliceBreakdown": [
+          {
+            "slice": 1,
+            "trades": 20,
+            "netR": -0.88,
+            "netPnlUsd": -133.07,
+            "mtmMaxDdPct": 4.38,
+            "killSwitchTripped": false
+          },
+          {
+            "slice": 2,
+            "trades": 12,
+            "netR": -1,
+            "netPnlUsd": 56.27,
+            "mtmMaxDdPct": 4.2,
+            "killSwitchTripped": false
+          },
+          {
+            "slice": 3,
+            "trades": 22,
+            "netR": 8.25,
+            "netPnlUsd": 1474.84,
+            "mtmMaxDdPct": 2.98,
+            "killSwitchTripped": false
+          },
+          {
+            "slice": 4,
+            "trades": 11,
+            "netR": 0.81,
+            "netPnlUsd": -95.7,
+            "mtmMaxDdPct": 3.19,
+            "killSwitchTripped": false
+          }
+        ],
+        "byAsset": {
+          "GOLD": {
+            "signalsAttempted": 0,
+            "executedTrades": 0,
+            "rejectedSignals": 0,
+            "rejectedPct": 0,
+            "minLotCeilingRejects": 0,
+            "heatCapRejects": 0,
+            "forcedMinLotPct": 0,
+            "medianRiskPct": 0,
+            "p95RiskPct": 0,
+            "netR": 0,
+            "netPnlUsd": 0
+          },
+          "NAS100": {
+            "signalsAttempted": 58,
+            "executedTrades": 37,
+            "rejectedSignals": 21,
+            "rejectedPct": 36.21,
+            "minLotCeilingRejects": 21,
+            "heatCapRejects": 0,
+            "forcedMinLotPct": 100,
+            "medianRiskPct": 1.93,
+            "p95RiskPct": 2.43,
+            "netR": 5.13,
+            "netPnlUsd": 1156.95
+          },
+          "FX": {
+            "signalsAttempted": 28,
+            "executedTrades": 28,
+            "rejectedSignals": 0,
+            "rejectedPct": 0,
+            "minLotCeilingRejects": 0,
+            "heatCapRejects": 0,
+            "forcedMinLotPct": 14.29,
+            "medianRiskPct": 0.49,
+            "p95RiskPct": 0.64,
+            "netR": 2.05,
+            "netPnlUsd": 145.37
+          }
+        }
+      },
+      "oos4Fold_2x": {
+        "executedTrades": 65,
+        "netR": 4.61,
+        "netPnlUsd": 1092.33,
+        "profitFactorR": 1.21,
+        "profitFactorUsd": 1.44,
+        "effectiveMaxDdPct": 5.38,
+        "killSwitchHits": 0
+      },
+      "continuous24y_1x": {
+        "signalsAttempted": 143,
+        "executedTrades": 116,
+        "rejectedSignals": 27,
+        "rejectedPct": 18.88,
+        "rejectsByReason": {
+          "MIN_LOT_CEILING_BREACH": 27
+        },
+        "dailyLossCapBlockedDays": 0,
+        "forcedMinLotCount": 66,
+        "forcedMinLotPct": 56.9,
+        "riskPerTradePct": {
+          "target": 0.6,
+          "mean": 1.21,
+          "median": 1.27,
+          "p95": 2.45,
+          "max": 2.5
+        },
+        "netR": -0.27,
+        "netPnlUsd": 1180.89,
+        "netReturnPct": 11.81,
+        "profitFactorR": 0.99,
+        "profitFactorUsd": 1.3,
+        "monthlySharpe": 0.63,
+        "closedTradeMaxDdPct": 5.68,
+        "mtmMaxDdPct": 5.73,
+        "effectiveMaxDdPct": 5.73,
+        "breaches450Rollback": true,
+        "marginBelow450Pct": -1.23,
+        "maxLosingStreak": 4,
+        "breaches6SlStreakRollback": false,
+        "worstRealizedDayPct": -2.53,
+        "worstMtmDayPct": -2.53,
+        "worstSingleDayPct": -2.53,
+        "withinDailyCap350": true,
+        "killSwitchHits": 0,
+        "byAsset": {
+          "GOLD": {
+            "signalsAttempted": 0,
+            "executedTrades": 0,
+            "rejectedSignals": 0,
+            "rejectedPct": 0,
+            "minLotCeilingRejects": 0,
+            "heatCapRejects": 0,
+            "forcedMinLotPct": 0,
+            "medianRiskPct": 0,
+            "p95RiskPct": 0,
+            "netR": 0,
+            "netPnlUsd": 0
+          },
+          "NAS100": {
+            "signalsAttempted": 89,
+            "executedTrades": 62,
+            "rejectedSignals": 27,
+            "rejectedPct": 30.34,
+            "minLotCeilingRejects": 27,
+            "heatCapRejects": 0,
+            "forcedMinLotPct": 100,
+            "medianRiskPct": 1.84,
+            "p95RiskPct": 2.48,
+            "netR": 6.5,
+            "netPnlUsd": 1544.39
+          },
+          "FX": {
+            "signalsAttempted": 54,
+            "executedTrades": 54,
+            "rejectedSignals": 0,
+            "rejectedPct": 0,
+            "minLotCeilingRejects": 0,
+            "heatCapRejects": 0,
+            "forcedMinLotPct": 7.41,
+            "medianRiskPct": 0.48,
+            "p95RiskPct": 0.63,
+            "netR": -6.77,
+            "netPnlUsd": -363.5
+          }
+        }
+      },
+      "continuous24y_2x": {
+        "executedTrades": 108,
+        "netR": -5.9,
+        "netPnlUsd": 606.99,
+        "profitFactorR": 0.87,
+        "profitFactorUsd": 1.17,
+        "effectiveMaxDdPct": 8.29,
+        "killSwitchHits": 0
+      }
+    }
+  },
+  "supportingCounterfactuals": {
+    "MICRO_10K_001": {
+      "S1": {
+        "oos4Fold": {
+          "executedTrades": 164,
+          "rejectedPct": 0,
+          "forcedMinLotPct": 0,
+          "riskMedianPct": 0.55,
+          "riskP95Pct": 0.59,
+          "netR": 30.28,
+          "netPnlUsd": 1639.62,
+          "profitFactorUsd": 1.52,
+          "monthlySharpe": 1.55,
+          "effectiveMaxDdPct": 3.91,
+          "breaches450Rollback": false,
+          "worstSingleDayPct": -1.18,
+          "killSwitchHits": 0,
+          "stress2xNetUsd": 828.64,
+          "stress2xPfUsd": 1.24
+        },
+        "continuous24y": {
+          "executedTrades": 269,
+          "rejectedPct": 0.37,
+          "forcedMinLotPct": 0,
+          "riskMedianPct": 0.56,
+          "riskP95Pct": 0.6,
+          "netR": 25.1,
+          "netPnlUsd": 1389.56,
+          "profitFactorUsd": 1.24,
+          "monthlySharpe": 0.98,
+          "effectiveMaxDdPct": 8.4,
+          "breaches450Rollback": true,
+          "worstSingleDayPct": -1.76,
+          "killSwitchHits": 0,
+          "stress2xNetUsd": -915.99,
+          "stress2xPfUsd": 0.64
+        }
+      },
+      "S2": {
+        "oos4Fold": {
+          "executedTrades": 28,
+          "rejectedPct": 0,
+          "forcedMinLotPct": 0,
+          "riskMedianPct": 0.58,
+          "riskP95Pct": 0.6,
+          "netR": 2.91,
+          "netPnlUsd": 156.78,
+          "profitFactorUsd": 1.25,
+          "monthlySharpe": 0.54,
+          "effectiveMaxDdPct": 2.18,
+          "breaches450Rollback": false,
+          "worstSingleDayPct": -0.74,
+          "killSwitchHits": 0,
+          "stress2xNetUsd": -80.83,
+          "stress2xPfUsd": 0.89
+        },
+        "continuous24y": {
+          "executedTrades": 54,
+          "rejectedPct": 0,
+          "forcedMinLotPct": 0,
+          "riskMedianPct": 0.58,
+          "riskP95Pct": 0.6,
+          "netR": -4.65,
+          "netPnlUsd": -275.81,
+          "profitFactorUsd": 0.82,
+          "monthlySharpe": -0.4,
+          "effectiveMaxDdPct": 5.78,
+          "breaches450Rollback": true,
+          "worstSingleDayPct": -1.3,
+          "killSwitchHits": 0,
+          "stress2xNetUsd": -569.38,
+          "stress2xPfUsd": 0.65
+        }
+      }
+    },
+    "NATIVE_25K_010": {
+      "S1": {
+        "oos4Fold": {
+          "executedTrades": 165,
+          "rejectedPct": 0,
+          "forcedMinLotPct": 28.48,
+          "riskMedianPct": 0.51,
+          "riskP95Pct": 0.83,
+          "netR": 41.01,
+          "netPnlUsd": 6434.05,
+          "profitFactorUsd": 1.82,
+          "monthlySharpe": 2.08,
+          "effectiveMaxDdPct": 2.99,
+          "breaches450Rollback": false,
+          "worstSingleDayPct": -1.26,
+          "killSwitchHits": 0,
+          "stress2xNetUsd": 4798.75,
+          "stress2xPfUsd": 1.56
+        },
+        "continuous24y": {
+          "executedTrades": 270,
+          "rejectedPct": 0.37,
+          "forcedMinLotPct": 17.78,
+          "riskMedianPct": 0.49,
+          "riskP95Pct": 0.74,
+          "netR": 30.67,
+          "netPnlUsd": 4882.97,
+          "profitFactorUsd": 1.36,
+          "monthlySharpe": 1.14,
+          "effectiveMaxDdPct": 9.92,
+          "breaches450Rollback": true,
+          "worstSingleDayPct": -1.39,
+          "killSwitchHits": 0,
+          "stress2xNetUsd": -2355.26,
+          "stress2xPfUsd": 0.58
+        }
+      },
+      "S2": {
+        "oos4Fold": {
+          "executedTrades": 28,
+          "rejectedPct": 0,
+          "forcedMinLotPct": 0,
+          "riskMedianPct": 0.52,
+          "riskP95Pct": 0.59,
+          "netR": 2.72,
+          "netPnlUsd": 295.21,
+          "profitFactorUsd": 1.21,
+          "monthlySharpe": 0.46,
+          "effectiveMaxDdPct": 1.76,
+          "breaches450Rollback": false,
+          "worstSingleDayPct": -0.65,
+          "killSwitchHits": 0,
+          "stress2xNetUsd": -156.05,
+          "stress2xPfUsd": 0.9
+        },
+        "continuous24y": {
+          "executedTrades": 54,
+          "rejectedPct": 0,
+          "forcedMinLotPct": 0,
+          "riskMedianPct": 0.53,
+          "riskP95Pct": 0.59,
+          "netR": -4.68,
+          "netPnlUsd": -717.81,
+          "profitFactorUsd": 0.79,
+          "monthlySharpe": -0.45,
+          "effectiveMaxDdPct": 5.4,
+          "breaches450Rollback": true,
+          "worstSingleDayPct": -1.18,
+          "killSwitchHits": 0,
+          "stress2xNetUsd": -1455,
+          "stress2xPfUsd": 0.62
+        }
+      }
+    }
+  }
+}

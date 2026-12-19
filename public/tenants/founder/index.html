@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description"
+    content="The Founder builds algorithmic trading systems that turn market data into disciplined decisions.">
+  <title>The Founder | Algorithmic Systems &amp; Expert Advisors</title>
+  <link rel="stylesheet" href="/tenants/founder/assets/site.css?v=2">
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" data-route="/" href="/founder">
+        <strong>THE FOUNDER</strong>
+        <span>Expert Advisor • Algorithmic Systems</span>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+      <div class="nav-links">
+        <a data-route="/performance" href="/founder/performance">Performance</a>
+        <a data-route="/research" href="/founder/research">Research</a>
+        <a data-route="/terminal" href="/founder/terminal">Terminal MT5</a>
+        <a data-route="/about" href="/founder/about">About</a>
+        <a class="nav-cta" data-route="/chat" href="/founder/chat">Talk to Timmy AI</a>
+      </div>
+    </nav>
+
+    <!-- Live Market Ticker Tape (TradingView Real-Time Bar) -->
+    <div class="ticker-tape-container">
+      <div class="tradingview-widget-container">
+        <div class="tradingview-widget-container__widget"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js"
+          async>
+            {
+              "symbols": [
+                { "proName": "OANDA:XAUUSD", "title": "Gold Spot / USD" },
+                { "proName": "FX:EURUSD", "title": "EUR / USD" },
+                { "proName": "CAPITALCOM:DXY", "title": "US Dollar Index" },
+                { "proName": "FX:GBPUSD", "title": "GBP / USD" },
+                { "proName": "NASDAQ:NDX", "title": "Nasdaq 100" },
+                { "proName": "BINANCE:BTCUSDT", "title": "Bitcoin" }
+              ],
+                "showSymbolLogo": true,
+                  "isTransparent": true,
+                    "displayMode": "adaptive",
+                      "colorTheme": "dark",
+                        "locale": "en"
+            }
+          </script>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Expert Advisor / Algorithmic Systems</div>
+          <h1>Market data.<br><em>Disciplined</em><br>decisions.</h1>
+          <p class="hero-copy">I build systematic trading frameworks designed to identify market regimes, control risk,
+            and execute repeatable decisions without emotion.</p>
+          <div class="actions">
+            <a class="button primary" data-route="/robots" href="/founder/robots"><span>⚡</span> ROBOT ARSENAL &amp; EAS <span>&rarr;</span></a>
+            <a class="button" data-route="/chat" href="/founder/chat">Talk to Timmy AI</a>
+            <a class="button" href="#surveillance">Live Chart (XAUUSD)</a>
+          </div>
+        </div>
+        <div class="hero-aside-wrap">
+          <!-- TIMMY EXPERT ADVISOR ANIMATED AGENT CONSOLE -->
+          <div class="timmy-ea-card" id="timmy-ea-agent">
+            <!-- Tech corner brackets -->
+            <span class="tech-corner tc-tl"></span>
+            <span class="tech-corner tc-tr"></span>
+            <span class="tech-corner tc-bl"></span>
+            <span class="tech-corner tc-br"></span>
+
+            <div class="timmy-hud-header">
+              <div class="timmy-hud-status">
+                <span class="pulse-live"></span>
+                <strong class="timmy-title">TIMMY EA</strong>
+                <span class="timmy-subtitle">// EXPERT ADVISOR AGENT</span>
+              </div>
+              <div class="timmy-hud-badges">
+                <span class="timmy-live-tag">ONLINE</span>
+                <span class="telemetry-badge">v3.2 QUANT</span>
+              </div>
+            </div>
+
+            <!-- ANIMATED 3D ROBOT VIEWPORT -->
+            <div class="timmy-stage-container" id="timmy-interactive-stage">
+              <!-- Holographic background grid & scanline -->
+              <div class="timmy-holo-grid"></div>
+              <div class="timmy-scanline"></div>
+
+              <!-- Animated Canvas Visualizer -->
+              <canvas id="timmy-ea-canvas" width="400" height="210"></canvas>
+
+              <!-- Floating Holographic Data Badges -->
+              <div class="holo-chip chip-left">
+                <span class="chip-dot"></span>
+                <span class="chip-txt">M15 // XAUUSD</span>
+              </div>
+              <div class="holo-chip chip-right">
+                <span class="chip-dot"></span>
+                <span class="chip-txt">CIRCUIT: 5-STEP</span>
+              </div>
+
+              <!-- Real-time Frequency Spectrum Wave -->
+              <div class="timmy-freq-bars" id="timmy-freq-bars" aria-hidden="true"></div>
+            </div>
+
+            <!-- LIVE THOUGHT STREAM / TYPEWRITER CONSOLE -->
+            <div class="timmy-thought-box">
+              <div class="thought-prefix">
+                <span class="prompt-arrow">&gt;_</span>
+                <span class="prompt-id">TIMMY:</span>
+              </div>
+              <div class="thought-content">
+                <span id="timmy-typewriter-text">Monitoring market regimes &amp; session liquidity...</span>
+                <span class="type-cursor">_</span>
+              </div>
+            </div>
+
+            <!-- MINI QUANT METRICS BAR -->
+            <div class="timmy-metrics-bar">
+              <div class="t-mini-stat">
+                <small>MARKET SESSIONS</small>
+                <span>LON <strong style="color:var(--acid);">OPEN</strong> &bull; NY <strong style="color:var(--acid);">OPEN</strong></span>
+              </div>
+              <div class="t-mini-stat">
+                <small>EXECUTION</small>
+                <span>BAR-OPEN ZERO LAG</span>
+              </div>
+              <a class="t-mini-stat t-mini-stat-link" data-route="/robots" href="/founder/robots" title="Explore Robot Arsenal">
+                <small>ACTIVE EAs &rarr;</small>
+                <span style="color:var(--acid); font-weight:700;">04 DEPLOYED</span>
+              </a>
+            </div>
+
+            <!-- INTERACTIVE ACTION CTA -->
+            <a class="timmy-launch-btn" data-route="/chat" href="/founder/chat" title="Mulai percakapan langsung dengan Timmy AI">
+              <span class="btn-icon">⚡</span>
+              <span class="btn-text">Talk to Timmy AI</span>
+              <span class="btn-arrow">&rarr;</span>
+            </a>
+          </div>
+
+          <!-- SYSTEM ARCHITECTURE INDEX -->
+          <aside class="hero-index" aria-label="System index">
+            <div class="index-item">
+              <b>01</b>
+              <div><strong>Observe</strong><span>Read market structure &amp; liquidity</span></div>
+            </div>
+            <div class="index-item">
+              <b>02</b>
+              <div><strong>Classify</strong><span>Detect the active regime</span></div>
+            </div>
+            <div class="index-item">
+              <b>03</b>
+              <div><strong>Decide</strong><span>Apply strategy &amp; signal rules</span></div>
+            </div>
+            <div class="index-item">
+              <b>04</b>
+              <div><strong>Protect</strong><span>Control capital at risk &amp; drawdown</span></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 00 / LIVE MARKET SURVEILLANCE CHART (TradingView Real-Time XAUUSD) -->
+    <section class="section" id="surveillance">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">00 / Live Surveillance</div>
+            <h2>Gold Momentum Chart.</h2>
+          </div>
+          <p class="section-intro">Real-time market surveillance for XAUUSD (M15). Used by The Founder's algorithmic
+            frameworks to monitor session liquidity, momentum expansion, and volatility breakout triggers.</p>
+        </div>
+
+        <div class="chart-panel">
+          <div class="chart-toolbar">
+            <div class="chart-meta">
+              <span class="pulse-live"></span>
+              <strong>OANDA:XAUUSD</strong>
+              <span class="tag" id="chart-timeframe-tag">M15 &bull; Gold Momentum EA</span>
+              <a class="chart-arsenal-badge" data-route="/robots" href="/founder/robots"
+                title="Explore all algorithmic models">
+                <span>⚡</span> Explore All 4 EAs &rarr;
+              </a>
+            </div>
+            <div class="chart-timeframe-selector" role="group" aria-label="Chart Timeframe">
+              <span class="tf-label">TIMEFRAME:</span>
+              <button type="button" class="tf-btn" data-tf="M5" data-interval="5">M5</button>
+              <button type="button" class="tf-btn active" data-tf="M15" data-interval="15">M15</button>
+              <button type="button" class="tf-btn" data-tf="H1" data-interval="60">H1</button>
+              <button type="button" class="tf-btn" data-tf="H4" data-interval="240">H4</button>
+              <button type="button" class="tf-btn" data-tf="D1" data-interval="D">D1</button>
+            </div>
+            <div class="chart-status">
+              <span class="dim">ACTIVE REGIME:</span>
+              <span class="regime-tag" id="chart-active-regime">MOMENTUM EXPANSION</span>
+            </div>
+          </div>
+          <div class="chart-embed-wrap">
+            <div id="tradingview-chart-container" style="height:100%;width:100%">
+              <div class="tradingview-widget-container" style="height:100%;width:100%">
+                <div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div>
+                <script type="text/javascript"
+                  src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+                    {
+                      "autosize": true,
+                        "symbol": "OANDA:XAUUSD",
+                          "interval": "15",
+                            "timezone": "Asia/Jakarta",
+                              "theme": "dark",
+                                "style": "1",
+                                  "locale": "en",
+                                    "backgroundColor": "#07100d",
+                                      "gridColor": "rgba(215, 235, 223, 0.05)",
+                                        "hide_top_toolbar": false,
+                                          "hide_legend": false,
+                                            "allow_symbol_change": true,
+                                              "save_image": false,
+                                                "calendar": false,
+                                                  "studies": [
+                                                    "STD;EMA",
+                                                    "STD;RSI"
+                                                  ],
+                                                    "support_host": "https://www.tradingview.com"
+                    }
+                  </script>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / TIMMY AI -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">01 / Timmy AI</div>
+            <h2>Explore the system.</h2>
+          </div>
+          <p class="section-intro">Ask Timmy AI about trading strategy, market analysis, robot development, and risk
+            management. Start from a question, not a sales pitch.</p>
+        </div>
+        <div class="ai-panel">
+          <div class="ai-copy">
+            <div>
+              <div class="eyebrow">AI research interface</div>
+              <h3>A direct line to systematic thinking.</h3>
+            </div>
+            <a class="button primary" data-route="/chat" href="/founder/chat">Start conversation <span>&rarr;</span></a>
+          </div>
+          <div class="ai-topics">
+            <a class="topic" data-route="/chat?prompt=Analyze%20the%20current%20market%20regime" href="/founder/chat">
+              <span>01 / CONTEXT</span>
+              <strong>Market analysis</strong>
+            </a>
+            <a class="topic" data-route="/chat?prompt=How%20do%20you%20validate%20a%20trading%20strategy"
+              href="/founder/chat">
+              <span>02 / EDGE</span>
+              <strong>Trading strategy</strong>
+            </a>
+            <a class="topic" data-route="/chat?prompt=Explain%20your%20EA%20development%20process" href="/founder/chat">
+              <span>03 / BUILD</span>
+              <strong>Robot development</strong>
+            </a>
+            <a class="topic" data-route="/chat?prompt=How%20should%20drawdown%20risk%20be%20controlled"
+              href="/founder/chat">
+              <span>04 / PROTECT</span>
+              <strong>Risk management</strong>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / METHODOLOGY -->
+    <section class="section" id="method">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">02 / Methodology</div>
+            <h2>How The Founder thinks.</h2>
+          </div>
+          <p class="section-intro">A trading idea only becomes a system when every transition, from observation to
+            execution, is explicit and testable.</p>
+        </div>
+        <div class="thinking-layout">
+          <div class="method-list" role="tablist" aria-label="Methodology">
+            <button class="method-button" data-method="market" aria-selected="true">
+              <span>01</span><strong>Market</strong><span>Observe</span>
+            </button>
+            <button class="method-button" data-method="data" aria-selected="false">
+              <span>02</span><strong>Data</strong><span>Measure</span>
+            </button>
+            <button class="method-button" data-method="regime" aria-selected="false">
+              <span>03</span><strong>Regime</strong><span>Classify</span>
+            </button>
+            <button class="method-button" data-method="strategy" aria-selected="false">
+              <span>04</span><strong>Strategy</strong><span>Decide</span>
+            </button>
+            <button class="method-button" data-method="risk" aria-selected="false">
+              <span>05</span><strong>Risk</strong><span>Protect</span>
+            </button>
+            <button class="method-button" data-method="execution" aria-selected="false">
+              <span>06</span><strong>Execution</strong><span>Deliver</span>
+            </button>
+          </div>
+          <div class="method-detail" data-method-detail>
+            <div>
+              <div class="eyebrow">Selected layer</div>
+              <h3>Market</h3>
+              <p>Start with structure, liquidity, and the economic context before searching for a trade.</p>
+            </div>
+            <div class="detail-tags">
+              <span>Structure</span>
+              <span>Liquidity</span>
+              <span>Context</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / SYSTEMS & ROBOT ARSENAL WITH TRADER METRICS -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">03 / Systems</div>
+            <h2>Robot arsenal.</h2>
+          </div>
+          <div class="section-head-right">
+            <p class="section-intro">Each system begins with a market hypothesis, then earns its place through
+              validation, risk constraints, and operational monitoring.</p>
+            <div class="section-head-actions">
+              <a class="button-sm primary-sm" data-route="/robots" href="/founder/robots">
+                View Full Arsenal Catalog &rarr;
+              </a>
+              <button type="button" class="button-sm" data-action="open-ea-upload">
+                + Import EA (.mq5)
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="cards" id="arsenal-cards-grid">
+          <!-- Fallback initial cards (hydrated from Firestore dynamically by site.js) -->
+          <a class="card" data-route="/robots/gold-momentum" href="/founder/robots/gold-momentum" data-robot-card="gold-momentum">
+            <div class="card-top-row">
+              <span class="card-no">01 / SYSTEM</span>
+              <span class="system-status-pill"><span class="pulse-live"></span> LIVE ACTIVE</span>
+            </div>
+            <h3>Gold Momentum</h3>
+            <p>Regime-filtered momentum framework for liquid London &amp; New York gold sessions.</p>
+            <div class="system-metrics-grid">
+              <div class="metric-mini" data-metric="winrate"><small>WIN RATE</small><strong>68.4%</strong></div>
+              <div class="metric-mini" data-metric="profit-factor"><small>PROFIT FACTOR</small><strong>2.18</strong></div>
+              <div class="metric-mini" data-metric="max-dd"><small>MAX DD</small><strong>4.2%</strong></div>
+            </div>
+            <div class="card-meta">
+              <span data-metric="tf-tag">XAUUSD &bull; M15</span>
+              <span class="accent-link">Inspect Model &rarr;</span>
+            </div>
+          </a>
+
+          <a class="card" data-route="/robots" href="/founder/robots" data-robot-card="trend-matrix">
+            <div class="card-top-row">
+              <span class="card-no">02 / SYSTEM</span>
+              <span class="system-status-pill"><span class="pulse-live"></span> LIVE ACTIVE</span>
+            </div>
+            <h3>Trend Matrix</h3>
+            <p>Multi-factor trend participation with defensive exposure logic across major liquid pairs.</p>
+            <div class="system-metrics-grid">
+              <div class="metric-mini" data-metric="winrate"><small>WIN RATE</small><strong>62.1%</strong></div>
+              <div class="metric-mini" data-metric="profit-factor"><small>PROFIT FACTOR</small><strong>1.94</strong></div>
+              <div class="metric-mini" data-metric="max-dd"><small>MAX DD</small><strong>5.8%</strong></div>
+            </div>
+            <div class="card-meta">
+              <span data-metric="tf-tag">EURUSD &bull; H1</span>
+              <span class="accent-link">Inspect Model &rarr;</span>
+            </div>
+          </a>
+
+          <a class="card" data-route="/robots" href="/founder/robots" data-robot-card="breakout-engine">
+            <div class="card-top-row">
+              <span class="card-no">03 / SYSTEM</span>
+              <span class="system-status-pill"><span class="pulse-live"></span> LIVE ACTIVE</span>
+            </div>
+            <h3>Breakout Engine</h3>
+            <p>Volatility expansion model designed for adaptive liquidity capture across index and metals.</p>
+            <div class="system-metrics-grid">
+              <div class="metric-mini" data-metric="winrate"><small>WIN RATE</small><strong>59.7%</strong></div>
+              <div class="metric-mini" data-metric="profit-factor"><small>PROFIT FACTOR</small><strong>2.35</strong></div>
+              <div class="metric-mini" data-metric="max-dd"><small>MAX DD</small><strong>6.1%</strong></div>
+            </div>
+            <div class="card-meta">
+              <span data-metric="tf-tag">Multi-asset &bull; Adaptive</span>
+              <span class="accent-link">Inspect Model &rarr;</span>
+            </div>
+          </a>
+
+          <a class="card" data-route="/robots/martingale-trailing" href="/founder/robots/martingale-trailing" data-robot-card="martingale-trailing">
+            <div class="card-top-row">
+              <span class="card-no">04 / SYSTEM</span>
+              <span class="system-status-pill"><span class="pulse-live"></span> LIVE ACTIVE</span>
+            </div>
+            <h3>Martingale Trailing</h3>
+            <p>Counter-candle mean reversion with directional recovery and adaptive trailing stop.</p>
+            <div class="system-metrics-grid">
+              <div class="metric-mini" data-metric="winrate"><small>WIN RATE</small><strong>71.8%</strong></div>
+              <div class="metric-mini" data-metric="profit-factor"><small>PROFIT FACTOR</small><strong>2.05</strong></div>
+              <div class="metric-mini" data-metric="max-dd"><small>MAX DD</small><strong>8.2%</strong></div>
+            </div>
+            <div class="card-meta">
+              <span data-metric="tf-tag">XAUUSD &bull; M15</span>
+              <span class="accent-link">Inspect Model &rarr;</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- HIGH-IMPACT NEWS FILTER STRIP -->
+    <section class="news-filter-strip">
+      <div class="container news-strip-inner">
+        <div class="news-pill"><span class="pulse-orange"></span> EA SAFETY FILTER</div>
+        <div class="news-copy">
+          <strong>High-Impact Event Watch: US CPI &amp; FOMC Interest Rate</strong>
+          <span>Algorithmic news shield active &bull; System auto-hedges or halts execution &plusmn;30m around
+            high-volatility releases.</span>
+        </div>
+        <a class="button-sm"
+          data-route="/chat?prompt=Bagaimana%20cara%20kerja%20news%20filter%20pada%20Gold%20Momentum%20EA"
+          href="/founder/chat">
+          Ask Timmy AI &rarr;
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- EA (.mq5) UPLOAD & MANUAL ROBOT MODAL -->
+  <div id="ea-upload-modal" class="ea-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="ea-modal-card">
+      <div class="ea-modal-header">
+        <div>
+          <span class="card-no" style="font-size:0.65rem;letter-spacing:0.08em;">MQL5 COMPILER &amp; QUANT INGESTION</span>
+          <h3 id="modal-title">Kelola &amp; Tambah Robot Arsenal</h3>
+        </div>
+        <button type="button" class="ea-modal-close" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="ea-modal-body">
+        <div id="ea-alert-box" class="ea-alert"></div>
+
+        <!-- TABS -->
+        <div class="modal-tabs">
+          <button type="button" class="modal-tab-btn active" data-tab="tab-upload-ea">⚡ Upload File (.mq5)</button>
+          <button type="button" class="modal-tab-btn" data-tab="tab-manual-ea">📝 Formulir Manual</button>
+        </div>
+
+        <!-- TAB 1: UPLOAD MQL5 -->
+        <div id="tab-upload-ea" class="tab-pane active">
+          <div class="dropzone" id="ea-dropzone">
+            <input type="file" id="ea-file-input" accept=".mq5,.mq4,.txt" style="display:none;">
+            <span class="dropzone-icon">⚡</span>
+            <strong>Drag and drop your .mq5 source file here</strong>
+            <p>Or click to browse from your computer &bull; MetaTrader 5 Expert Advisor (.mq5)</p>
+          </div>
+
+          <div id="ea-preview-panel" class="ea-preview-panel">
+            <div class="ea-preview-header">
+              <div class="ea-preview-title">
+                <h4 id="preview-ea-title">Expert Advisor</h4>
+                <span id="preview-ea-author">Author &bull; Version &bull; Symbol</span>
+              </div>
+              <span id="preview-ea-regime" class="ea-badge-pill">DYNAMIC MODEL</span>
+            </div>
+
+            <div class="ea-parsed-stats">
+              <div class="ea-stat-box">
+                <small>Simulated WR</small>
+                <strong id="preview-ea-winrate">--</strong>
+              </div>
+              <div class="ea-stat-box">
+                <small>Profit Factor</small>
+                <strong id="preview-ea-pf">--</strong>
+              </div>
+              <div class="ea-stat-box">
+                <small>Max DD</small>
+                <strong id="preview-ea-dd">--</strong>
+              </div>
+              <div class="ea-stat-box">
+                <small>Sample Trades</small>
+                <strong id="preview-ea-trades">--</strong>
+              </div>
+            </div>
+
+            <div style="margin-bottom: 8px;">
+              <span class="tf-label" style="display:block;margin-bottom:6px;">PARSED INPUTS &amp; PARAMETERS:</span>
+              <div class="ea-inputs-preview">
+                <table class="ea-inputs-table">
+                  <thead>
+                    <tr>
+                      <th>Type</th>
+                      <th>Parameter</th>
+                      <th>Default Value</th>
+                      <th>Comment</th>
+                    </tr>
+                  </thead>
+                  <tbody id="preview-ea-inputs-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="ea-modal-footer" style="padding: 14px 0 0; margin-top: 14px; border-top: 1px solid var(--line);">
+            <button type="button" class="btn-secondary" data-action="close-ea-modal">Batal</button>
+            <button type="button" class="btn-primary" id="ea-publish-btn" disabled>Publish ke Firestore &amp; Sync Timmy AI</button>
+          </div>
+        </div>
+
+        <!-- TAB 2: MANUAL INPUT -->
+        <div id="tab-manual-ea" class="tab-pane">
+          <form id="manual-robot-form">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="manual-title">Nama Robot / System *</label>
+                <input type="text" id="manual-title" placeholder="Contoh: Scalper Momentum Pro" required>
+              </div>
+              <div class="form-group">
+                <label for="manual-author">Author / Developer</label>
+                <input type="text" id="manual-author" placeholder="The Founder / Timmy Quant" value="The Founder">
+              </div>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label for="manual-symbol">Simbol Target *</label>
+                <select id="manual-symbol">
+                  <option value="XAUUSD">XAUUSD (Gold)</option>
+                  <option value="EURUSD">EURUSD</option>
+                  <option value="GBPUSD">GBPUSD</option>
+                  <option value="US30">US30 (Dow Jones)</option>
+                  <option value="BTCUSD">BTCUSD (Crypto)</option>
+                  <option value="Multi-asset">Multi-asset</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="manual-timeframe">Default Timeframe *</label>
+                <select id="manual-timeframe">
+                  <option value="M5">M5</option>
+                  <option value="M15" selected>M15</option>
+                  <option value="H1">H1</option>
+                  <option value="H4">H4</option>
+                  <option value="D1">D1</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="manual-regime">Regime / Strategi *</label>
+                <input type="text" id="manual-regime" placeholder="MOMENTUM &amp; TREND" value="MOMENTUM BREAKOUT">
+              </div>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label for="manual-winrate">Win Rate (%) *</label>
+                <input type="number" id="manual-winrate" step="0.1" min="1" max="99" value="70.5" required>
+              </div>
+              <div class="form-group">
+                <label for="manual-pf">Profit Factor *</label>
+                <input type="number" id="manual-pf" step="0.01" min="1" max="10" value="2.15" required>
+              </div>
+              <div class="form-group">
+                <label for="manual-dd">Max Drawdown (%) *</label>
+                <input type="number" id="manual-dd" step="0.1" min="0.1" max="50" value="6.0" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="manual-desc">Deskripsi Singkat Model *</label>
+              <textarea id="manual-desc" rows="3" placeholder="Jelaskan hipotesis trading, mekanisme entry/exit, dan manajemen risiko sistem..." required></textarea>
+            </div>
+
+            <div class="ea-modal-footer" style="padding: 14px 0 0; margin-top: 8px; border-top: 1px solid var(--line);">
+              <button type="button" class="btn-secondary" data-action="close-ea-modal">Batal</button>
+              <button type="submit" class="btn-primary" id="btn-submit-manual-robot">Simpan ke Firestore &amp; Sync Timmy AI</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING QUICK ACCESS DOCK PILL -->
+  <a class="floating-arsenal-pill" data-route="/robots" href="/founder/robots" title="Explore Robot Arsenal & Tambah EA">
+    <span class="pulse-live"></span>
+    <div class="f-pill-text">
+      <strong>Robot Arsenal</strong>
+      <small>Active EAs &bull; Tambah Robot</small>
+    </div>
+    <span class="f-pill-arrow">&rarr;</span>
+  </a>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>The Founder / Algorithmic Systems</span>
+      <span>Powered by Syord</span>
+    </div>
+  </footer>
+
+  <script src="/tenants/founder/assets/site.js?v=3"></script>
+</body>
+
+</html>

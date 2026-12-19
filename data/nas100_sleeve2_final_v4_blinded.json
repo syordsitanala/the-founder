@@ -1,0 +1,2163 @@
+{
+  "schema": "NAS100_SLEEVE2_FINAL_V4_BLINDED_V1",
+  "runTimestampEpochMs": 1796317836426,
+  "elapsedSeconds": 52.85,
+  "antiLeakageScope": {
+    "preSliceOnly": true,
+    "wfaUsableEndUtc": "2026-04-15T19:00:00.000Z",
+    "sealedTailExcluded": true,
+    "lockedFilesModified": 0,
+    "registryMutated": false
+  },
+  "step1Ablation": {
+    "C1": {
+      "id": "C1",
+      "label": "C1 — A2 (Skip NY Open) + F3 (ER >= 0.40) [Simplest]",
+      "bear2022": {
+        "trades": 39,
+        "winRatePct": 46.15,
+        "grossR": 3.85,
+        "frictionR": 1.43,
+        "netR": 2.43,
+        "expectancyR": 0.062,
+        "profitFactor": 1.11,
+        "sharpeRatio": 0.28,
+        "maxDrawdownPct": 2.86,
+        "netPnlUsd": 102.07,
+        "cagrPct": 1.02,
+        "byEngine": {
+          "F3_LONG": {
+            "trades": 14,
+            "wins": 5,
+            "netR": 3.17,
+            "wrPct": 35.71
+          },
+          "F3_SHORT": {
+            "trades": 6,
+            "wins": 3,
+            "netR": 4.38,
+            "wrPct": 50
+          },
+          "A2_LONG": {
+            "trades": 19,
+            "wins": 10,
+            "netR": -5.13,
+            "wrPct": 52.63
+          }
+        },
+        "ddAt025Pct": 0.83,
+        "stress2xNetR": 1.7,
+        "stress2xPf": 1.08,
+        "ks2x": 0
+      },
+      "period2021to2023_1x": {
+        "trades": 271,
+        "winRatePct": 42.07,
+        "grossR": 35.89,
+        "frictionR": 11.22,
+        "netR": 24.67,
+        "expectancyR": 0.091,
+        "profitFactor": 1.16,
+        "sharpeRatio": 0.62,
+        "maxDrawdownPct": 6.99,
+        "netPnlUsd": 1361.23,
+        "cagrPct": 4.35,
+        "byEngine": {
+          "F3_LONG": {
+            "trades": 146,
+            "wins": 54,
+            "netR": 21.01,
+            "wrPct": 36.99
+          },
+          "A2_LONG": {
+            "trades": 74,
+            "wins": 43,
+            "netR": 0.6,
+            "wrPct": 58.11
+          },
+          "F3_SHORT": {
+            "trades": 51,
+            "wins": 17,
+            "netR": 3.06,
+            "wrPct": 33.33
+          }
+        },
+        "ks": 0
+      },
+      "period2021to2023_2x": {
+        "trades": 272,
+        "netR": 15.03,
+        "pf": 1.1,
+        "ddAt060Pct": 7.52,
+        "ddAt025Pct": 2.54,
+        "ks": 0
+      },
+      "oos2023to2026_1x": {
+        "trades": 166,
+        "winRatePct": 46.39,
+        "grossR": 29.24,
+        "frictionR": 4.55,
+        "netR": 24.69,
+        "expectancyR": 0.149,
+        "profitFactor": 1.28,
+        "sharpeRatio": 1.07,
+        "maxDrawdownPct": 5.61,
+        "netPnlUsd": 1248.33,
+        "cagrPct": 7.39,
+        "byEngine": {
+          "A2_LONG": {
+            "trades": 47,
+            "wins": 34,
+            "netR": 7.62,
+            "wrPct": 72.34
+          },
+          "F3_LONG": {
+            "trades": 92,
+            "wins": 33,
+            "netR": 9.46,
+            "wrPct": 35.87
+          },
+          "F3_SHORT": {
+            "trades": 27,
+            "wins": 10,
+            "netR": 7.6,
+            "wrPct": 37.04
+          }
+        },
+        "chainedMaxDrawdownPct": 5.61,
+        "worstFoldMaxDrawdownPct": 5.61,
+        "profitableFolds": "3/4",
+        "foldNetRs": [
+          3.16,
+          7.52,
+          16.47,
+          -2.46
+        ],
+        "killSwitchFolds": 0,
+        "ddAt025Pct": 2.79
+      },
+      "oos2023to2026_2x": {
+        "netR": 22.35,
+        "pf": 1.25,
+        "ddAt060Pct": 5.71,
+        "ddAt025Pct": 2.83,
+        "ks": 0
+      },
+      "cont53y": {
+        "trades": 534,
+        "winRatePct": 42.88,
+        "grossR": 73.78,
+        "frictionR": 19.24,
+        "netR": 54.53,
+        "expectancyR": 0.102,
+        "profitFactor": 1.19,
+        "sharpeRatio": 0.74,
+        "maxDrawdownPct": 7.94,
+        "netPnlUsd": 2952.65,
+        "cagrPct": 5.01,
+        "byEngine": {
+          "F3_LONG": {
+            "trades": 292,
+            "wins": 106,
+            "netR": 33.98,
+            "wrPct": 36.3
+          },
+          "A2_LONG": {
+            "trades": 143,
+            "wins": 90,
+            "netR": 10.69,
+            "wrPct": 62.94
+          },
+          "F3_SHORT": {
+            "trades": 99,
+            "wins": 33,
+            "netR": 9.86,
+            "wrPct": 33.33
+          }
+        },
+        "ddAt025Pct": 2.68,
+        "netUsdAt025": 1055.42,
+        "cagrAt025Pct": 1.91,
+        "ks": 0
+      },
+      "yearly5y": {
+        "2021": {
+          "trades": 112,
+          "winRatePct": 41.96,
+          "grossR": 17.84,
+          "frictionR": 4.81,
+          "netR": 13.03,
+          "expectancyR": 0.116,
+          "profitFactor": 1.22,
+          "sharpeRatio": 0.89,
+          "maxDrawdownPct": 6.54,
+          "netPnlUsd": 678.08,
+          "cagrPct": 6.78,
+          "byEngine": {
+            "F3_LONG": {
+              "trades": 71,
+              "wins": 27,
+              "netR": 7.43,
+              "wrPct": 38.03
+            },
+            "A2_LONG": {
+              "trades": 26,
+              "wins": 15,
+              "netR": 3.43,
+              "wrPct": 57.69
+            },
+            "F3_SHORT": {
+              "trades": 15,
+              "wins": 5,
+              "netR": 2.17,
+              "wrPct": 33.33
+            }
+          }
+        },
+        "2022": {
+          "trades": 39,
+          "winRatePct": 46.15,
+          "grossR": 3.85,
+          "frictionR": 1.43,
+          "netR": 2.43,
+          "expectancyR": 0.062,
+          "profitFactor": 1.11,
+          "sharpeRatio": 0.28,
+          "maxDrawdownPct": 2.96,
+          "netPnlUsd": 74.94,
+          "cagrPct": 0.75,
+          "byEngine": {
+            "F3_LONG": {
+              "trades": 14,
+              "wins": 5,
+              "netR": 3.17,
+              "wrPct": 35.71
+            },
+            "F3_SHORT": {
+              "trades": 6,
+              "wins": 3,
+              "netR": 4.38,
+              "wrPct": 50
+            },
+            "A2_LONG": {
+              "trades": 19,
+              "wins": 10,
+              "netR": -5.13,
+              "wrPct": 52.63
+            }
+          }
+        },
+        "2023": {
+          "trades": 120,
+          "winRatePct": 40.83,
+          "grossR": 14.2,
+          "frictionR": 4.98,
+          "netR": 9.21,
+          "expectancyR": 0.077,
+          "profitFactor": 1.13,
+          "sharpeRatio": 0.59,
+          "maxDrawdownPct": 6.27,
+          "netPnlUsd": 608.21,
+          "cagrPct": 6.08,
+          "byEngine": {
+            "F3_LONG": {
+              "trades": 61,
+              "wins": 22,
+              "netR": 10.41,
+              "wrPct": 36.07
+            },
+            "A2_LONG": {
+              "trades": 29,
+              "wins": 18,
+              "netR": 2.29,
+              "wrPct": 62.07
+            },
+            "F3_SHORT": {
+              "trades": 30,
+              "wins": 9,
+              "netR": -3.49,
+              "wrPct": 30
+            }
+          }
+        },
+        "2024": {
+          "trades": 145,
+          "winRatePct": 40.69,
+          "grossR": 12.92,
+          "frictionR": 4.93,
+          "netR": 7.99,
+          "expectancyR": 0.055,
+          "profitFactor": 1.1,
+          "sharpeRatio": 0.48,
+          "maxDrawdownPct": 8.85,
+          "netPnlUsd": 408.62,
+          "cagrPct": 4.09,
+          "byEngine": {
+            "F3_SHORT": {
+              "trades": 29,
+              "wins": 9,
+              "netR": 1.56,
+              "wrPct": 31.03
+            },
+            "F3_LONG": {
+              "trades": 80,
+              "wins": 27,
+              "netR": 3.27,
+              "wrPct": 33.75
+            },
+            "A2_LONG": {
+              "trades": 36,
+              "wins": 23,
+              "netR": 3.16,
+              "wrPct": 63.89
+            }
+          }
+        },
+        "2025": {
+          "trades": 97,
+          "winRatePct": 49.48,
+          "grossR": 23.97,
+          "frictionR": 2.64,
+          "netR": 21.33,
+          "expectancyR": 0.22,
+          "profitFactor": 1.45,
+          "sharpeRatio": 1.57,
+          "maxDrawdownPct": 3.21,
+          "netPnlUsd": 1171.04,
+          "cagrPct": 11.71,
+          "byEngine": {
+            "F3_LONG": {
+              "trades": 53,
+              "wins": 21,
+              "netR": 8.87,
+              "wrPct": 39.62
+            },
+            "F3_SHORT": {
+              "trades": 14,
+              "wins": 6,
+              "netR": 6.8,
+              "wrPct": 42.86
+            },
+            "A2_LONG": {
+              "trades": 30,
+              "wins": 21,
+              "netR": 5.66,
+              "wrPct": 70
+            }
+          }
+        },
+        "2026_YTD": {
+          "trades": 21,
+          "winRatePct": 38.1,
+          "grossR": 1,
+          "frictionR": 0.46,
+          "netR": 0.54,
+          "expectancyR": 0.026,
+          "profitFactor": 1.04,
+          "sharpeRatio": 0.14,
+          "maxDrawdownPct": 3.64,
+          "netPnlUsd": 11.76,
+          "cagrPct": 0,
+          "byEngine": {
+            "F3_SHORT": {
+              "trades": 5,
+              "wins": 1,
+              "netR": -1.56,
+              "wrPct": 20
+            },
+            "F3_LONG": {
+              "trades": 13,
+              "wins": 4,
+              "netR": 0.83,
+              "wrPct": 30.77
+            },
+            "A2_LONG": {
+              "trades": 3,
+              "wins": 3,
+              "netR": 1.27,
+              "wrPct": 100
+            }
+          }
+        }
+      },
+      "gate3Passed": false
+    },
+    "C2": {
+      "id": "C2",
+      "label": "C2 — A2 (Skip NY Open + D1 EMA200) + F3 (ER >= 0.40)",
+      "bear2022": {
+        "trades": 25,
+        "winRatePct": 40,
+        "grossR": 6.12,
+        "frictionR": 0.97,
+        "netR": 5.15,
+        "expectancyR": 0.206,
+        "profitFactor": 1.34,
+        "sharpeRatio": 0.63,
+        "maxDrawdownPct": 2.19,
+        "netPnlUsd": 275.33,
+        "cagrPct": 2.75,
+        "byEngine": {
+          "F3_LONG": {
+            "trades": 14,
+            "wins": 5,
+            "netR": 3.17,
+            "wrPct": 35.71
+          },
+          "F3_SHORT": {
+            "trades": 6,
+            "wins": 3,
+            "netR": 4.38,
+            "wrPct": 50
+          },
+          "A2_LONG": {
+            "trades": 5,
+            "wins": 2,
+            "netR": -2.41,
+            "wrPct": 40
+          }
+        },
+        "ddAt025Pct": 0.56,
+        "stress2xNetR": 4.72,
+        "stress2xPf": 1.3,
+        "ks2x": 0
+      },
+      "period2021to2023_1x": {
+        "trades": 253,
+        "winRatePct": 40.71,
+        "grossR": 36.9,
+        "frictionR": 10.62,
+        "netR": 26.28,
+        "expectancyR": 0.104,
+        "profitFactor": 1.18,
+        "sharpeRatio": 0.67,
+        "maxDrawdownPct": 6.99,
+        "netPnlUsd": 1469.65,
+        "cagrPct": 4.68,
+        "byEngine": {
+          "F3_LONG": {
+            "trades": 146,
+            "wins": 54,
+            "netR": 21.01,
+            "wrPct": 36.99
+          },
+          "A2_LONG": {
+            "trades": 56,
+            "wins": 32,
+            "netR": 2.21,
+            "wrPct": 57.14
+          },
+          "F3_SHORT": {
+            "trades": 51,
+            "wins": 17,
+            "netR": 3.06,
+            "wrPct": 33.33
+          }
+        },
+        "ks": 0
+      },
+      "period2021to2023_2x": {
+        "trades": 254,
+        "netR": 17.06,
+        "pf": 1.11,
+        "ddAt060Pct": 7.52,
+        "ddAt025Pct": 2.54,
+        "ks": 0
+      },
+      "oos2023to2026_1x": {
+        "trades": 163,
+        "winRatePct": 46.01,
+        "grossR": 28.87,
+        "frictionR": 4.49,
+        "netR": 24.37,
+        "expectancyR": 0.15,
+        "profitFactor": 1.28,
+        "sharpeRatio": 1.06,
+        "maxDrawdownPct": 5.61,
+        "netPnlUsd": 1266.1,
+        "cagrPct": 7.49,
+        "byEngine": {
+          "A2_LONG": {
+            "trades": 44,
+            "wins": 32,
+            "netR": 7.31,
+            "wrPct": 72.73
+          },
+          "F3_LONG": {
+            "trades": 92,
+            "wins": 33,
+            "netR": 9.46,
+            "wrPct": 35.87
+          },
+          "F3_SHORT": {
+            "trades": 27,
+            "wins": 10,
+            "netR": 7.6,
+            "wrPct": 37.04
+          }
+        },
+        "chainedMaxDrawdownPct": 5.61,
+        "worstFoldMaxDrawdownPct": 5.61,
+        "profitableFolds": "3/4",
+        "foldNetRs": [
+          3.16,
+          7.55,
+          16.47,
+          -2.81
+        ],
+        "killSwitchFolds": 0,
+        "ddAt025Pct": 2.79
+      },
+      "oos2023to2026_2x": {
+        "netR": 22.07,
+        "pf": 1.25,
+        "ddAt060Pct": 5.71,
+        "ddAt025Pct": 2.83,
+        "ks": 0
+      },
+      "cont53y": {
+        "trades": 513,
+        "winRatePct": 42.11,
+        "grossR": 74.42,
+        "frictionR": 18.59,
+        "netR": 55.83,
+        "expectancyR": 0.109,
+        "profitFactor": 1.2,
+        "sharpeRatio": 0.76,
+        "maxDrawdownPct": 7.9,
+        "netPnlUsd": 3220.28,
+        "cagrPct": 5.42,
+        "byEngine": {
+          "F3_LONG": {
+            "trades": 292,
+            "wins": 106,
+            "netR": 33.98,
+            "wrPct": 36.3
+          },
+          "A2_LONG": {
+            "trades": 122,
+            "wins": 77,
+            "netR": 11.98,
+            "wrPct": 63.11
+          },
+          "F3_SHORT": {
+            "trades": 99,
+            "wins": 33,
+            "netR": 9.86,
+            "wrPct": 33.33
+          }
+        },
+        "ddAt025Pct": 2.76,
+        "netUsdAt025": 1070.79,
+        "cagrAt025Pct": 1.94,
+        "ks": 0
+      },
+      "yearly5y": {
+        "2021": {
+          "trades": 112,
+          "winRatePct": 41.96,
+          "grossR": 17.84,
+          "frictionR": 4.81,
+          "netR": 13.03,
+          "expectancyR": 0.116,
+          "profitFactor": 1.22,
+          "sharpeRatio": 0.89,
+          "maxDrawdownPct": 6.54,
+          "netPnlUsd": 678.08,
+          "cagrPct": 6.78,
+          "byEngine": {
+            "F3_LONG": {
+              "trades": 71,
+              "wins": 27,
+              "netR": 7.43,
+              "wrPct": 38.03
+            },
+            "A2_LONG": {
+              "trades": 26,
+              "wins": 15,
+              "netR": 3.43,
+              "wrPct": 57.69
+            },
+            "F3_SHORT": {
+              "trades": 15,
+              "wins": 5,
+              "netR": 2.17,
+              "wrPct": 33.33
+            }
+          }
+        },
+        "2022": {
+          "trades": 25,
+          "winRatePct": 40,
+          "grossR": 6.12,
+          "frictionR": 0.97,
+          "netR": 5.15,
+          "expectancyR": 0.206,
+          "profitFactor": 1.34,
+          "sharpeRatio": 0.63,
+          "maxDrawdownPct": 2.32,
+          "netPnlUsd": 254.69,
+          "cagrPct": 2.55,
+          "byEngine": {
+            "F3_LONG": {
+              "trades": 14,
+              "wins": 5,
+              "netR": 3.17,
+              "wrPct": 35.71
+            },
+            "F3_SHORT": {
+              "trades": 6,
+              "wins": 3,
+              "netR": 4.38,
+              "wrPct": 50
+            },
+            "A2_LONG": {
+              "trades": 5,
+              "wins": 2,
+              "netR": -2.41,
+              "wrPct": 40
+            }
+          }
+        },
+        "2023": {
+          "trades": 116,
+          "winRatePct": 39.66,
+          "grossR": 12.94,
+          "frictionR": 4.84,
+          "netR": 8.11,
+          "expectancyR": 0.07,
+          "profitFactor": 1.12,
+          "sharpeRatio": 0.52,
+          "maxDrawdownPct": 6.43,
+          "netPnlUsd": 536.88,
+          "cagrPct": 5.37,
+          "byEngine": {
+            "F3_LONG": {
+              "trades": 61,
+              "wins": 22,
+              "netR": 10.41,
+              "wrPct": 36.07
+            },
+            "F3_SHORT": {
+              "trades": 30,
+              "wins": 9,
+              "netR": -3.49,
+              "wrPct": 30
+            },
+            "A2_LONG": {
+              "trades": 25,
+              "wins": 15,
+              "netR": 1.19,
+              "wrPct": 60
+            }
+          }
+        },
+        "2024": {
+          "trades": 145,
+          "winRatePct": 40.69,
+          "grossR": 12.92,
+          "frictionR": 4.93,
+          "netR": 7.99,
+          "expectancyR": 0.055,
+          "profitFactor": 1.1,
+          "sharpeRatio": 0.48,
+          "maxDrawdownPct": 8.87,
+          "netPnlUsd": 450.48,
+          "cagrPct": 4.5,
+          "byEngine": {
+            "F3_SHORT": {
+              "trades": 29,
+              "wins": 9,
+              "netR": 1.56,
+              "wrPct": 31.03
+            },
+            "F3_LONG": {
+              "trades": 80,
+              "wins": 27,
+              "netR": 3.27,
+              "wrPct": 33.75
+            },
+            "A2_LONG": {
+              "trades": 36,
+              "wins": 23,
+              "netR": 3.16,
+              "wrPct": 63.89
+            }
+          }
+        },
+        "2025": {
+          "trades": 95,
+          "winRatePct": 49.47,
+          "grossR": 23.96,
+          "frictionR": 2.6,
+          "netR": 21.36,
+          "expectancyR": 0.225,
+          "profitFactor": 1.46,
+          "sharpeRatio": 1.58,
+          "maxDrawdownPct": 3.17,
+          "netPnlUsd": 1301.7,
+          "cagrPct": 13.02,
+          "byEngine": {
+            "F3_LONG": {
+              "trades": 53,
+              "wins": 21,
+              "netR": 8.87,
+              "wrPct": 39.62
+            },
+            "F3_SHORT": {
+              "trades": 14,
+              "wins": 6,
+              "netR": 6.8,
+              "wrPct": 42.86
+            },
+            "A2_LONG": {
+              "trades": 28,
+              "wins": 20,
+              "netR": 5.69,
+              "wrPct": 71.43
+            }
+          }
+        },
+        "2026_YTD": {
+          "trades": 20,
+          "winRatePct": 35,
+          "grossR": 0.64,
+          "frictionR": 0.44,
+          "netR": 0.19,
+          "expectancyR": 0.01,
+          "profitFactor": 1.01,
+          "sharpeRatio": 0.05,
+          "maxDrawdownPct": 3.64,
+          "netPnlUsd": -1.55,
+          "cagrPct": 0,
+          "byEngine": {
+            "F3_SHORT": {
+              "trades": 5,
+              "wins": 1,
+              "netR": -1.56,
+              "wrPct": 20
+            },
+            "F3_LONG": {
+              "trades": 13,
+              "wins": 4,
+              "netR": 0.83,
+              "wrPct": 30.77
+            },
+            "A2_LONG": {
+              "trades": 2,
+              "wins": 2,
+              "netR": 0.92,
+              "wrPct": 100
+            }
+          }
+        }
+      },
+      "gate3Passed": false
+    },
+    "C3": {
+      "id": "C3",
+      "label": "C3 — A2 (Skip NY Open) + F3 (ER >= 0.45)",
+      "bear2022": {
+        "trades": 37,
+        "winRatePct": 48.65,
+        "grossR": 5.82,
+        "frictionR": 1.34,
+        "netR": 4.47,
+        "expectancyR": 0.121,
+        "profitFactor": 1.23,
+        "sharpeRatio": 0.52,
+        "maxDrawdownPct": 2.76,
+        "netPnlUsd": 219.45,
+        "cagrPct": 2.19,
+        "byEngine": {
+          "F3_LONG": {
+            "trades": 12,
+            "wins": 5,
+            "netR": 5.22,
+            "wrPct": 41.67
+          },
+          "F3_SHORT": {
+            "trades": 6,
+            "wins": 3,
+            "netR": 4.38,
+            "wrPct": 50
+          },
+          "A2_LONG": {
+            "trades": 19,
+            "wins": 10,
+            "netR": -5.13,
+            "wrPct": 52.63
+          }
+        },
+        "ddAt025Pct": 0.81,
+        "stress2xNetR": 3.78,
+        "stress2xPf": 1.19,
+        "ks2x": 0
+      },
+      "period2021to2023_1x": {
+        "trades": 255,
+        "winRatePct": 44.31,
+        "grossR": 48.45,
+        "frictionR": 10.53,
+        "netR": 37.92,
+        "expectancyR": 0.149,
+        "profitFactor": 1.28,
+        "sharpeRatio": 0.98,
+        "maxDrawdownPct": 5.68,
+        "netPnlUsd": 2237.81,
+        "cagrPct": 6.96,
+        "byEngine": {
+          "F3_LONG": {
+            "trades": 134,
+            "wins": 53,
+            "netR": 30.17,
+            "wrPct": 39.55
+          },
+          "A2_LONG": {
+            "trades": 74,
+            "wins": 43,
+            "netR": 0.6,
+            "wrPct": 58.11
+          },
+          "F3_SHORT": {
+            "trades": 47,
+            "wins": 17,
+            "netR": 7.15,
+            "wrPct": 36.17
+          }
+        },
+        "ks": 0
+      },
+      "period2021to2023_2x": {
+        "trades": 256,
+        "netR": 28.59,
+        "pf": 1.2,
+        "ddAt060Pct": 5.78,
+        "ddAt025Pct": 1.95,
+        "ks": 0
+      },
+      "oos2023to2026_1x": {
+        "trades": 160,
+        "winRatePct": 46.25,
+        "grossR": 25.54,
+        "frictionR": 4.39,
+        "netR": 21.15,
+        "expectancyR": 0.132,
+        "profitFactor": 1.25,
+        "sharpeRatio": 0.95,
+        "maxDrawdownPct": 4.85,
+        "netPnlUsd": 1148.74,
+        "cagrPct": 6.81,
+        "byEngine": {
+          "A2_LONG": {
+            "trades": 48,
+            "wins": 34,
+            "netR": 6.61,
+            "wrPct": 70.83
+          },
+          "F3_LONG": {
+            "trades": 87,
+            "wins": 31,
+            "netR": 8.41,
+            "wrPct": 35.63
+          },
+          "F3_SHORT": {
+            "trades": 25,
+            "wins": 9,
+            "netR": 6.13,
+            "wrPct": 36
+          }
+        },
+        "chainedMaxDrawdownPct": 4.85,
+        "worstFoldMaxDrawdownPct": 4.85,
+        "profitableFolds": "3/4",
+        "foldNetRs": [
+          1.7,
+          4.02,
+          16.43,
+          -1
+        ],
+        "killSwitchFolds": 0,
+        "ddAt025Pct": 2.4
+      },
+      "oos2023to2026_2x": {
+        "netR": 18.86,
+        "pf": 1.22,
+        "ddAt060Pct": 4.94,
+        "ddAt025Pct": 2.44,
+        "ks": 0
+      },
+      "cont53y": {
+        "trades": 507,
+        "winRatePct": 43.98,
+        "grossR": 81.63,
+        "frictionR": 18.22,
+        "netR": 63.41,
+        "expectancyR": 0.125,
+        "profitFactor": 1.23,
+        "sharpeRatio": 0.88,
+        "maxDrawdownPct": 8.12,
+        "netPnlUsd": 3835.38,
+        "cagrPct": 6.33,
+        "byEngine": {
+          "F3_LONG": {
+            "trades": 272,
+            "wins": 102,
+            "netR": 42.73,
+            "wrPct": 37.5
+          },
+          "A2_LONG": {
+            "trades": 144,
+            "wins": 90,
+            "netR": 9.67,
+            "wrPct": 62.5
+          },
+          "F3_SHORT": {
+            "trades": 91,
+            "wins": 31,
+            "netR": 11.01,
+            "wrPct": 34.07
+          }
+        },
+        "ddAt025Pct": 2.7,
+        "netUsdAt025": 1177.01,
+        "cagrAt025Pct": 2.13,
+        "ks": 0
+      },
+      "yearly5y": {
+        "2021": {
+          "trades": 103,
+          "winRatePct": 44.66,
+          "grossR": 23.52,
+          "frictionR": 4.39,
+          "netR": 19.12,
+          "expectancyR": 0.186,
+          "profitFactor": 1.37,
+          "sharpeRatio": 1.36,
+          "maxDrawdownPct": 5.37,
+          "netPnlUsd": 972.73,
+          "cagrPct": 9.73,
+          "byEngine": {
+            "F3_LONG": {
+              "trades": 64,
+              "wins": 26,
+              "netR": 11.48,
+              "wrPct": 40.63
+            },
+            "A2_LONG": {
+              "trades": 26,
+              "wins": 15,
+              "netR": 3.43,
+              "wrPct": 57.69
+            },
+            "F3_SHORT": {
+              "trades": 13,
+              "wins": 5,
+              "netR": 4.21,
+              "wrPct": 38.46
+            }
+          }
+        },
+        "2022": {
+          "trades": 37,
+          "winRatePct": 48.65,
+          "grossR": 5.82,
+          "frictionR": 1.34,
+          "netR": 4.47,
+          "expectancyR": 0.121,
+          "profitFactor": 1.23,
+          "sharpeRatio": 0.52,
+          "maxDrawdownPct": 3.13,
+          "netPnlUsd": 281.35,
+          "cagrPct": 2.81,
+          "byEngine": {
+            "F3_LONG": {
+              "trades": 12,
+              "wins": 5,
+              "netR": 5.22,
+              "wrPct": 41.67
+            },
+            "F3_SHORT": {
+              "trades": 6,
+              "wins": 3,
+              "netR": 4.38,
+              "wrPct": 50
+            },
+            "A2_LONG": {
+              "trades": 19,
+              "wins": 10,
+              "netR": -5.13,
+              "wrPct": 52.63
+            }
+          }
+        },
+        "2023": {
+          "trades": 115,
+          "winRatePct": 42.61,
+          "grossR": 19.11,
+          "frictionR": 4.79,
+          "netR": 14.32,
+          "expectancyR": 0.125,
+          "profitFactor": 1.22,
+          "sharpeRatio": 0.93,
+          "maxDrawdownPct": 6,
+          "netPnlUsd": 983.73,
+          "cagrPct": 9.84,
+          "byEngine": {
+            "F3_LONG": {
+              "trades": 58,
+              "wins": 22,
+              "netR": 13.47,
+              "wrPct": 37.93
+            },
+            "A2_LONG": {
+              "trades": 29,
+              "wins": 18,
+              "netR": 2.29,
+              "wrPct": 62.07
+            },
+            "F3_SHORT": {
+              "trades": 28,
+              "wins": 9,
+              "netR": -1.44,
+              "wrPct": 32.14
+            }
+          }
+        },
+        "2024": {
+          "trades": 139,
+          "winRatePct": 41.01,
+          "grossR": 12.9,
+          "frictionR": 4.7,
+          "netR": 8.19,
+          "expectancyR": 0.059,
+          "profitFactor": 1.1,
+          "sharpeRatio": 0.5,
+          "maxDrawdownPct": 9.64,
+          "netPnlUsd": 576.63,
+          "cagrPct": 5.77,
+          "byEngine": {
+            "F3_SHORT": {
+              "trades": 27,
+              "wins": 8,
+              "netR": 0.1,
+              "wrPct": 29.63
+            },
+            "F3_LONG": {
+              "trades": 75,
+              "wins": 26,
+              "netR": 5.95,
+              "wrPct": 34.67
+            },
+            "A2_LONG": {
+              "trades": 37,
+              "wins": 23,
+              "netR": 2.14,
+              "wrPct": 62.16
+            }
+          }
+        },
+        "2025": {
+          "trades": 94,
+          "winRatePct": 47.87,
+          "grossR": 17.32,
+          "frictionR": 2.58,
+          "netR": 14.74,
+          "expectancyR": 0.157,
+          "profitFactor": 1.31,
+          "sharpeRatio": 1.13,
+          "maxDrawdownPct": 3.9,
+          "netPnlUsd": 953.77,
+          "cagrPct": 9.54,
+          "byEngine": {
+            "F3_LONG": {
+              "trades": 51,
+              "wins": 19,
+              "netR": 4.76,
+              "wrPct": 37.25
+            },
+            "A2_LONG": {
+              "trades": 30,
+              "wins": 21,
+              "netR": 5.66,
+              "wrPct": 70
+            },
+            "F3_SHORT": {
+              "trades": 13,
+              "wins": 5,
+              "netR": 4.31,
+              "wrPct": 38.46
+            }
+          }
+        },
+        "2026_YTD": {
+          "trades": 19,
+          "winRatePct": 42.11,
+          "grossR": 2.98,
+          "frictionR": 0.41,
+          "netR": 2.57,
+          "expectancyR": 0.135,
+          "profitFactor": 1.23,
+          "sharpeRatio": 0.7,
+          "maxDrawdownPct": 2.7,
+          "netPnlUsd": 67.17,
+          "cagrPct": 0,
+          "byEngine": {
+            "F3_LONG": {
+              "trades": 12,
+              "wins": 4,
+              "netR": 1.84,
+              "wrPct": 33.33
+            },
+            "F3_SHORT": {
+              "trades": 4,
+              "wins": 1,
+              "netR": -0.55,
+              "wrPct": 25
+            },
+            "A2_LONG": {
+              "trades": 3,
+              "wins": 3,
+              "netR": 1.27,
+              "wrPct": 100
+            }
+          }
+        }
+      },
+      "gate3Passed": true
+    },
+    "C4": {
+      "id": "C4",
+      "label": "C4 — A2 (Skip NY Open + D1 EMA200) + F3 (ER >= 0.45)",
+      "bear2022": {
+        "trades": 23,
+        "winRatePct": 43.48,
+        "grossR": 8.09,
+        "frictionR": 0.89,
+        "netR": 7.19,
+        "expectancyR": 0.313,
+        "profitFactor": 1.54,
+        "sharpeRatio": 0.9,
+        "maxDrawdownPct": 1.62,
+        "netPnlUsd": 392.71,
+        "cagrPct": 3.93,
+        "byEngine": {
+          "F3_LONG": {
+            "trades": 12,
+            "wins": 5,
+            "netR": 5.22,
+            "wrPct": 41.67
+          },
+          "F3_SHORT": {
+            "trades": 6,
+            "wins": 3,
+            "netR": 4.38,
+            "wrPct": 50
+          },
+          "A2_LONG": {
+            "trades": 5,
+            "wins": 2,
+            "netR": -2.41,
+            "wrPct": 40
+          }
+        },
+        "ddAt025Pct": 0.42,
+        "stress2xNetR": 6.8,
+        "stress2xPf": 1.5,
+        "ks2x": 0
+      },
+      "period2021to2023_1x": {
+        "trades": 237,
+        "winRatePct": 43.04,
+        "grossR": 49.46,
+        "frictionR": 9.93,
+        "netR": 39.53,
+        "expectancyR": 0.167,
+        "profitFactor": 1.31,
+        "sharpeRatio": 1.03,
+        "maxDrawdownPct": 5.68,
+        "netPnlUsd": 2278.76,
+        "cagrPct": 7.08,
+        "byEngine": {
+          "F3_LONG": {
+            "trades": 134,
+            "wins": 53,
+            "netR": 30.17,
+            "wrPct": 39.55
+          },
+          "A2_LONG": {
+            "trades": 56,
+            "wins": 32,
+            "netR": 2.21,
+            "wrPct": 57.14
+          },
+          "F3_SHORT": {
+            "trades": 47,
+            "wins": 17,
+            "netR": 7.15,
+            "wrPct": 36.17
+          }
+        },
+        "ks": 0
+      },
+      "period2021to2023_2x": {
+        "trades": 238,
+        "netR": 30.62,
+        "pf": 1.23,
+        "ddAt060Pct": 5.78,
+        "ddAt025Pct": 1.95,
+        "ks": 0
+      },
+      "oos2023to2026_1x": {
+        "trades": 157,
+        "winRatePct": 45.86,
+        "grossR": 25.17,
+        "frictionR": 4.34,
+        "netR": 20.83,
+        "expectancyR": 0.133,
+        "profitFactor": 1.25,
+        "sharpeRatio": 0.94,
+        "maxDrawdownPct": 4.85,
+        "netPnlUsd": 1135.48,
+        "cagrPct": 6.73,
+        "byEngine": {
+          "A2_LONG": {
+            "trades": 45,
+            "wins": 32,
+            "netR": 6.29,
+            "wrPct": 71.11
+          },
+          "F3_LONG": {
+            "trades": 87,
+            "wins": 31,
+            "netR": 8.41,
+            "wrPct": 35.63
+          },
+          "F3_SHORT": {
+            "trades": 25,
+            "wins": 9,
+            "netR": 6.13,
+            "wrPct": 36
+          }
+        },
+        "chainedMaxDrawdownPct": 4.85,
+        "worstFoldMaxDrawdownPct": 4.85,
+        "profitableFolds": "3/4",
+        "foldNetRs": [
+          1.7,
+          4.04,
+          16.43,
+          -1.35
+        ],
+        "killSwitchFolds": 0,
+        "ddAt025Pct": 2.4
+      },
+      "oos2023to2026_2x": {
+        "netR": 18.59,
+        "pf": 1.22,
+        "ddAt060Pct": 4.94,
+        "ddAt025Pct": 2.44,
+        "ks": 0
+      },
+      "cont53y": {
+        "trades": 486,
+        "winRatePct": 43.21,
+        "grossR": 82.28,
+        "frictionR": 17.57,
+        "netR": 64.71,
+        "expectancyR": 0.133,
+        "profitFactor": 1.24,
+        "sharpeRatio": 0.91,
+        "maxDrawdownPct": 8.09,
+        "netPnlUsd": 3849.83,
+        "cagrPct": 6.35,
+        "byEngine": {
+          "F3_LONG": {
+            "trades": 272,
+            "wins": 102,
+            "netR": 42.73,
+            "wrPct": 37.5
+          },
+          "A2_LONG": {
+            "trades": 123,
+            "wins": 77,
+            "netR": 10.97,
+            "wrPct": 62.6
+          },
+          "F3_SHORT": {
+            "trades": 91,
+            "wins": 31,
+            "netR": 11.01,
+            "wrPct": 34.07
+          }
+        },
+        "ddAt025Pct": 2.81,
+        "netUsdAt025": 1219.68,
+        "cagrAt025Pct": 2.2,
+        "ks": 0
+      },
+      "yearly5y": {
+        "2021": {
+          "trades": 103,
+          "winRatePct": 44.66,
+          "grossR": 23.52,
+          "frictionR": 4.39,
+          "netR": 19.12,
+          "expectancyR": 0.186,
+          "profitFactor": 1.37,
+          "sharpeRatio": 1.36,
+          "maxDrawdownPct": 5.37,
+          "netPnlUsd": 972.73,
+          "cagrPct": 9.73,
+          "byEngine": {
+            "F3_LONG": {
+              "trades": 64,
+              "wins": 26,
+              "netR": 11.48,
+              "wrPct": 40.63
+            },
+            "A2_LONG": {
+              "trades": 26,
+              "wins": 15,
+              "netR": 3.43,
+              "wrPct": 57.69
+            },
+            "F3_SHORT": {
+              "trades": 13,
+              "wins": 5,
+              "netR": 4.21,
+              "wrPct": 38.46
+            }
+          }
+        },
+        "2022": {
+          "trades": 23,
+          "winRatePct": 43.48,
+          "grossR": 8.09,
+          "frictionR": 0.89,
+          "netR": 7.19,
+          "expectancyR": 0.313,
+          "profitFactor": 1.54,
+          "sharpeRatio": 0.9,
+          "maxDrawdownPct": 1.91,
+          "netPnlUsd": 411.29,
+          "cagrPct": 4.11,
+          "byEngine": {
+            "F3_LONG": {
+              "trades": 12,
+              "wins": 5,
+              "netR": 5.22,
+              "wrPct": 41.67
+            },
+            "F3_SHORT": {
+              "trades": 6,
+              "wins": 3,
+              "netR": 4.38,
+              "wrPct": 50
+            },
+            "A2_LONG": {
+              "trades": 5,
+              "wins": 2,
+              "netR": -2.41,
+              "wrPct": 40
+            }
+          }
+        },
+        "2023": {
+          "trades": 111,
+          "winRatePct": 41.44,
+          "grossR": 17.86,
+          "frictionR": 4.64,
+          "netR": 13.22,
+          "expectancyR": 0.119,
+          "profitFactor": 1.21,
+          "sharpeRatio": 0.87,
+          "maxDrawdownPct": 6.31,
+          "netPnlUsd": 894.74,
+          "cagrPct": 8.95,
+          "byEngine": {
+            "F3_LONG": {
+              "trades": 58,
+              "wins": 22,
+              "netR": 13.47,
+              "wrPct": 37.93
+            },
+            "F3_SHORT": {
+              "trades": 28,
+              "wins": 9,
+              "netR": -1.44,
+              "wrPct": 32.14
+            },
+            "A2_LONG": {
+              "trades": 25,
+              "wins": 15,
+              "netR": 1.19,
+              "wrPct": 60
+            }
+          }
+        },
+        "2024": {
+          "trades": 139,
+          "winRatePct": 41.01,
+          "grossR": 12.9,
+          "frictionR": 4.7,
+          "netR": 8.19,
+          "expectancyR": 0.059,
+          "profitFactor": 1.1,
+          "sharpeRatio": 0.5,
+          "maxDrawdownPct": 9.64,
+          "netPnlUsd": 576.63,
+          "cagrPct": 5.77,
+          "byEngine": {
+            "F3_SHORT": {
+              "trades": 27,
+              "wins": 8,
+              "netR": 0.1,
+              "wrPct": 29.63
+            },
+            "F3_LONG": {
+              "trades": 75,
+              "wins": 26,
+              "netR": 5.95,
+              "wrPct": 34.67
+            },
+            "A2_LONG": {
+              "trades": 37,
+              "wins": 23,
+              "netR": 2.14,
+              "wrPct": 62.16
+            }
+          }
+        },
+        "2025": {
+          "trades": 92,
+          "winRatePct": 47.83,
+          "grossR": 17.3,
+          "frictionR": 2.54,
+          "netR": 14.76,
+          "expectancyR": 0.16,
+          "profitFactor": 1.32,
+          "sharpeRatio": 1.14,
+          "maxDrawdownPct": 3.9,
+          "netPnlUsd": 953.89,
+          "cagrPct": 9.54,
+          "byEngine": {
+            "F3_LONG": {
+              "trades": 51,
+              "wins": 19,
+              "netR": 4.76,
+              "wrPct": 37.25
+            },
+            "A2_LONG": {
+              "trades": 28,
+              "wins": 20,
+              "netR": 5.69,
+              "wrPct": 71.43
+            },
+            "F3_SHORT": {
+              "trades": 13,
+              "wins": 5,
+              "netR": 4.31,
+              "wrPct": 38.46
+            }
+          }
+        },
+        "2026_YTD": {
+          "trades": 18,
+          "winRatePct": 38.89,
+          "grossR": 2.61,
+          "frictionR": 0.4,
+          "netR": 2.22,
+          "expectancyR": 0.123,
+          "profitFactor": 1.2,
+          "sharpeRatio": 0.6,
+          "maxDrawdownPct": 2.96,
+          "netPnlUsd": 40.55,
+          "cagrPct": 0,
+          "byEngine": {
+            "F3_LONG": {
+              "trades": 12,
+              "wins": 4,
+              "netR": 1.84,
+              "wrPct": 33.33
+            },
+            "F3_SHORT": {
+              "trades": 4,
+              "wins": 1,
+              "netR": -0.55,
+              "wrPct": 25
+            },
+            "A2_LONG": {
+              "trades": 2,
+              "wins": 2,
+              "netR": 0.92,
+              "wrPct": 100
+            }
+          }
+        }
+      },
+      "gate3Passed": true
+    }
+  },
+  "gate3PassingCandidates": [
+    "C3",
+    "C4"
+  ],
+  "selectedWinnerId": "C4",
+  "step2CenteredDualPlateau": {
+    "C3": {
+      "candidateId": "C3",
+      "gridAxes": {
+        "trendErTh": [
+          0.42,
+          0.45,
+          0.48
+        ],
+        "mrZTh": [
+          -1.4,
+          -1.6,
+          -1.8
+        ],
+        "trendSlPctCap": [
+          0.0048,
+          0.0055,
+          0.0062
+        ]
+      },
+      "gridSize": 27,
+      "windowA_2021to2023": {
+        "profitablePct": 100,
+        "zeroKsPct": 100,
+        "bear2022Ge0RPct": 100,
+        "bear2022GeMinus1RAndZeroKsPct": 100,
+        "stress2xPfGe115Pct": 74.07,
+        "netRRange": [
+          26.03,
+          35.97,
+          51.25
+        ],
+        "stress2xPfRange": [
+          1.11,
+          1.18,
+          1.29
+        ],
+        "maxDdRangePct": [
+          1.78,
+          2.06,
+          2.74
+        ],
+        "bear2022NetRRange": [
+          3.37,
+          4.47,
+          4.98
+        ]
+      },
+      "windowB_2023to2026OOS": {
+        "profitablePct": 100,
+        "zeroKsPct": 100,
+        "stress2xPfGe115Pct": 100,
+        "sharpeGe125Pct": 11.11,
+        "netRRange": [
+          17.69,
+          23.58,
+          30.92
+        ],
+        "stress2xPfRange": [
+          1.18,
+          1.25,
+          1.33
+        ],
+        "sharpeRange": [
+          0.77,
+          1.04,
+          1.38
+        ],
+        "maxDdRangePct": [
+          2.26,
+          2.54,
+          3.09
+        ]
+      }
+    },
+    "C4": {
+      "candidateId": "C4",
+      "gridAxes": {
+        "trendErTh": [
+          0.42,
+          0.45,
+          0.48
+        ],
+        "mrZTh": [
+          -1.4,
+          -1.6,
+          -1.8
+        ],
+        "d1EmaPeriod": [
+          150,
+          200,
+          250
+        ]
+      },
+      "gridSize": 27,
+      "windowA_2021to2023": {
+        "profitablePct": 100,
+        "zeroKsPct": 100,
+        "bear2022Ge0RPct": 100,
+        "bear2022GeMinus1RAndZeroKsPct": 100,
+        "stress2xPfGe115Pct": 100,
+        "netRRange": [
+          35.25,
+          41.44,
+          53.33
+        ],
+        "stress2xPfRange": [
+          1.19,
+          1.24,
+          1.38
+        ],
+        "maxDdRangePct": [
+          1.76,
+          1.89,
+          2.01
+        ],
+        "bear2022NetRRange": [
+          6.35,
+          7.19,
+          10.92
+        ]
+      },
+      "windowB_2023to2026OOS": {
+        "profitablePct": 100,
+        "zeroKsPct": 100,
+        "stress2xPfGe115Pct": 100,
+        "sharpeGe125Pct": 0,
+        "netRRange": [
+          17.59,
+          22.16,
+          26.25
+        ],
+        "stress2xPfRange": [
+          1.18,
+          1.23,
+          1.27
+        ],
+        "sharpeRange": [
+          0.79,
+          0.99,
+          1.15
+        ],
+        "maxDdRangePct": [
+          2.4,
+          2.48,
+          2.91
+        ]
+      }
+    }
+  },
+  "step3StandaloneMicro": {
+    "MICRO_10K_001": {
+      "0.20%": {
+        "bear2022": {
+          "netR": 7.19,
+          "pf": 1.54,
+          "maxDdPct": 0.42,
+          "stress2xNetR": 6.8,
+          "stress2xPf": 1.5,
+          "ks": 0,
+          "ks2x": 0
+        },
+        "period2021to2023_1x": {
+          "trades": 237,
+          "netR": 39.53,
+          "pf": 1.31,
+          "maxDdPct": 1.58,
+          "ks": 0
+        },
+        "period2021to2023_2x": {
+          "netR": 30.62,
+          "pf": 1.23,
+          "maxDdPct": 1.64,
+          "ks": 0
+        },
+        "oos2023to2026_1x": {
+          "trades": 157,
+          "netR": 20.83,
+          "pf": 1.25,
+          "sharpe": 0.94,
+          "maxDdPct": 2.4,
+          "folds": "3/4",
+          "ks": 0
+        },
+        "oos2023to2026_2x": {
+          "netR": 18.59,
+          "pf": 1.22,
+          "maxDdPct": 2.44,
+          "ks": 0
+        },
+        "cont53y": {
+          "trades": 486,
+          "netR": 64.71,
+          "netPnlUsd": 1360.18,
+          "cagrPct": 2.44,
+          "pf": 1.24,
+          "maxDdPct": 2.37,
+          "ks": 0
+        }
+      },
+      "0.25%": {
+        "bear2022": {
+          "netR": 7.19,
+          "pf": 1.54,
+          "maxDdPct": 0.42,
+          "stress2xNetR": 6.8,
+          "stress2xPf": 1.5,
+          "ks": 0,
+          "ks2x": 0
+        },
+        "period2021to2023_1x": {
+          "trades": 237,
+          "netR": 39.53,
+          "pf": 1.31,
+          "maxDdPct": 1.88,
+          "ks": 0
+        },
+        "period2021to2023_2x": {
+          "netR": 30.62,
+          "pf": 1.23,
+          "maxDdPct": 1.95,
+          "ks": 0
+        },
+        "oos2023to2026_1x": {
+          "trades": 157,
+          "netR": 20.83,
+          "pf": 1.25,
+          "sharpe": 0.94,
+          "maxDdPct": 2.4,
+          "folds": "3/4",
+          "ks": 0
+        },
+        "oos2023to2026_2x": {
+          "netR": 18.59,
+          "pf": 1.22,
+          "maxDdPct": 2.44,
+          "ks": 0
+        },
+        "cont53y": {
+          "trades": 486,
+          "netR": 64.71,
+          "netPnlUsd": 1219.68,
+          "cagrPct": 2.2,
+          "pf": 1.24,
+          "maxDdPct": 2.81,
+          "ks": 0
+        }
+      },
+      "0.30%": {
+        "bear2022": {
+          "netR": 7.19,
+          "pf": 1.54,
+          "maxDdPct": 0.83,
+          "stress2xNetR": 6.8,
+          "stress2xPf": 1.5,
+          "ks": 0,
+          "ks2x": 0
+        },
+        "period2021to2023_1x": {
+          "trades": 237,
+          "netR": 39.53,
+          "pf": 1.31,
+          "maxDdPct": 2.66,
+          "ks": 0
+        },
+        "period2021to2023_2x": {
+          "netR": 30.62,
+          "pf": 1.23,
+          "maxDdPct": 2.91,
+          "ks": 0
+        },
+        "oos2023to2026_1x": {
+          "trades": 157,
+          "netR": 20.83,
+          "pf": 1.25,
+          "sharpe": 0.94,
+          "maxDdPct": 2.54,
+          "folds": "3/4",
+          "ks": 0
+        },
+        "oos2023to2026_2x": {
+          "netR": 18.59,
+          "pf": 1.22,
+          "maxDdPct": 2.58,
+          "ks": 0
+        },
+        "cont53y": {
+          "trades": 486,
+          "netR": 64.71,
+          "netPnlUsd": 1498.17,
+          "cagrPct": 2.67,
+          "pf": 1.24,
+          "maxDdPct": 3.22,
+          "ks": 0
+        }
+      }
+    },
+    "MICRO_25K_001": {
+      "0.20%": {
+        "bear2022": {
+          "netR": 7.19,
+          "pf": 1.54,
+          "maxDdPct": 0.5,
+          "stress2xNetR": 6.8,
+          "stress2xPf": 1.5,
+          "ks": 0,
+          "ks2x": 0
+        },
+        "period2021to2023_1x": {
+          "trades": 237,
+          "netR": 39.53,
+          "pf": 1.31,
+          "maxDdPct": 2.1,
+          "ks": 0
+        },
+        "period2021to2023_2x": {
+          "netR": 30.62,
+          "pf": 1.23,
+          "maxDdPct": 2.04,
+          "ks": 0
+        },
+        "oos2023to2026_1x": {
+          "trades": 157,
+          "netR": 20.83,
+          "pf": 1.25,
+          "sharpe": 0.94,
+          "maxDdPct": 1.46,
+          "folds": "3/4",
+          "ks": 0
+        },
+        "oos2023to2026_2x": {
+          "netR": 18.59,
+          "pf": 1.22,
+          "maxDdPct": 1.48,
+          "ks": 0
+        },
+        "cont53y": {
+          "trades": 486,
+          "netR": 64.71,
+          "netPnlUsd": 2748.98,
+          "cagrPct": 1.99,
+          "pf": 1.24,
+          "maxDdPct": 2.65,
+          "ks": 0
+        }
+      },
+      "0.25%": {
+        "bear2022": {
+          "netR": 7.19,
+          "pf": 1.54,
+          "maxDdPct": 0.66,
+          "stress2xNetR": 6.8,
+          "stress2xPf": 1.5,
+          "ks": 0,
+          "ks2x": 0
+        },
+        "period2021to2023_1x": {
+          "trades": 237,
+          "netR": 39.53,
+          "pf": 1.31,
+          "maxDdPct": 2.56,
+          "ks": 0
+        },
+        "period2021to2023_2x": {
+          "netR": 30.62,
+          "pf": 1.23,
+          "maxDdPct": 2.59,
+          "ks": 0
+        },
+        "oos2023to2026_1x": {
+          "trades": 157,
+          "netR": 20.83,
+          "pf": 1.25,
+          "sharpe": 0.94,
+          "maxDdPct": 2.02,
+          "folds": "3/4",
+          "ks": 0
+        },
+        "oos2023to2026_2x": {
+          "netR": 18.59,
+          "pf": 1.22,
+          "maxDdPct": 2.06,
+          "ks": 0
+        },
+        "cont53y": {
+          "trades": 486,
+          "netR": 64.71,
+          "netPnlUsd": 3546.29,
+          "cagrPct": 2.54,
+          "pf": 1.24,
+          "maxDdPct": 3.55,
+          "ks": 0
+        }
+      },
+      "0.30%": {
+        "bear2022": {
+          "netR": 7.19,
+          "pf": 1.54,
+          "maxDdPct": 0.82,
+          "stress2xNetR": 6.8,
+          "stress2xPf": 1.5,
+          "ks": 0,
+          "ks2x": 0
+        },
+        "period2021to2023_1x": {
+          "trades": 237,
+          "netR": 39.53,
+          "pf": 1.31,
+          "maxDdPct": 3.09,
+          "ks": 0
+        },
+        "period2021to2023_2x": {
+          "netR": 30.62,
+          "pf": 1.23,
+          "maxDdPct": 3.19,
+          "ks": 0
+        },
+        "oos2023to2026_1x": {
+          "trades": 157,
+          "netR": 20.83,
+          "pf": 1.25,
+          "sharpe": 0.94,
+          "maxDdPct": 2.54,
+          "folds": "3/4",
+          "ks": 0
+        },
+        "oos2023to2026_2x": {
+          "netR": 18.59,
+          "pf": 1.22,
+          "maxDdPct": 2.59,
+          "ks": 0
+        },
+        "cont53y": {
+          "trades": 486,
+          "netR": 64.71,
+          "netPnlUsd": 4740.41,
+          "cagrPct": 3.34,
+          "pf": 1.24,
+          "maxDdPct": 4.19,
+          "ks": 0
+        }
+      }
+    }
+  },
+  "step3CombinedSynergyVsGen5": {
+    "MICRO_10K_001": {
+      "gen5Standalone": {
+        "trades": 164,
+        "netPnlUsd": 1639.62,
+        "maxDrawdownPct": 3.91,
+        "monthlySharpe": 1.55
+      },
+      "byRiskTier": {
+        "0.20%": {
+          "monthlyCorrVsGen5": -0.04,
+          "nasOnlyNetUsd": 576.39,
+          "combinedNetPnlUsd": 2216.01,
+          "netLiftPctOverGen5": 35.15,
+          "combinedMaxDrawdownPct": 4.43,
+          "marginBelow450Pct": 0.07,
+          "gen5MonthlySharpe": 1.55,
+          "combinedMonthlySharpe": 1.99,
+          "sharpeDelta": 0.44,
+          "worstSingleDayPct": -1.08,
+          "withinDailyCap350": true
+        },
+        "0.25%": {
+          "monthlyCorrVsGen5": -0.04,
+          "nasOnlyNetUsd": 576.39,
+          "combinedNetPnlUsd": 2216.01,
+          "netLiftPctOverGen5": 35.15,
+          "combinedMaxDrawdownPct": 4.43,
+          "marginBelow450Pct": 0.07,
+          "gen5MonthlySharpe": 1.55,
+          "combinedMonthlySharpe": 1.99,
+          "sharpeDelta": 0.44,
+          "worstSingleDayPct": -1.08,
+          "withinDailyCap350": true
+        },
+        "0.30%": {
+          "monthlyCorrVsGen5": -0.06,
+          "nasOnlyNetUsd": 534.07,
+          "combinedNetPnlUsd": 2173.69,
+          "netLiftPctOverGen5": 32.57,
+          "combinedMaxDrawdownPct": 4.43,
+          "marginBelow450Pct": 0.07,
+          "gen5MonthlySharpe": 1.55,
+          "combinedMonthlySharpe": 1.96,
+          "sharpeDelta": 0.41,
+          "worstSingleDayPct": -1.08,
+          "withinDailyCap350": true
+        }
+      }
+    },
+    "MICRO_25K_001": {
+      "gen5Standalone": {
+        "trades": 164,
+        "netPnlUsd": 4491.86,
+        "maxDrawdownPct": 4.04,
+        "monthlySharpe": 1.58
+      },
+      "byRiskTier": {
+        "0.20%": {
+          "monthlyCorrVsGen5": 0.05,
+          "nasOnlyNetUsd": 655.59,
+          "combinedNetPnlUsd": 5147.45,
+          "netLiftPctOverGen5": 14.6,
+          "combinedMaxDrawdownPct": 4.43,
+          "marginBelow450Pct": 0.07,
+          "gen5MonthlySharpe": 1.58,
+          "combinedMonthlySharpe": 1.75,
+          "sharpeDelta": 0.17,
+          "worstSingleDayPct": -1.17,
+          "withinDailyCap350": true
+        },
+        "0.25%": {
+          "monthlyCorrVsGen5": -0.04,
+          "nasOnlyNetUsd": 1125.86,
+          "combinedNetPnlUsd": 5617.72,
+          "netLiftPctOverGen5": 25.06,
+          "combinedMaxDrawdownPct": 4.59,
+          "marginBelow450Pct": -0.09,
+          "gen5MonthlySharpe": 1.58,
+          "combinedMonthlySharpe": 1.91,
+          "sharpeDelta": 0.33,
+          "worstSingleDayPct": -1.17,
+          "withinDailyCap350": true
+        },
+        "0.30%": {
+          "monthlyCorrVsGen5": -0.01,
+          "nasOnlyNetUsd": 1234.98,
+          "combinedNetPnlUsd": 5726.84,
+          "netLiftPctOverGen5": 27.49,
+          "combinedMaxDrawdownPct": 5.07,
+          "marginBelow450Pct": -0.57,
+          "gen5MonthlySharpe": 1.58,
+          "combinedMonthlySharpe": 1.9,
+          "sharpeDelta": 0.32,
+          "worstSingleDayPct": -1.16,
+          "withinDailyCap350": true
+        }
+      }
+    }
+  },
+  "step4FinalVerdicts": {
+    "MICRO_10K_001": {
+      "profileId": "MICRO_10K_001",
+      "candidateId": "C4",
+      "calibratedRiskPct": 0.2,
+      "gates": {
+        "GATE_1_SURVIVAL_ZERO_KS_2X": {
+          "passed": true,
+          "actual": {
+            "ks22_2x": 0,
+            "ks2123_2x": 0,
+            "ksOos_2x": 0,
+            "ks53y": 0
+          }
+        },
+        "GATE_2_2022_BEAR_RESILIENCE": {
+          "passed": true,
+          "actual": {
+            "bear2022MaxDdPct": 0.42,
+            "bear2022NetR": 7.19,
+            "bear2022_2xNetR": 6.8
+          }
+        },
+        "GATE_3_DUAL_ERA_2X_PF_GE_115": {
+          "passed": true,
+          "actual": {
+            "netR2123": 39.53,
+            "pf2123_2x": 1.23,
+            "netROos": 20.83,
+            "pfOos_2x": 1.22
+          }
+        },
+        "GATE_4_COMBINED_PORTFOLIO_CAP": {
+          "passed": true,
+          "actual": {
+            "combinedMaxDdPct": 4.43,
+            "marginBelow450Pct": 0.07,
+            "worstDayPct": -1.08,
+            "gen5MoSharpe": 1.55,
+            "combMoSharpe": 1.99
+          }
+        },
+        "GATE_5_CENTERED_DUAL_PLATEAU": {
+          "passed": true,
+          "actual": {
+            "winA_profPct": 100,
+            "winA_bear22CleanPct": 100,
+            "winA_2xPf115Pct": 100,
+            "winB_profPct": 100,
+            "winB_2xPf115Pct": 100
+          }
+        }
+      },
+      "gatesPassed": "5/5",
+      "verdict": "GO_5_OF_5"
+    },
+    "MICRO_25K_001": {
+      "profileId": "MICRO_25K_001",
+      "candidateId": "C4",
+      "calibratedRiskPct": 0.2,
+      "gates": {
+        "GATE_1_SURVIVAL_ZERO_KS_2X": {
+          "passed": true,
+          "actual": {
+            "ks22_2x": 0,
+            "ks2123_2x": 0,
+            "ksOos_2x": 0,
+            "ks53y": 0
+          }
+        },
+        "GATE_2_2022_BEAR_RESILIENCE": {
+          "passed": true,
+          "actual": {
+            "bear2022MaxDdPct": 0.5,
+            "bear2022NetR": 7.19,
+            "bear2022_2xNetR": 6.8
+          }
+        },
+        "GATE_3_DUAL_ERA_2X_PF_GE_115": {
+          "passed": true,
+          "actual": {
+            "netR2123": 39.53,
+            "pf2123_2x": 1.23,
+            "netROos": 20.83,
+            "pfOos_2x": 1.22
+          }
+        },
+        "GATE_4_COMBINED_PORTFOLIO_CAP": {
+          "passed": true,
+          "actual": {
+            "combinedMaxDdPct": 4.43,
+            "marginBelow450Pct": 0.07,
+            "worstDayPct": -1.17,
+            "gen5MoSharpe": 1.58,
+            "combMoSharpe": 1.75
+          }
+        },
+        "GATE_5_CENTERED_DUAL_PLATEAU": {
+          "passed": true,
+          "actual": {
+            "winA_profPct": 100,
+            "winA_bear22CleanPct": 100,
+            "winA_2xPf115Pct": 100,
+            "winB_profPct": 100,
+            "winB_2xPf115Pct": 100
+          }
+        }
+      },
+      "gatesPassed": "5/5",
+      "verdict": "GO_5_OF_5"
+    }
+  }
+}

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore and manage quantitative trading systems designed by The Founder.">
+  <title>Robot Arsenal | The Founder</title>
+  <link rel="stylesheet" href="/tenants/founder/assets/site.css?v=3">
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav container">
+    <a class="brand" data-route="/" href="/founder"><strong>THE FOUNDER</strong><span>Expert Advisor</span></a>
+    <button class="menu-toggle" aria-expanded="false">Menu</button>
+    <div class="nav-links">
+      <a data-route="/performance" href="/founder/performance">Performance</a>
+      <a data-route="/research" href="/founder/research">Research</a>
+      <a data-route="/terminal" href="/founder/terminal">Terminal MT5</a>
+      <a data-route="/about" href="/founder/about">About</a>
+      <a class="nav-cta" data-route="/chat" href="/founder/chat">Talk to Timmy AI</a>
+    </div>
+  </nav>
+</header>
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <div class="eyebrow">Systems / Algorithmic Catalog</div>
+      <h1>Robot arsenal.</h1>
+      <p>Purpose-built algorithmic frameworks. Every robot is defined by the market behavior it targets, the conditions it avoids, and the risk it is allowed to take. Tambah dan kelola sistem kuantitatif Anda secara dinamis.</p>
+      
+      <div class="hero-actions-row">
+        <button type="button" class="btn-add-robot-hero" data-action="open-add-robot">
+          <span>+</span> Tambah Robot
+        </button>
+        <button type="button" class="btn-import-ea" data-action="open-ea-upload">
+          <span>⚡</span> Import EA (.mq5)
+        </button>
+        <a class="button-sm" data-route="/terminal" href="/founder/terminal" style="background:rgba(185,242,99,0.1); border-color:rgba(185,242,99,0.4); color:var(--acid);">
+          <span>🔬</span> Uji di Akun Real MT5 &rarr;
+        </a>
+        <a class="button-sm" data-route="/performance" href="/founder/performance">
+          View Benchmarks &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cards" id="arsenal-cards-grid">
+        <!-- Robot cards will be rendered dynamically from Firestore via site.js -->
+        <div style="grid-column: 1 / -1; padding: 40px; text-align: center; color: var(--muted); font-family: var(--mono);">
+          <span class="pulse-live" style="display:inline-block; margin-right:8px;"></span> Loading Robot Arsenal from Firestore...
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- EA (.mq5) UPLOAD & MANUAL ROBOT MODAL -->
+<div id="ea-upload-modal" class="ea-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="ea-modal-card">
+    <div class="ea-modal-header">
+      <div>
+        <span class="card-no" style="font-size:0.65rem;letter-spacing:0.08em;">MQL5 COMPILER &amp; QUANT INGESTION</span>
+        <h3 id="modal-title">Kelola &amp; Tambah Robot Arsenal</h3>
+      </div>
+      <button type="button" class="ea-modal-close" aria-label="Close modal">&times;</button>
+    </div>
+
+    <div class="ea-modal-body">
+      <div id="ea-alert-box" class="ea-alert"></div>
+
+      <!-- TABS -->
+      <div class="modal-tabs">
+        <button type="button" class="modal-tab-btn active" data-tab="tab-upload-ea">⚡ Upload File (.mq5)</button>
+        <button type="button" class="modal-tab-btn" data-tab="tab-manual-ea">📝 Formulir Manual</button>
+      </div>
+
+      <!-- TAB 1: UPLOAD MQL5 -->
+      <div id="tab-upload-ea" class="tab-pane active">
+        <div class="dropzone" id="ea-dropzone">
+          <input type="file" id="ea-file-input" accept=".mq5,.mq4,.txt" style="display:none;">
+          <span class="dropzone-icon">⚡</span>
+          <strong>Drag and drop your .mq5 source file here</strong>
+          <p>Or click to browse from your computer &bull; MetaTrader 5 Expert Advisor (.mq5)</p>
+        </div>
+
+        <div id="ea-preview-panel" class="ea-preview-panel">
+          <div class="ea-preview-header">
+            <div class="ea-preview-title">
+              <h4 id="preview-ea-title">Expert Advisor</h4>
+              <span id="preview-ea-author">Author &bull; Version &bull; Symbol</span>
+            </div>
+            <span id="preview-ea-regime" class="ea-badge-pill">DYNAMIC MODEL</span>
+          </div>
+
+          <div class="ea-parsed-stats">
+            <div class="ea-stat-box">
+              <small>Simulated WR</small>
+              <strong id="preview-ea-winrate">--</strong>
+            </div>
+            <div class="ea-stat-box">
+              <small>Profit Factor</small>
+              <strong id="preview-ea-pf">--</strong>
+            </div>
+            <div class="ea-stat-box">
+              <small>Max DD</small>
+              <strong id="preview-ea-dd">--</strong>
+            </div>
+            <div class="ea-stat-box">
+              <small>Sample Trades</small>
+              <strong id="preview-ea-trades">--</strong>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 8px;">
+            <span class="tf-label" style="display:block;margin-bottom:6px;">PARSED INPUTS &amp; PARAMETERS:</span>
+            <div class="ea-inputs-preview">
+              <table class="ea-inputs-table">
+                <thead>
+                  <tr>
+                    <th>Type</th>
+                    <th>Parameter</th>
+                    <th>Default Value</th>
+                    <th>Comment</th>
+                  </tr>
+                </thead>
+                <tbody id="preview-ea-inputs-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="ea-modal-footer" style="padding: 14px 0 0; margin-top: 14px; border-top: 1px solid var(--line);">
+          <button type="button" class="btn-secondary" data-action="close-ea-modal">Batal</button>
+          <button type="button" class="btn-primary" id="ea-publish-btn" disabled>Publish ke Firestore &amp; Sync Timmy AI</button>
+        </div>
+      </div>
+
+      <!-- TAB 2: MANUAL INPUT -->
+      <div id="tab-manual-ea" class="tab-pane">
+        <form id="manual-robot-form">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="manual-title">Nama Robot / System *</label>
+              <input type="text" id="manual-title" placeholder="Contoh: Scalper Momentum Pro" required>
+            </div>
+            <div class="form-group">
+              <label for="manual-author">Author / Developer</label>
+              <input type="text" id="manual-author" placeholder="The Founder / Timmy Quant" value="The Founder">
+            </div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label for="manual-symbol">Simbol Target *</label>
+              <select id="manual-symbol">
+                <option value="XAUUSD">XAUUSD (Gold)</option>
+                <option value="EURUSD">EURUSD</option>
+                <option value="GBPUSD">GBPUSD</option>
+                <option value="US30">US30 (Dow Jones)</option>
+                <option value="BTCUSD">BTCUSD (Crypto)</option>
+                <option value="Multi-asset">Multi-asset</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="manual-timeframe">Default Timeframe *</label>
+              <select id="manual-timeframe">
+                <option value="M5">M5</option>
+                <option value="M15" selected>M15</option>
+                <option value="H1">H1</option>
+                <option value="H4">H4</option>
+                <option value="D1">D1</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="manual-regime">Regime / Strategi *</label>
+              <input type="text" id="manual-regime" placeholder="MOMENTUM &amp; TREND" value="MOMENTUM BREAKOUT">
+            </div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label for="manual-winrate">Win Rate (%) *</label>
+              <input type="number" id="manual-winrate" step="0.1" min="1" max="99" value="70.5" required>
+            </div>
+            <div class="form-group">
+              <label for="manual-pf">Profit Factor *</label>
+              <input type="number" id="manual-pf" step="0.01" min="1" max="10" value="2.15" required>
+            </div>
+            <div class="form-group">
+              <label for="manual-dd">Max Drawdown (%) *</label>
+              <input type="number" id="manual-dd" step="0.1" min="0.1" max="50" value="6.0" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="manual-desc">Deskripsi Singkat Model *</label>
+            <textarea id="manual-desc" rows="3" placeholder="Jelaskan hipotesis trading, mekanisme entry/exit, dan manajemen risiko sistem..." required></textarea>
+          </div>
+
+          <div class="ea-modal-footer" style="padding: 14px 0 0; margin-top: 8px; border-top: 1px solid var(--line);">
+            <button type="button" class="btn-secondary" data-action="close-ea-modal">Batal</button>
+            <button type="submit" class="btn-primary" id="btn-submit-manual-robot">Simpan ke Firestore &amp; Sync Timmy AI</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DELETE CONFIRMATION MODAL -->
+<div id="delete-confirm-modal" class="confirm-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+  <div class="confirm-modal-card">
+    <div class="confirm-modal-header">
+      <div class="confirm-icon-danger">🗑</div>
+      <div>
+        <h3 class="confirm-modal-title" id="confirm-modal-title">Hapus Robot?</h3>
+        <span style="font: 500 0.65rem var(--mono); color: var(--muted);" id="delete-target-slug">SYSTEM / EA</span>
+      </div>
+    </div>
+    <div class="confirm-modal-body">
+      <p>Apakah Anda yakin ingin menghapus robot <strong id="delete-target-title" style="color:var(--acid);"></strong> dari Firestore, katalog Robot Arsenal, dan Timmy AI Brain?</p>
+    </div>
+    <div class="confirm-modal-actions">
+      <button type="button" class="btn-secondary" id="btn-cancel-delete">Batal</button>
+      <button type="button" class="btn-confirm-delete" id="btn-do-delete">Ya, Hapus Robot</button>
+    </div>
+  </div>
+</div>
+
+<!-- FLOATING QUICK ACCESS DOCK PILL -->
+<a class="floating-arsenal-pill" data-action="open-add-robot" href="#ea-upload-modal" title="Tambah Robot">
+  <span class="pulse-live"></span>
+  <div class="f-pill-text">
+    <strong>+ Tambah Robot</strong>
+    <small>Upload MT5 / Form Manual</small>
+  </div>
+  <span class="f-pill-arrow">+</span>
+</a>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>The Founder / Robot Arsenal</span>
+    <span>Powered by Syord</span>
+  </div>
+</footer>
+<script src="/tenants/founder/assets/site.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "mcpServers": {
+    "google-cloud-gcloud": {
+      "command": "npx",
+      "args": ["-y", "@google-cloud/gcloud-mcp"],
+      "env": {
+        "GOOGLE_CLOUD_PROJECT": "terunaconnectbot-503815"
+      }
+    },
+    "google-cloud-cloud-run": {
+      "command": "npx",
+      "args": ["-y", "@google-cloud/cloud-run-mcp"],
+      "env": {
+        "GOOGLE_CLOUD_PROJECT": "terunaconnectbot-503815"
+      }
+    },
+    "google-cloud-storage": {
+      "command": "npx",
+      "args": ["-y", "@google-cloud/storage-mcp"],
+      "env": {
+        "GOOGLE_CLOUD_PROJECT": "terunaconnectbot-503815"
+      }
+    },
+    "google-cloud-observability": {
+      "command": "npx",
+      "args": ["-y", "@google-cloud/observability-mcp"],
+      "env": {
+        "GOOGLE_CLOUD_PROJECT": "terunaconnectbot-503815"
+      }
+    }
+  }
+}

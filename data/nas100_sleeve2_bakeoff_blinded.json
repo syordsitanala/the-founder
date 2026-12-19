@@ -1,0 +1,1503 @@
+{
+  "schema": "NAS100_SLEEVE2_BAKEOFF_BLINDED_V1",
+  "runTimestampEpochMs": 1796304929006,
+  "elapsedSeconds": 52.09,
+  "antiLeakageScope": {
+    "preSliceOnly": true,
+    "wfaUsableEndUtc": "2026-04-15T19:00:00.000Z",
+    "sealedTailExcluded": true,
+    "lockedFilesModified": 0,
+    "registryMutated": false
+  },
+  "dataMicrostructureAudit": {
+    "preSliceStartUtc": "2023-12-03T23:00:00.000Z",
+    "preSliceEndUtc": "2026-04-23T23:45:00.000Z",
+    "wfaUsableEndUtc": "2026-04-15T19:00:00.000Z",
+    "totalM15Bars": 55478,
+    "tickVolumeAudit": {
+      "positiveVolumeBars": 55478,
+      "zeroVolumeBars": 0,
+      "missingVolumeBars": 0,
+      "coveragePct": 100,
+      "rthCoveragePct": 100,
+      "minVolume": 1,
+      "maxVolume": 4291,
+      "vwapModeUsed": "TRUE_INTRADAY_TICK_VOLUME_VWAP"
+    },
+    "nySessionDstAudit": {
+      "timezone": "America/New_York",
+      "rthTradingDays": 613,
+      "daysWithExact0930EtBar": 613,
+      "daysWithExact1545EtBar": 591,
+      "earlyCloseHolidayDays": 22
+    },
+    "frictionModel": {
+      "contractMultiplierUsdPerPoint": 20,
+      "baseMedianSpreadPts": 2,
+      "baseSlippagePerSidePts": 0.3,
+      "commissionPerLotRtUsd": 7,
+      "swapPerLotPerDayUsd": 4.5,
+      "realTickSpreadSamples": 1116293
+    },
+    "wfaFolds": [
+      {
+        "fold": 1,
+        "startIso": "2024-08-20T21:00:00.000Z",
+        "endIso": "2025-01-20T15:00:00.000Z"
+      },
+      {
+        "fold": 2,
+        "startIso": "2025-01-20T15:00:00.000Z",
+        "endIso": "2025-06-18T09:00:00.000Z"
+      },
+      {
+        "fold": 3,
+        "startIso": "2025-06-18T09:00:00.000Z",
+        "endIso": "2025-11-14T02:00:00.000Z"
+      },
+      {
+        "fold": 4,
+        "startIso": "2025-11-14T02:00:00.000Z",
+        "endIso": "2026-04-15T19:00:00.000Z"
+      }
+    ]
+  },
+  "variants": {
+    "V1_A2": {
+      "id": "V1_A2",
+      "label": "V1 — A2 (H1 Mean-Reversion Konservatif, Skip NY Open)",
+      "oosMicro": {
+        "trades": 57,
+        "winRatePct": 71.93,
+        "payoffRatio": 0.64,
+        "grossR": 10.29,
+        "frictionR": 1.52,
+        "netR": 8.76,
+        "expectancyR": 0.154,
+        "profitFactor": 1.65,
+        "sharpeRatio": 1.23,
+        "maxDrawdownPct": 1.53,
+        "netPnlUsd": 414.74,
+        "byEngine": {
+          "A2": {
+            "trades": 57,
+            "wins": 41,
+            "netR": 8.76,
+            "netUsd": 414.74,
+            "wrPct": 71.93
+          }
+        },
+        "chainedMaxDrawdownPct": 1.53,
+        "worstFoldMaxDrawdownPct": 1.19,
+        "profitableFolds": "2/4",
+        "profitableFoldsCount": 2,
+        "killSwitchFolds": 0,
+        "rejectedMinLot": 0,
+        "rejectedDailyCap": 0,
+        "rejectedTotal": 0,
+        "forcedMinLotPct": 0,
+        "folds": [
+          {
+            "fold": 1,
+            "startIso": "2024-08-20T21:00:00.000Z",
+            "endIso": "2025-01-20T15:00:00.000Z",
+            "trades": 18,
+            "netR": -1.31,
+            "profitFactor": 0.79,
+            "maxDrawdownPct": 1.19,
+            "killSwitchTripped": false
+          },
+          {
+            "fold": 2,
+            "startIso": "2025-01-20T15:00:00.000Z",
+            "endIso": "2025-06-18T09:00:00.000Z",
+            "trades": 14,
+            "netR": 2.16,
+            "profitFactor": 1.66,
+            "maxDrawdownPct": 0.94,
+            "killSwitchTripped": false
+          },
+          {
+            "fold": 3,
+            "startIso": "2025-06-18T09:00:00.000Z",
+            "endIso": "2025-11-14T02:00:00.000Z",
+            "trades": 17,
+            "netR": 9.05,
+            "profitFactor": 9.95,
+            "maxDrawdownPct": 0.67,
+            "killSwitchTripped": false
+          },
+          {
+            "fold": 4,
+            "startIso": "2025-11-14T02:00:00.000Z",
+            "endIso": "2026-04-15T19:00:00.000Z",
+            "trades": 8,
+            "netR": -1.13,
+            "profitFactor": 0.63,
+            "maxDrawdownPct": 1.19,
+            "killSwitchTripped": false
+          }
+        ]
+      },
+      "stress2xMicro": {
+        "trades": 57,
+        "winRatePct": 70.18,
+        "payoffRatio": 0.66,
+        "grossR": 10.46,
+        "frictionR": 2.84,
+        "netR": 7.62,
+        "expectancyR": 0.134,
+        "profitFactor": 1.55,
+        "sharpeRatio": 1.07,
+        "maxDrawdownPct": 1.67,
+        "netPnlUsd": 358.44,
+        "byEngine": {
+          "A2": {
+            "trades": 57,
+            "wins": 40,
+            "netR": 7.62,
+            "netUsd": 358.44,
+            "wrPct": 70.18
+          }
+        },
+        "chainedMaxDrawdownPct": 1.67,
+        "worstFoldMaxDrawdownPct": 1.23,
+        "profitableFolds": "2/4",
+        "profitableFoldsCount": 2,
+        "killSwitchFolds": 0,
+        "rejectedMinLot": 0,
+        "rejectedDailyCap": 0,
+        "rejectedTotal": 0,
+        "forcedMinLotPct": 0,
+        "folds": [
+          {
+            "fold": 1,
+            "startIso": "2024-08-20T21:00:00.000Z",
+            "endIso": "2025-01-20T15:00:00.000Z",
+            "trades": 18,
+            "netR": -1.7,
+            "profitFactor": 0.73,
+            "maxDrawdownPct": 1.22,
+            "killSwitchTripped": false
+          },
+          {
+            "fold": 2,
+            "startIso": "2025-01-20T15:00:00.000Z",
+            "endIso": "2025-06-18T09:00:00.000Z",
+            "trades": 14,
+            "netR": 1.91,
+            "profitFactor": 1.58,
+            "maxDrawdownPct": 0.95,
+            "killSwitchTripped": false
+          },
+          {
+            "fold": 3,
+            "startIso": "2025-06-18T09:00:00.000Z",
+            "endIso": "2025-11-14T02:00:00.000Z",
+            "trades": 17,
+            "netR": 8.68,
+            "profitFactor": 9.51,
+            "maxDrawdownPct": 0.67,
+            "killSwitchTripped": false
+          },
+          {
+            "fold": 4,
+            "startIso": "2025-11-14T02:00:00.000Z",
+            "endIso": "2026-04-15T19:00:00.000Z",
+            "trades": 8,
+            "netR": -1.27,
+            "profitFactor": 0.59,
+            "maxDrawdownPct": 1.23,
+            "killSwitchTripped": false
+          }
+        ]
+      },
+      "continuous24yMicro": {
+        "trades": 84,
+        "winRatePct": 67.86,
+        "payoffRatio": 0.72,
+        "grossR": 13.18,
+        "frictionR": 2.52,
+        "netR": 10.66,
+        "expectancyR": 0.127,
+        "profitFactor": 1.52,
+        "sharpeRatio": 1.04,
+        "maxDrawdownPct": 1.8,
+        "netPnlUsd": 470.63,
+        "byEngine": {
+          "A2": {
+            "trades": 84,
+            "wins": 57,
+            "netR": 10.66,
+            "netUsd": 470.63,
+            "wrPct": 67.86
+          }
+        },
+        "killSwitchTripped": false,
+        "killSwitchAt": null
+      },
+      "positiveEras": "4/5",
+      "eraBreakdown": {
+        "2024_H1": {
+          "label": "2024 H1 (Bull Steady)",
+          "trades": 26,
+          "winRatePct": 57.69,
+          "netR": 1.63,
+          "profitFactor": 1.24,
+          "netPnlUsd": 58
+        },
+        "2024_H2": {
+          "label": "2024 H2 (Chop+Rally)",
+          "trades": 17,
+          "winRatePct": 64.71,
+          "netR": -1.19,
+          "profitFactor": 0.8,
+          "netPnlUsd": -65
+        },
+        "2025_H1": {
+          "label": "2025 H1 (Tariff Crash -26.5%)",
+          "trades": 16,
+          "winRatePct": 62.5,
+          "netR": 3.2,
+          "profitFactor": 1.95,
+          "netPnlUsd": 175.02
+        },
+        "2025_H2": {
+          "label": "2025 H2 (AI Rally)",
+          "trades": 21,
+          "winRatePct": 80.95,
+          "netR": 5.49,
+          "profitFactor": 2.35,
+          "netPnlUsd": 234.94
+        },
+        "2026_YTD": {
+          "label": "2026 YTD (High-Vol Chop)",
+          "trades": 3,
+          "winRatePct": 100,
+          "netR": 1.27,
+          "profitFactor": 99,
+          "netPnlUsd": 54.59
+        }
+      },
+      "capitalMatrix": {
+        "LIVE_10K_010": {
+          "label": "$10k / 0.10 (Live #39353843)",
+          "trades": 39,
+          "rejectedMinLot": 23,
+          "rejectedDailyCap": 0,
+          "rejectedTotal": 23,
+          "forcedMinLotPct": 100,
+          "netR": 6.12,
+          "netPnlUsd": 1349.84,
+          "profitFactor": 1.67,
+          "sharpeRatio": 1.03,
+          "chainedMaxDrawdownPct": 5.13,
+          "worstFoldMaxDrawdownPct": 4.67,
+          "profitableFolds": "2/4",
+          "killSwitchFolds": 0
+        },
+        "MICRO_10K_001": {
+          "label": "$10k / 0.01 (Micro Lot)",
+          "trades": 57,
+          "rejectedMinLot": 0,
+          "rejectedDailyCap": 0,
+          "rejectedTotal": 0,
+          "forcedMinLotPct": 0,
+          "netR": 8.76,
+          "netPnlUsd": 414.74,
+          "profitFactor": 1.65,
+          "sharpeRatio": 1.23,
+          "chainedMaxDrawdownPct": 1.53,
+          "worstFoldMaxDrawdownPct": 1.19,
+          "profitableFolds": "2/4",
+          "killSwitchFolds": 0
+        },
+        "STD_25K_010": {
+          "label": "$25k / 0.10 (Standard .GK)",
+          "trades": 57,
+          "rejectedMinLot": 0,
+          "rejectedDailyCap": 0,
+          "rejectedTotal": 0,
+          "forcedMinLotPct": 96.49,
+          "netR": 8.76,
+          "netPnlUsd": 2376.04,
+          "profitFactor": 1.65,
+          "sharpeRatio": 1.23,
+          "chainedMaxDrawdownPct": 4.05,
+          "worstFoldMaxDrawdownPct": 3.17,
+          "profitableFolds": "2/4",
+          "killSwitchFolds": 0
+        },
+        "PRO_50K_010": {
+          "label": "$50k / 0.10 (Institutional .GK)",
+          "trades": 57,
+          "rejectedMinLot": 0,
+          "rejectedDailyCap": 0,
+          "rejectedTotal": 0,
+          "forcedMinLotPct": 19.3,
+          "netR": 8.76,
+          "netPnlUsd": 2102.63,
+          "profitFactor": 1.65,
+          "sharpeRatio": 1.23,
+          "chainedMaxDrawdownPct": 2.28,
+          "worstFoldMaxDrawdownPct": 1.59,
+          "profitableFolds": "2/4",
+          "killSwitchFolds": 0
+        }
+      }
+    },
+    "V2_NB": {
+      "id": "V2_NB",
+      "label": "V2 — NB (M15 Noise Area 14D + Session VWAP Momentum)",
+      "oosMicro": {
+        "trades": 355,
+        "winRatePct": 29.86,
+        "payoffRatio": 2.12,
+        "grossR": 0.67,
+        "frictionR": 13.11,
+        "netR": -12.43,
+        "expectancyR": -0.035,
+        "profitFactor": 0.9,
+        "sharpeRatio": -0.52,
+        "maxDrawdownPct": 13.31,
+        "netPnlUsd": -687.3,
+        "byEngine": {
+          "NB": {
+            "trades": 355,
+            "wins": 106,
+            "netR": -12.43,
+            "netUsd": -687.3,
+            "wrPct": 29.86
+          }
+        },
+        "chainedMaxDrawdownPct": 13.31,
+        "worstFoldMaxDrawdownPct": 7.79,
+        "profitableFolds": "1/4",
+        "profitableFoldsCount": 1,
+        "killSwitchFolds": 0,
+        "rejectedMinLot": 0,
+        "rejectedDailyCap": 0,
+        "rejectedTotal": 0,
+        "forcedMinLotPct": 0,
+        "folds": [
+          {
+            "fold": 1,
+            "startIso": "2024-08-20T21:00:00.000Z",
+            "endIso": "2025-01-20T15:00:00.000Z",
+            "trades": 81,
+            "netR": 13.3,
+            "profitFactor": 1.54,
+            "maxDrawdownPct": 2.37,
+            "killSwitchTripped": false
+          },
+          {
+            "fold": 2,
+            "startIso": "2025-01-20T15:00:00.000Z",
+            "endIso": "2025-06-18T09:00:00.000Z",
+            "trades": 88,
+            "netR": -10.08,
+            "profitFactor": 0.72,
+            "maxDrawdownPct": 5.78,
+            "killSwitchTripped": false
+          },
+          {
+            "fold": 3,
+            "startIso": "2025-06-18T09:00:00.000Z",
+            "endIso": "2025-11-14T02:00:00.000Z",
+            "trades": 91,
+            "netR": -0.95,
+            "profitFactor": 0.97,
+            "maxDrawdownPct": 4.62,
+            "killSwitchTripped": false
+          },
+          {
+            "fold": 4,
+            "startIso": "2025-11-14T02:00:00.000Z",
+            "endIso": "2026-04-15T19:00:00.000Z",
+            "trades": 95,
+            "netR": -14.71,
+            "profitFactor": 0.58,
+            "maxDrawdownPct": 7.79,
+            "killSwitchTripped": false
+          }
+        ]
+      },
+      "stress2xMicro": {
+        "trades": 355,
+        "winRatePct": 29.01,
+        "payoffRatio": 2.01,
+        "grossR": 0.19,
+        "frictionR": 24.66,
+        "netR": -24.47,
+        "expectancyR": -0.069,
+        "profitFactor": 0.82,
+        "sharpeRatio": -1.02,
+        "maxDrawdownPct": 18.02,
+        "netPnlUsd": -1318.28,
+        "byEngine": {
+          "NB": {
+            "trades": 355,
+            "wins": 103,
+            "netR": -24.47,
+            "netUsd": -1318.28,
+            "wrPct": 29.01
+          }
+        },
+        "chainedMaxDrawdownPct": 18.02,
+        "worstFoldMaxDrawdownPct": 9.13,
+        "profitableFolds": "1/4",
+        "profitableFoldsCount": 1,
+        "killSwitchFolds": 0,
+        "rejectedMinLot": 0,
+        "rejectedDailyCap": 0,
+        "rejectedTotal": 0,
+        "forcedMinLotPct": 0,
+        "folds": [
+          {
+            "fold": 1,
+            "startIso": "2024-08-20T21:00:00.000Z",
+            "endIso": "2025-01-20T15:00:00.000Z",
+            "trades": 81,
+            "netR": 10.54,
+            "profitFactor": 1.4,
+            "maxDrawdownPct": 2.61,
+            "killSwitchTripped": false
+          },
+          {
+            "fold": 2,
+            "startIso": "2025-01-20T15:00:00.000Z",
+            "endIso": "2025-06-18T09:00:00.000Z",
+            "trades": 88,
+            "netR": -12.59,
+            "profitFactor": 0.67,
+            "maxDrawdownPct": 6.43,
+            "killSwitchTripped": false
+          },
+          {
+            "fold": 3,
+            "startIso": "2025-06-18T09:00:00.000Z",
+            "endIso": "2025-11-14T02:00:00.000Z",
+            "trades": 91,
+            "netR": -4.89,
+            "profitFactor": 0.85,
+            "maxDrawdownPct": 5.7,
+            "killSwitchTripped": false
+          },
+          {
+            "fold": 4,
+            "startIso": "2025-11-14T02:00:00.000Z",
+            "endIso": "2026-04-15T19:00:00.000Z",
+            "trades": 95,
+            "netR": -17.53,
+            "profitFactor": 0.53,
+            "maxDrawdownPct": 9.13,
+            "killSwitchTripped": false
+          }
+        ]
+      },
+      "continuous24yMicro": {
+        "trades": 461,
+        "winRatePct": 32.32,
+        "payoffRatio": 2.17,
+        "grossR": 24.22,
+        "frictionR": 18.71,
+        "netR": 5.51,
+        "expectancyR": 0.012,
+        "profitFactor": 1.03,
+        "sharpeRatio": 0.16,
+        "maxDrawdownPct": 10.03,
+        "netPnlUsd": 279.97,
+        "byEngine": {
+          "NB": {
+            "trades": 461,
+            "wins": 149,
+            "netR": 5.51,
+            "netUsd": 279.97,
+            "wrPct": 32.32
+          }
+        },
+        "killSwitchTripped": true,
+        "killSwitchAt": "2026-02-25T15:30:00.000Z"
+      },
+      "positiveEras": "3/5",
+      "eraBreakdown": {
+        "2024_H1": {
+          "label": "2024 H1 (Bull Steady)",
+          "trades": 106,
+          "winRatePct": 33.96,
+          "netR": 0.98,
+          "profitFactor": 1.03,
+          "netPnlUsd": -96.79
+        },
+        "2024_H2": {
+          "label": "2024 H2 (Chop+Rally)",
+          "trades": 104,
+          "winRatePct": 41.35,
+          "netR": 24.65,
+          "profitFactor": 1.76,
+          "netPnlUsd": 1388.86
+        },
+        "2025_H1": {
+          "label": "2025 H1 (Tariff Crash -26.5%)",
+          "trades": 108,
+          "winRatePct": 24.07,
+          "netR": -12.25,
+          "profitFactor": 0.71,
+          "netPnlUsd": -654.51
+        },
+        "2025_H2": {
+          "label": "2025 H2 (AI Rally)",
+          "trades": 101,
+          "winRatePct": 33.66,
+          "netR": 0.82,
+          "profitFactor": 1.02,
+          "netPnlUsd": 105.36
+        },
+        "2026_YTD": {
+          "label": "2026 YTD (High-Vol Chop)",
+          "trades": 41,
+          "winRatePct": 21.95,
+          "netR": -8.92,
+          "profitFactor": 0.42,
+          "netPnlUsd": -476.51
+        }
+      },
+      "capitalMatrix": {
+        "LIVE_10K_010": {
+          "label": "$10k / 0.10 (Live #39353843)",
+          "trades": 173,
+          "rejectedMinLot": 58,
+          "rejectedDailyCap": 0,
+          "rejectedTotal": 58,
+          "forcedMinLotPct": 100,
+          "netR": -6.27,
+          "netPnlUsd": -811.82,
+          "profitFactor": 0.91,
+          "sharpeRatio": -0.36,
+          "chainedMaxDrawdownPct": 26.66,
+          "worstFoldMaxDrawdownPct": 11.96,
+          "profitableFolds": "1/4",
+          "killSwitchFolds": 3
+        },
+        "MICRO_10K_001": {
+          "label": "$10k / 0.01 (Micro Lot)",
+          "trades": 355,
+          "rejectedMinLot": 0,
+          "rejectedDailyCap": 0,
+          "rejectedTotal": 0,
+          "forcedMinLotPct": 0,
+          "netR": -12.43,
+          "netPnlUsd": -687.3,
+          "profitFactor": 0.9,
+          "sharpeRatio": -0.52,
+          "chainedMaxDrawdownPct": 13.31,
+          "worstFoldMaxDrawdownPct": 7.79,
+          "profitableFolds": "1/4",
+          "killSwitchFolds": 0
+        },
+        "STD_25K_010": {
+          "label": "$25k / 0.10 (Standard .GK)",
+          "trades": 291,
+          "rejectedMinLot": 0,
+          "rejectedDailyCap": 0,
+          "rejectedTotal": 0,
+          "forcedMinLotPct": 64.26,
+          "netR": -12.54,
+          "netPnlUsd": -2537.72,
+          "profitFactor": 0.88,
+          "sharpeRatio": -0.57,
+          "chainedMaxDrawdownPct": 18.4,
+          "worstFoldMaxDrawdownPct": 10.07,
+          "profitableFolds": "1/4",
+          "killSwitchFolds": 2
+        },
+        "PRO_50K_010": {
+          "label": "$50k / 0.10 (Institutional .GK)",
+          "trades": 355,
+          "rejectedMinLot": 0,
+          "rejectedDailyCap": 0,
+          "rejectedTotal": 0,
+          "forcedMinLotPct": 0,
+          "netR": -12.43,
+          "netPnlUsd": -3409.23,
+          "profitFactor": 0.9,
+          "sharpeRatio": -0.52,
+          "chainedMaxDrawdownPct": 12.48,
+          "worstFoldMaxDrawdownPct": 7.44,
+          "profitableFolds": "1/4",
+          "killSwitchFolds": 0
+        }
+      }
+    },
+    "V3_H_HYBRID": {
+      "id": "V3_H_HYBRID",
+      "label": "V3 — H (Dual-Regime Hybrid H1: A1 MR + F3 Vol-Shielded Trend)",
+      "oosMicro": {
+        "trades": 195,
+        "winRatePct": 50.26,
+        "payoffRatio": 1.35,
+        "grossR": 39.62,
+        "frictionR": 5.27,
+        "netR": 34.35,
+        "expectancyR": 0.176,
+        "profitFactor": 1.36,
+        "sharpeRatio": 1.44,
+        "maxDrawdownPct": 5.46,
+        "netPnlUsd": 1780.87,
+        "byEngine": {
+          "A1": {
+            "trades": 78,
+            "wins": 55,
+            "netR": 14.23,
+            "netUsd": 729.08,
+            "wrPct": 70.51
+          },
+          "F3": {
+            "trades": 117,
+            "wins": 43,
+            "netR": 20.13,
+            "netUsd": 1051.79,
+            "wrPct": 36.75
+          }
+        },
+        "chainedMaxDrawdownPct": 5.46,
+        "worstFoldMaxDrawdownPct": 5.46,
+        "profitableFolds": "4/4",
+        "profitableFoldsCount": 4,
+        "killSwitchFolds": 0,
+        "rejectedMinLot": 0,
+        "rejectedDailyCap": 0,
+        "rejectedTotal": 0,
+        "forcedMinLotPct": 0,
+        "folds": [
+          {
+            "fold": 1,
+            "startIso": "2024-08-20T21:00:00.000Z",
+            "endIso": "2025-01-20T15:00:00.000Z",
+            "trades": 57,
+            "netR": 2.96,
+            "profitFactor": 1.09,
+            "maxDrawdownPct": 4.12,
+            "killSwitchTripped": false
+          },
+          {
+            "fold": 2,
+            "startIso": "2025-01-20T15:00:00.000Z",
+            "endIso": "2025-06-18T09:00:00.000Z",
+            "trades": 38,
+            "netR": 12.18,
+            "profitFactor": 1.84,
+            "maxDrawdownPct": 1.82,
+            "killSwitchTripped": false
+          },
+          {
+            "fold": 3,
+            "startIso": "2025-06-18T09:00:00.000Z",
+            "endIso": "2025-11-14T02:00:00.000Z",
+            "trades": 60,
+            "netR": 19.11,
+            "profitFactor": 1.72,
+            "maxDrawdownPct": 2.97,
+            "killSwitchTripped": false
+          },
+          {
+            "fold": 4,
+            "startIso": "2025-11-14T02:00:00.000Z",
+            "endIso": "2026-04-15T19:00:00.000Z",
+            "trades": 40,
+            "netR": 0.11,
+            "profitFactor": 1,
+            "maxDrawdownPct": 5.46,
+            "killSwitchTripped": false
+          }
+        ]
+      },
+      "stress2xMicro": {
+        "trades": 195,
+        "winRatePct": 50.26,
+        "payoffRatio": 1.31,
+        "grossR": 41.12,
+        "frictionR": 9.65,
+        "netR": 31.47,
+        "expectancyR": 0.161,
+        "profitFactor": 1.33,
+        "sharpeRatio": 1.32,
+        "maxDrawdownPct": 5.57,
+        "netPnlUsd": 1636.57,
+        "byEngine": {
+          "A1": {
+            "trades": 78,
+            "wins": 55,
+            "netR": 12.74,
+            "netUsd": 654.5,
+            "wrPct": 70.51
+          },
+          "F3": {
+            "trades": 117,
+            "wins": 43,
+            "netR": 18.72,
+            "netUsd": 982.07,
+            "wrPct": 36.75
+          }
+        },
+        "chainedMaxDrawdownPct": 5.57,
+        "worstFoldMaxDrawdownPct": 5.57,
+        "profitableFolds": "3/4",
+        "profitableFoldsCount": 3,
+        "killSwitchFolds": 0,
+        "rejectedMinLot": 0,
+        "rejectedDailyCap": 0,
+        "rejectedTotal": 0,
+        "forcedMinLotPct": 0,
+        "folds": [
+          {
+            "fold": 1,
+            "startIso": "2024-08-20T21:00:00.000Z",
+            "endIso": "2025-01-20T15:00:00.000Z",
+            "trades": 57,
+            "netR": 2.08,
+            "profitFactor": 1.06,
+            "maxDrawdownPct": 4.3,
+            "killSwitchTripped": false
+          },
+          {
+            "fold": 2,
+            "startIso": "2025-01-20T15:00:00.000Z",
+            "endIso": "2025-06-18T09:00:00.000Z",
+            "trades": 38,
+            "netR": 11.63,
+            "profitFactor": 1.8,
+            "maxDrawdownPct": 1.83,
+            "killSwitchTripped": false
+          },
+          {
+            "fold": 3,
+            "startIso": "2025-06-18T09:00:00.000Z",
+            "endIso": "2025-11-14T02:00:00.000Z",
+            "trades": 60,
+            "netR": 18.16,
+            "profitFactor": 1.68,
+            "maxDrawdownPct": 3.03,
+            "killSwitchTripped": false
+          },
+          {
+            "fold": 4,
+            "startIso": "2025-11-14T02:00:00.000Z",
+            "endIso": "2026-04-15T19:00:00.000Z",
+            "trades": 40,
+            "netR": -0.4,
+            "profitFactor": 0.98,
+            "maxDrawdownPct": 5.57,
+            "killSwitchTripped": false
+          }
+        ]
+      },
+      "continuous24yMicro": {
+        "trades": 300,
+        "winRatePct": 46.33,
+        "payoffRatio": 1.44,
+        "grossR": 46.87,
+        "frictionR": 9.11,
+        "netR": 37.76,
+        "expectancyR": 0.126,
+        "profitFactor": 1.24,
+        "sharpeRatio": 1.05,
+        "maxDrawdownPct": 8.37,
+        "netPnlUsd": 1747.38,
+        "byEngine": {
+          "F3": {
+            "trades": 195,
+            "wins": 69,
+            "netR": 23.42,
+            "netUsd": 985.9,
+            "wrPct": 35.38
+          },
+          "A1": {
+            "trades": 105,
+            "wins": 70,
+            "netR": 14.34,
+            "netUsd": 761.48,
+            "wrPct": 66.67
+          }
+        },
+        "killSwitchTripped": false,
+        "killSwitchAt": null
+      },
+      "positiveEras": "4/5",
+      "eraBreakdown": {
+        "2024_H1": {
+          "label": "2024 H1 (Bull Steady)",
+          "trades": 86,
+          "winRatePct": 38.37,
+          "netR": 0.13,
+          "profitFactor": 1,
+          "netPnlUsd": -51.93
+        },
+        "2024_H2": {
+          "label": "2024 H2 (Chop+Rally)",
+          "trades": 68,
+          "winRatePct": 42.65,
+          "netR": 5.23,
+          "profitFactor": 1.13,
+          "netPnlUsd": 275.14
+        },
+        "2025_H1": {
+          "label": "2025 H1 (Tariff Crash -26.5%)",
+          "trades": 46,
+          "winRatePct": 54.35,
+          "netR": 15.19,
+          "profitFactor": 1.82,
+          "netPnlUsd": 770.22
+        },
+        "2025_H2": {
+          "label": "2025 H2 (AI Rally)",
+          "trades": 71,
+          "winRatePct": 56.34,
+          "netR": 16.66,
+          "profitFactor": 1.53,
+          "netPnlUsd": 775.63
+        },
+        "2026_YTD": {
+          "label": "2026 YTD (High-Vol Chop)",
+          "trades": 25,
+          "winRatePct": 40,
+          "netR": -0.12,
+          "profitFactor": 0.99,
+          "netPnlUsd": -47.84
+        }
+      },
+      "capitalMatrix": {
+        "LIVE_10K_010": {
+          "label": "$10k / 0.10 (Live #39353843)",
+          "trades": 105,
+          "rejectedMinLot": 33,
+          "rejectedDailyCap": 91,
+          "rejectedTotal": 124,
+          "forcedMinLotPct": 100,
+          "netR": 16.1,
+          "netPnlUsd": 4254.04,
+          "profitFactor": 1.31,
+          "sharpeRatio": 0.92,
+          "chainedMaxDrawdownPct": 11.51,
+          "worstFoldMaxDrawdownPct": 10.5,
+          "profitableFolds": "2/4",
+          "killSwitchFolds": 2
+        },
+        "MICRO_10K_001": {
+          "label": "$10k / 0.01 (Micro Lot)",
+          "trades": 195,
+          "rejectedMinLot": 0,
+          "rejectedDailyCap": 0,
+          "rejectedTotal": 0,
+          "forcedMinLotPct": 0,
+          "netR": 34.35,
+          "netPnlUsd": 1780.87,
+          "profitFactor": 1.36,
+          "sharpeRatio": 1.44,
+          "chainedMaxDrawdownPct": 5.46,
+          "worstFoldMaxDrawdownPct": 5.46,
+          "profitableFolds": "4/4",
+          "killSwitchFolds": 0
+        },
+        "STD_25K_010": {
+          "label": "$25k / 0.10 (Standard .GK)",
+          "trades": 176,
+          "rejectedMinLot": 0,
+          "rejectedDailyCap": 0,
+          "rejectedTotal": 0,
+          "forcedMinLotPct": 96.59,
+          "netR": 28.4,
+          "netPnlUsd": 7324.71,
+          "profitFactor": 1.33,
+          "sharpeRatio": 1.26,
+          "chainedMaxDrawdownPct": 10.09,
+          "worstFoldMaxDrawdownPct": 10.09,
+          "profitableFolds": "3/4",
+          "killSwitchFolds": 1
+        },
+        "PRO_50K_010": {
+          "label": "$50k / 0.10 (Institutional .GK)",
+          "trades": 195,
+          "rejectedMinLot": 0,
+          "rejectedDailyCap": 0,
+          "rejectedTotal": 0,
+          "forcedMinLotPct": 8.21,
+          "netR": 34.35,
+          "netPnlUsd": 8896.33,
+          "profitFactor": 1.36,
+          "sharpeRatio": 1.44,
+          "chainedMaxDrawdownPct": 5.46,
+          "worstFoldMaxDrawdownPct": 5.46,
+          "profitableFolds": "4/4",
+          "killSwitchFolds": 0
+        }
+      }
+    },
+    "V4_TRIPLE_ENGINE": {
+      "id": "V4_TRIPLE_ENGINE",
+      "label": "V4 — Triple-Engine Adaptive (A2+ + NB + F3, 1-Pos Mutex)",
+      "oosMicro": {
+        "trades": 470,
+        "winRatePct": 35.11,
+        "payoffRatio": 2.01,
+        "grossR": 32.59,
+        "frictionR": 15.56,
+        "netR": 17.03,
+        "expectancyR": 0.036,
+        "profitFactor": 1.09,
+        "sharpeRatio": 0.54,
+        "maxDrawdownPct": 8.83,
+        "netPnlUsd": 1051.65,
+        "byEngine": {
+          "NB": {
+            "trades": 326,
+            "wins": 96,
+            "netR": -12.86,
+            "netUsd": -518.44,
+            "wrPct": 29.45
+          },
+          "F3": {
+            "trades": 101,
+            "wins": 38,
+            "netR": 22.51,
+            "netUsd": 1232.6,
+            "wrPct": 37.62
+          },
+          "A2_PLUS": {
+            "trades": 43,
+            "wins": 31,
+            "netR": 7.37,
+            "netUsd": 337.49,
+            "wrPct": 72.09
+          }
+        },
+        "chainedMaxDrawdownPct": 8.83,
+        "worstFoldMaxDrawdownPct": 8.83,
+        "profitableFolds": "3/4",
+        "profitableFoldsCount": 3,
+        "killSwitchFolds": 0,
+        "rejectedMinLot": 0,
+        "rejectedDailyCap": 0,
+        "rejectedTotal": 0,
+        "forcedMinLotPct": 0,
+        "folds": [
+          {
+            "fold": 1,
+            "startIso": "2024-08-20T21:00:00.000Z",
+            "endIso": "2025-01-20T15:00:00.000Z",
+            "trades": 121,
+            "netR": 13.29,
+            "profitFactor": 1.29,
+            "maxDrawdownPct": 3.58,
+            "killSwitchTripped": false
+          },
+          {
+            "fold": 2,
+            "startIso": "2025-01-20T15:00:00.000Z",
+            "endIso": "2025-06-18T09:00:00.000Z",
+            "trades": 110,
+            "netR": 0.25,
+            "profitFactor": 1.01,
+            "maxDrawdownPct": 4.84,
+            "killSwitchTripped": false
+          },
+          {
+            "fold": 3,
+            "startIso": "2025-06-18T09:00:00.000Z",
+            "endIso": "2025-11-14T02:00:00.000Z",
+            "trades": 121,
+            "netR": 13.8,
+            "profitFactor": 1.28,
+            "maxDrawdownPct": 4.36,
+            "killSwitchTripped": false
+          },
+          {
+            "fold": 4,
+            "startIso": "2025-11-14T02:00:00.000Z",
+            "endIso": "2026-04-15T19:00:00.000Z",
+            "trades": 118,
+            "netR": -10.31,
+            "profitFactor": 0.79,
+            "maxDrawdownPct": 8.83,
+            "killSwitchTripped": false
+          }
+        ]
+      },
+      "stress2xMicro": {
+        "trades": 465,
+        "winRatePct": 34.41,
+        "payoffRatio": 1.92,
+        "grossR": 29.79,
+        "frictionR": 28.75,
+        "netR": 1.04,
+        "expectancyR": 0.002,
+        "profitFactor": 1.01,
+        "sharpeRatio": 0.03,
+        "maxDrawdownPct": 10.01,
+        "netPnlUsd": 73.98,
+        "byEngine": {
+          "NB": {
+            "trades": 324,
+            "wins": 93,
+            "netR": -23.28,
+            "netUsd": -1157.18,
+            "wrPct": 28.7
+          },
+          "F3": {
+            "trades": 98,
+            "wins": 36,
+            "netR": 17.79,
+            "netUsd": 934.11,
+            "wrPct": 36.73
+          },
+          "A2_PLUS": {
+            "trades": 43,
+            "wins": 31,
+            "netR": 6.54,
+            "netUsd": 297.05,
+            "wrPct": 72.09
+          }
+        },
+        "chainedMaxDrawdownPct": 10.01,
+        "worstFoldMaxDrawdownPct": 10.01,
+        "profitableFolds": "2/4",
+        "profitableFoldsCount": 2,
+        "killSwitchFolds": 1,
+        "rejectedMinLot": 0,
+        "rejectedDailyCap": 0,
+        "rejectedTotal": 0,
+        "forcedMinLotPct": 0,
+        "folds": [
+          {
+            "fold": 1,
+            "startIso": "2024-08-20T21:00:00.000Z",
+            "endIso": "2025-01-20T15:00:00.000Z",
+            "trades": 121,
+            "netR": 10.08,
+            "profitFactor": 1.21,
+            "maxDrawdownPct": 4.44,
+            "killSwitchTripped": false
+          },
+          {
+            "fold": 2,
+            "startIso": "2025-01-20T15:00:00.000Z",
+            "endIso": "2025-06-18T09:00:00.000Z",
+            "trades": 110,
+            "netR": -2.48,
+            "profitFactor": 0.95,
+            "maxDrawdownPct": 5.41,
+            "killSwitchTripped": false
+          },
+          {
+            "fold": 3,
+            "startIso": "2025-06-18T09:00:00.000Z",
+            "endIso": "2025-11-14T02:00:00.000Z",
+            "trades": 121,
+            "netR": 9.84,
+            "profitFactor": 1.19,
+            "maxDrawdownPct": 5.4,
+            "killSwitchTripped": false
+          },
+          {
+            "fold": 4,
+            "startIso": "2025-11-14T02:00:00.000Z",
+            "endIso": "2026-04-15T19:00:00.000Z",
+            "trades": 113,
+            "netR": -16.4,
+            "profitFactor": 0.68,
+            "maxDrawdownPct": 10.01,
+            "killSwitchTripped": true
+          }
+        ]
+      },
+      "continuous24yMicro": {
+        "trades": 674,
+        "winRatePct": 36.2,
+        "payoffRatio": 1.99,
+        "grossR": 59.52,
+        "frictionR": 24.23,
+        "netR": 35.29,
+        "expectancyR": 0.052,
+        "profitFactor": 1.13,
+        "sharpeRatio": 0.76,
+        "maxDrawdownPct": 9.67,
+        "netPnlUsd": 1446.06,
+        "byEngine": {
+          "F3": {
+            "trades": 165,
+            "wins": 61,
+            "netR": 35.42,
+            "netUsd": 1606.25,
+            "wrPct": 36.97
+          },
+          "A2_PLUS": {
+            "trades": 63,
+            "wins": 43,
+            "netR": 9.91,
+            "netUsd": 505.96,
+            "wrPct": 68.25
+          },
+          "NB": {
+            "trades": 446,
+            "wins": 140,
+            "netR": -10.04,
+            "netUsd": -666.15,
+            "wrPct": 31.39
+          }
+        },
+        "killSwitchTripped": false,
+        "killSwitchAt": null
+      },
+      "positiveEras": "3/5",
+      "eraBreakdown": {
+        "2024_H1": {
+          "label": "2024 H1 (Bull Steady)",
+          "trades": 159,
+          "winRatePct": 35.22,
+          "netR": -1.5,
+          "profitFactor": 0.98,
+          "netPnlUsd": -130.37
+        },
+        "2024_H2": {
+          "label": "2024 H2 (Chop+Rally)",
+          "trades": 148,
+          "winRatePct": 43.24,
+          "netR": 30.32,
+          "profitFactor": 1.54,
+          "netPnlUsd": 1492.35
+        },
+        "2025_H1": {
+          "label": "2025 H1 (Tariff Crash -26.5%)",
+          "trades": 131,
+          "winRatePct": 32.06,
+          "netR": 3.51,
+          "profitFactor": 1.07,
+          "netPnlUsd": 200.2
+        },
+        "2025_H2": {
+          "label": "2025 H2 (AI Rally)",
+          "trades": 145,
+          "winRatePct": 36.55,
+          "netR": 9.83,
+          "profitFactor": 1.16,
+          "netPnlUsd": 340.34
+        },
+        "2026_YTD": {
+          "label": "2026 YTD (High-Vol Chop)",
+          "trades": 87,
+          "winRatePct": 29.89,
+          "netR": -8.79,
+          "profitFactor": 0.74,
+          "netPnlUsd": -554.93
+        }
+      },
+      "capitalMatrix": {
+        "LIVE_10K_010": {
+          "label": "$10k / 0.10 (Live #39353843)",
+          "trades": 93,
+          "rejectedMinLot": 24,
+          "rejectedDailyCap": 100,
+          "rejectedTotal": 124,
+          "forcedMinLotPct": 100,
+          "netR": -12.8,
+          "netPnlUsd": -1595.94,
+          "profitFactor": 0.73,
+          "sharpeRatio": -0.95,
+          "chainedMaxDrawdownPct": 19.73,
+          "worstFoldMaxDrawdownPct": 10.48,
+          "profitableFolds": "0/4",
+          "killSwitchFolds": 4
+        },
+        "MICRO_10K_001": {
+          "label": "$10k / 0.01 (Micro Lot)",
+          "trades": 470,
+          "rejectedMinLot": 0,
+          "rejectedDailyCap": 0,
+          "rejectedTotal": 0,
+          "forcedMinLotPct": 0,
+          "netR": 17.03,
+          "netPnlUsd": 1051.65,
+          "profitFactor": 1.09,
+          "sharpeRatio": 0.54,
+          "chainedMaxDrawdownPct": 8.83,
+          "worstFoldMaxDrawdownPct": 8.83,
+          "profitableFolds": "3/4",
+          "killSwitchFolds": 0
+        },
+        "STD_25K_010": {
+          "label": "$25k / 0.10 (Standard .GK)",
+          "trades": 427,
+          "rejectedMinLot": 0,
+          "rejectedDailyCap": 0,
+          "rejectedTotal": 0,
+          "forcedMinLotPct": 76.81,
+          "netR": 18.45,
+          "netPnlUsd": 5508.46,
+          "profitFactor": 1.11,
+          "sharpeRatio": 0.6,
+          "chainedMaxDrawdownPct": 10.08,
+          "worstFoldMaxDrawdownPct": 10.08,
+          "profitableFolds": "3/4",
+          "killSwitchFolds": 1
+        },
+        "PRO_50K_010": {
+          "label": "$50k / 0.10 (Institutional .GK)",
+          "trades": 470,
+          "rejectedMinLot": 0,
+          "rejectedDailyCap": 0,
+          "rejectedTotal": 0,
+          "forcedMinLotPct": 2.13,
+          "netR": 17.03,
+          "netPnlUsd": 4034.08,
+          "profitFactor": 1.09,
+          "sharpeRatio": 0.54,
+          "chainedMaxDrawdownPct": 8.75,
+          "worstFoldMaxDrawdownPct": 8.75,
+          "profitableFolds": "3/4",
+          "killSwitchFolds": 0
+        }
+      }
+    }
+  },
+  "nbCadenceDiagnostic": {
+    "NB_M15_MAX2_1X": {
+      "trades": 355,
+      "winRatePct": 29.86,
+      "grossR": 0.67,
+      "frictionR": 13.11,
+      "netR": -12.43,
+      "profitFactor": 0.9,
+      "sharpeRatio": -0.52,
+      "chainedMaxDrawdownPct": 13.31,
+      "profitableFolds": "1/4"
+    },
+    "NB_M15_MAX1_1X": {
+      "trades": 237,
+      "winRatePct": 29.54,
+      "grossR": 5.58,
+      "frictionR": 8.56,
+      "netR": -2.98,
+      "profitFactor": 0.97,
+      "sharpeRatio": -0.14,
+      "chainedMaxDrawdownPct": 6.07,
+      "profitableFolds": "2/4"
+    },
+    "NB_M30_MAX1_1X": {
+      "trades": 215,
+      "winRatePct": 28.84,
+      "grossR": 4.94,
+      "frictionR": 7.51,
+      "netR": -2.56,
+      "profitFactor": 0.97,
+      "sharpeRatio": -0.12,
+      "chainedMaxDrawdownPct": 8.62,
+      "profitableFolds": "2/4"
+    },
+    "NB_M30_MAX1_2X": {
+      "trades": 215,
+      "winRatePct": 28.37,
+      "grossR": 4.62,
+      "frictionR": 14.12,
+      "netR": -9.5,
+      "profitFactor": 0.89,
+      "sharpeRatio": -0.46,
+      "chainedMaxDrawdownPct": 9.44,
+      "profitableFolds": "2/4"
+    },
+    "NB_M30_MAX2_1X": {
+      "trades": 313,
+      "winRatePct": 30.35,
+      "grossR": 4.32,
+      "frictionR": 11.27,
+      "netR": -6.96,
+      "profitFactor": 0.94,
+      "sharpeRatio": -0.3,
+      "chainedMaxDrawdownPct": 11.94,
+      "profitableFolds": "1/4"
+    }
+  },
+  "plateauAudit": {
+    "V1_A2": {
+      "gridSize": 27,
+      "profitableCount": 27,
+      "profitablePct": 100,
+      "pfGe115Count": 27,
+      "pfGe115Pct": 100,
+      "ddLe450Count": 27,
+      "ddLe450Pct": 100,
+      "netRMin": 3.61,
+      "netRMedian": 8.9,
+      "netRMax": 17.28,
+      "pfMedian": 1.68,
+      "ddMedian": 1.8
+    },
+    "V2_NB": {
+      "gridSize": 27,
+      "profitableCount": 6,
+      "profitablePct": 22.22,
+      "pfGe115Count": 2,
+      "pfGe115Pct": 7.41,
+      "ddLe450Count": 0,
+      "ddLe450Pct": 0,
+      "netRMin": -25.75,
+      "netRMedian": -11.88,
+      "netRMax": 24.52,
+      "pfMedian": 0.9,
+      "ddMedian": 14.23
+    },
+    "V3_H_HYBRID": {
+      "gridSize": 27,
+      "profitableCount": 27,
+      "profitablePct": 100,
+      "pfGe115Count": 27,
+      "pfGe115Pct": 100,
+      "ddLe450Count": 8,
+      "ddLe450Pct": 29.63,
+      "netRMin": 20.13,
+      "netRMedian": 30.8,
+      "netRMax": 35.57,
+      "pfMedian": 1.32,
+      "ddMedian": 5
+    },
+    "V4_TRIPLE_ENGINE": {
+      "gridSize": 27,
+      "profitableCount": 27,
+      "profitablePct": 100,
+      "pfGe115Count": 9,
+      "pfGe115Pct": 33.33,
+      "ddLe450Count": 0,
+      "ddLe450Pct": 0,
+      "netRMin": 6.41,
+      "netRMedian": 14.26,
+      "netRMax": 37.64,
+      "pfMedian": 1.07,
+      "ddMedian": 8.9
+    }
+  },
+  "portfolioSynergy": {
+    "MICRO_10K_001": {
+      "gen5Standalone": {
+        "trades": 164,
+        "netPnlUsd": 1639.62,
+        "maxDrawdownPct": 3.91,
+        "monthlySharpe": 1.55
+      },
+      "withVariants": {
+        "V1_A2": {
+          "monthlyCorrVsGen5": 0.3,
+          "nasOnlyNetUsd": 414.74,
+          "combinedNetPnlUsd": 2054.36,
+          "combinedMaxDrawdownPct": 4.5,
+          "gen5MonthlySharpe": 1.55,
+          "combinedMonthlySharpe": 1.64,
+          "sharpeDelta": 0.09
+        },
+        "V2_NB": {
+          "monthlyCorrVsGen5": -0.34,
+          "nasOnlyNetUsd": -687.3,
+          "combinedNetPnlUsd": 952.32,
+          "combinedMaxDrawdownPct": 7.1,
+          "gen5MonthlySharpe": 1.55,
+          "combinedMonthlySharpe": 0.77,
+          "sharpeDelta": -0.78
+        },
+        "V3_H_HYBRID": {
+          "monthlyCorrVsGen5": -0.02,
+          "nasOnlyNetUsd": 1780.87,
+          "combinedNetPnlUsd": 3420.49,
+          "combinedMaxDrawdownPct": 6.48,
+          "gen5MonthlySharpe": 1.55,
+          "combinedMonthlySharpe": 2.54,
+          "sharpeDelta": 0.99
+        },
+        "V4_TRIPLE_ENGINE": {
+          "monthlyCorrVsGen5": -0.35,
+          "nasOnlyNetUsd": 1051.65,
+          "combinedNetPnlUsd": 2691.27,
+          "combinedMaxDrawdownPct": 5.7,
+          "gen5MonthlySharpe": 1.55,
+          "combinedMonthlySharpe": 2.03,
+          "sharpeDelta": 0.48
+        }
+      }
+    },
+    "STD_25K_010": {
+      "gen5Standalone": {
+        "trades": 165,
+        "netPnlUsd": 6434.05,
+        "maxDrawdownPct": 2.84,
+        "monthlySharpe": 2.08
+      },
+      "withVariants": {
+        "V1_A2": {
+          "monthlyCorrVsGen5": 0.09,
+          "nasOnlyNetUsd": 2376.04,
+          "combinedNetPnlUsd": 8810.09,
+          "combinedMaxDrawdownPct": 3.49,
+          "gen5MonthlySharpe": 2.08,
+          "combinedMonthlySharpe": 2.16,
+          "sharpeDelta": 0.08
+        },
+        "V2_NB": {
+          "monthlyCorrVsGen5": -0.33,
+          "nasOnlyNetUsd": -2537.72,
+          "combinedNetPnlUsd": 3896.33,
+          "combinedMaxDrawdownPct": 8.2,
+          "gen5MonthlySharpe": 2.08,
+          "combinedMonthlySharpe": 0.94,
+          "sharpeDelta": -1.14
+        },
+        "V3_H_HYBRID": {
+          "monthlyCorrVsGen5": -0.03,
+          "nasOnlyNetUsd": 7324.71,
+          "combinedNetPnlUsd": 13758.76,
+          "combinedMaxDrawdownPct": 7.16,
+          "gen5MonthlySharpe": 2.08,
+          "combinedMonthlySharpe": 2.52,
+          "sharpeDelta": 0.44
+        },
+        "V4_TRIPLE_ENGINE": {
+          "monthlyCorrVsGen5": -0.22,
+          "nasOnlyNetUsd": 5508.46,
+          "combinedNetPnlUsd": 11942.51,
+          "combinedMaxDrawdownPct": 7.21,
+          "gen5MonthlySharpe": 2.08,
+          "combinedMonthlySharpe": 2.3,
+          "sharpeDelta": 0.22
+        }
+      }
+    }
+  },
+  "promotionGateVerdict": {
+    "nbStandaloneGate": {
+      "passed": false,
+      "criteria": {
+        "oosNetRPositive": false,
+        "stress2xNetRPositive": false,
+        "plateauProfitableGe75Pct": false
+      },
+      "observed": {
+        "oosNetR": -12.43,
+        "stress2xNetR": -24.47,
+        "plateauProfitablePct": 22.22
+      }
+    },
+    "tripleVsHybridGate": {
+      "tripleBeatsHybrid": false,
+      "criteria": {
+        "higherOosSharpe": false,
+        "ddLe450AndNotWorseThanHybrid": false,
+        "cleanAfter2xFriction": false
+      },
+      "observed": {
+        "v3Sharpe": 1.44,
+        "v4Sharpe": 0.54,
+        "v3MaxDdPct": 5.46,
+        "v4MaxDdPct": 8.83,
+        "v3Stress2xNetR": 31.47,
+        "v4Stress2xNetR": 1.04
+      }
+    },
+    "selectedSingleWinner": "V3_H_HYBRID"
+  }
+}

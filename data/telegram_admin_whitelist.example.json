@@ -1,0 +1,12 @@
+[
+  {
+    "adminId": "ADM-EXAMPLE1",
+    "chatId": "100000001",
+    "phoneNumber": "620000000000",
+    "name": "Example Admin",
+    "role": "ADMIN",
+    "source": "MANUAL_ENTRY",
+    "addedAt": "2026-01-01T00:00:00.000Z",
+    "verifiedAt": "2026-01-01T00:00:00.000Z"
+  }
+]

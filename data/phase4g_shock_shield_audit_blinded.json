@@ -1,0 +1,2321 @@
+{
+  "schemaVersion": "1.0",
+  "blindedScope": {
+    "evaluationStride": 1,
+    "folds": 4,
+    "embargoBars": 160,
+    "warmupBars": 220,
+    "trailingReserveExcluded": true
+  },
+  "baseline": {
+    "strategyKey": "strat_regime_adaptive_2026@1.0.0",
+    "sha256": "801dd1e78b79eb53d0c184cef361af6ba91359545832ea44546004716d1ea68d",
+    "byScenario": {
+      "M1_10K_MICRO_001": {
+        "scenarioId": "M1_10K_MICRO_001",
+        "label": "Scenario M1 ($10k + 0.01 Micro-Lot Parity, 11-Pair)",
+        "initialEquityUsd": 10000,
+        "minLot": 0.01,
+        "lotStep": 0.01,
+        "elapsedSeconds": 35.65,
+        "baselineOos": {
+          "totalTrades": 883,
+          "netR": -55.23,
+          "expectancyR": -0.063,
+          "profitFactor": 0.87,
+          "sharpeRatio": -1.01,
+          "sortinoRatio": -1.43,
+          "netPnlUsd": -3278.65,
+          "netReturnPct": -32.79,
+          "chainedMaxDrawdownPct": 34.04,
+          "worstFoldMaxDrawdownPct": 10.71,
+          "minTradesInFold": 97,
+          "profitableFolds": "0/4",
+          "profitableFoldRatio": 0,
+          "killSwitchFolds": 4,
+          "riskViolationsCount": 5,
+          "continuousScore": -0.633
+        }
+      },
+      "M2_25K_NATIVE_010": {
+        "scenarioId": "M2_25K_NATIVE_010",
+        "label": "Scenario M2 ($25k + 0.10 Native Trive .GK Lot, 11-Pair)",
+        "initialEquityUsd": 25000,
+        "minLot": 0.1,
+        "lotStep": 0.1,
+        "elapsedSeconds": 49.76,
+        "baselineOos": {
+          "totalTrades": 781,
+          "netR": -21.37,
+          "expectancyR": -0.027,
+          "profitFactor": 0.94,
+          "sharpeRatio": -0.39,
+          "sortinoRatio": -0.62,
+          "netPnlUsd": -3368.01,
+          "netReturnPct": -13.47,
+          "chainedMaxDrawdownPct": 19.37,
+          "worstFoldMaxDrawdownPct": 10.43,
+          "minTradesInFold": 59,
+          "profitableFolds": "1/4",
+          "profitableFoldRatio": 0.25,
+          "killSwitchFolds": 4,
+          "riskViolationsCount": 5,
+          "continuousScore": -0.324
+        }
+      }
+    }
+  },
+  "candidates": [
+    {
+      "role": "CONTROL_GEN3_C2",
+      "slotLabel": "Control (Gen-3 C2)",
+      "strategyKey": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.3.0",
+      "generation": 3,
+      "sha256": "30e8d91a74e643649c3413632b1c0016cfe55660345bdd5dc6249f52db7e977b",
+      "changedDimensions": [
+        "archetypePruning",
+        "frictionAndMacroGate"
+      ],
+      "astStats": {
+        "bytes": 66781,
+        "nodeCount": 10329,
+        "maxDepth": 20,
+        "exports": [
+          "manifest",
+          "DEFAULT_TP_MULTIPLIERS",
+          "PAIR_STRATEGY_PARAMS",
+          "getPairStrategyParams",
+          "scoreToSignal",
+          "detectLondonJudaskiss",
+          "detectNyCashOrb",
+          "evaluateRegimePullback",
+          "analyzeInstrument",
+          "evaluateConfluenceRules",
+          "snapTakeProfitToLiquidity",
+          "buildPlanForInstrument",
+          "evaluateRoomToRunForInstrument",
+          "computeCurrencyStrengthMatrix",
+          "evaluateCurrencyBreadthForInstrument",
+          "evaluateSnapshotWithDiagnostics",
+          "evaluateSnapshot"
+        ]
+      }
+    },
+    {
+      "role": "GEN4_SLOT_1",
+      "slotLabel": "Gen-4 Slot #1",
+      "strategyKey": "strat_regime_adaptive_2026_session_regime_combo_rqt8_c2@1.4.0",
+      "generation": 4,
+      "sha256": "a28efec8ed3192ab79fd6395e007288524ae13183f686d323aea10111c35a225",
+      "changedDimensions": [
+        "volatilityShockCeiling"
+      ],
+      "astStats": {
+        "bytes": 68913,
+        "nodeCount": 10720,
+        "maxDepth": 20,
+        "exports": [
+          "manifest",
+          "DEFAULT_TP_MULTIPLIERS",
+          "PAIR_STRATEGY_PARAMS",
+          "getPairStrategyParams",
+          "scoreToSignal",
+          "detectLondonJudaskiss",
+          "detectNyCashOrb",
+          "evaluateRegimePullback",
+          "analyzeInstrument",
+          "evaluateConfluenceRules",
+          "snapTakeProfitToLiquidity",
+          "buildPlanForInstrument",
+          "evaluateRoomToRunForInstrument",
+          "computeCurrencyStrengthMatrix",
+          "evaluateCurrencyBreadthForInstrument",
+          "evaluateSnapshotWithDiagnostics",
+          "evaluateSnapshot"
+        ]
+      }
+    },
+    {
+      "role": "GEN4_SLOT_2",
+      "slotLabel": "Gen-4 Slot #2",
+      "strategyKey": "strat_regime_adaptive_2026_session_regime_combo_vs4@1.4.0",
+      "generation": 4,
+      "sha256": "138ffbce160531f513330d83d75e61a7c816b89862df1a2aeff6823dfcfad876",
+      "changedDimensions": [
+        "volatilityShockCeiling",
+        "regimeGate"
+      ],
+      "astStats": {
+        "bytes": 69251,
+        "nodeCount": 10799,
+        "maxDepth": 20,
+        "exports": [
+          "manifest",
+          "DEFAULT_TP_MULTIPLIERS",
+          "PAIR_STRATEGY_PARAMS",
+          "getPairStrategyParams",
+          "scoreToSignal",
+          "detectLondonJudaskiss",
+          "detectNyCashOrb",
+          "evaluateRegimePullback",
+          "analyzeInstrument",
+          "evaluateConfluenceRules",
+          "snapTakeProfitToLiquidity",
+          "buildPlanForInstrument",
+          "evaluateRoomToRunForInstrument",
+          "computeCurrencyStrengthMatrix",
+          "evaluateCurrencyBreadthForInstrument",
+          "evaluateSnapshotWithDiagnostics",
+          "evaluateSnapshot"
+        ]
+      }
+    },
+    {
+      "role": "GEN4_SLOT_3",
+      "slotLabel": "Gen-4 Slot #3",
+      "strategyKey": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.4.0",
+      "generation": 4,
+      "sha256": "ae75eaa785d5ee8bf26843965da9dade8240fa489c6960aa12ea43acd8eaa0b2",
+      "changedDimensions": [
+        "volatilityShockCeiling"
+      ],
+      "astStats": {
+        "bytes": 67212,
+        "nodeCount": 10457,
+        "maxDepth": 20,
+        "exports": [
+          "manifest",
+          "DEFAULT_TP_MULTIPLIERS",
+          "PAIR_STRATEGY_PARAMS",
+          "getPairStrategyParams",
+          "scoreToSignal",
+          "detectLondonJudaskiss",
+          "detectNyCashOrb",
+          "evaluateRegimePullback",
+          "analyzeInstrument",
+          "evaluateConfluenceRules",
+          "snapTakeProfitToLiquidity",
+          "buildPlanForInstrument",
+          "evaluateRoomToRunForInstrument",
+          "computeCurrencyStrengthMatrix",
+          "evaluateCurrencyBreadthForInstrument",
+          "evaluateSnapshotWithDiagnostics",
+          "evaluateSnapshot"
+        ]
+      }
+    }
+  ],
+  "matrix": [
+    {
+      "scenarioId": "M1_10K_MICRO_001",
+      "scenarioLabel": "Scenario M1 ($10k + 0.01 Micro-Lot Parity, 11-Pair)",
+      "scenarioPriority": 2,
+      "initialEquityUsd": 10000,
+      "minLot": 0.01,
+      "lotStep": 0.01,
+      "role": "CONTROL_GEN3_C2",
+      "slotLabel": "Control (Gen-3 C2)",
+      "strategyKey": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.3.0",
+      "generation": 3,
+      "sha256": "30e8d91a74e643649c3413632b1c0016cfe55660345bdd5dc6249f52db7e977b",
+      "changedDimensions": [
+        "archetypePruning",
+        "frictionAndMacroGate"
+      ],
+      "elapsedSeconds": 191.55,
+      "candidateOos": {
+        "totalTrades": 610,
+        "netR": 40.36,
+        "expectancyR": 0.066,
+        "profitFactor": 1.16,
+        "sharpeRatio": 1.03,
+        "sortinoRatio": 1.6,
+        "netPnlUsd": 1927.86,
+        "netReturnPct": 19.28,
+        "chainedMaxDrawdownPct": 11.17,
+        "worstFoldMaxDrawdownPct": 9.92,
+        "minTradesInFold": 145,
+        "profitableFolds": "3/4",
+        "profitableFoldRatio": 0.75,
+        "killSwitchFolds": 1,
+        "riskViolationsCount": 2,
+        "continuousScore": 0.612
+      },
+      "perFold": [
+        {
+          "fold": 1,
+          "oosStart": "2024-08-21",
+          "oosEnd": "2025-01-20",
+          "trades": 145,
+          "netR": 5.29,
+          "expectancyR": 0.04,
+          "profitFactor": 1.09,
+          "maxDrawdownPct": 4.87,
+          "killSwitchTripped": false
+        },
+        {
+          "fold": 2,
+          "oosStart": "2025-01-20",
+          "oosEnd": "2025-06-18",
+          "trades": 161,
+          "netR": -4.31,
+          "expectancyR": -0.03,
+          "profitFactor": 0.94,
+          "maxDrawdownPct": 9.92,
+          "killSwitchTripped": true
+        },
+        {
+          "fold": 3,
+          "oosStart": "2025-06-18",
+          "oosEnd": "2025-11-14",
+          "trades": 157,
+          "netR": 32.42,
+          "expectancyR": 0.21,
+          "profitFactor": 1.57,
+          "maxDrawdownPct": 2.9,
+          "killSwitchTripped": false
+        },
+        {
+          "fold": 4,
+          "oosStart": "2025-11-14",
+          "oosEnd": "2026-04-15",
+          "trades": 147,
+          "netR": 6.96,
+          "expectancyR": 0.05,
+          "profitFactor": 1.11,
+          "maxDrawdownPct": 4.24,
+          "killSwitchTripped": false
+        }
+      ],
+      "stress2x": {
+        "survived": false,
+        "trades": 605,
+        "netR": 9.45,
+        "expectancyR": 0.02,
+        "profitFactor": 1.04,
+        "chainedMaxDrawdownPct": 12.09,
+        "worstFoldMaxDrawdownPct": 10.07,
+        "killSwitchTrippedFolds": 1
+      },
+      "perturbation": {
+        "survivalCount": 0,
+        "totalRuns": 3,
+        "survivalPct": 0,
+        "runs": [
+          {
+            "scenario": "SCORE_MINUS_1",
+            "trades": 681,
+            "netR": 2.79,
+            "expectancyR": 0,
+            "profitFactor": 1.01,
+            "chainedMaxDrawdownPct": 12.29,
+            "worstFoldMaxDrawdownPct": 9.98,
+            "killSwitchTrippedFolds": 2,
+            "positive": false
+          },
+          {
+            "scenario": "SCORE_PLUS_1",
+            "trades": 518,
+            "netR": 27.13,
+            "expectancyR": 0.05,
+            "profitFactor": 1.12,
+            "chainedMaxDrawdownPct": 9.61,
+            "worstFoldMaxDrawdownPct": 9.72,
+            "killSwitchTrippedFolds": 1,
+            "positive": false
+          },
+          {
+            "scenario": "BAR_JITTER_NOISE",
+            "trades": 560,
+            "netR": 5.86,
+            "expectancyR": 0.01,
+            "profitFactor": 1.02,
+            "chainedMaxDrawdownPct": 11.15,
+            "worstFoldMaxDrawdownPct": 9.95,
+            "killSwitchTrippedFolds": 2,
+            "positive": false
+          }
+        ]
+      },
+      "dualDrawdown": {
+        "initialEquityUsd": 10000,
+        "actualChainedMaxDdPct": 11.17,
+        "actualChainedMaxDdUsd": 1223.49,
+        "actualWorstFoldMaxDdPct": 9.92,
+        "fixed060ChainedMaxDdPct": 12.29,
+        "fixed060WorstFoldMaxDdPct": 10.94,
+        "minLotDdAmplificationRatio": 0.91,
+        "forcedMinLotTroughUsd": 0,
+        "normalLotTroughUsd": -1223.49,
+        "troughContribBySym": {
+          "USDCHF": -68.67,
+          "GBPJPY": -123.12,
+          "XAUUSD": -349.97,
+          "NAS100": -636.71,
+          "EURUSD": -59.93,
+          "NZDUSD": -63.25,
+          "EURJPY": 78.16
+        },
+        "fixed060ByFold": {
+          "fold1": {
+            "actualMaxDdPct": 4.87,
+            "fixed060PctRiskMaxDdPct": 4.92
+          },
+          "fold2": {
+            "actualMaxDdPct": 9.92,
+            "fixed060PctRiskMaxDdPct": 10.94
+          },
+          "fold3": {
+            "actualMaxDdPct": 2.9,
+            "fixed060PctRiskMaxDdPct": 2.87
+          },
+          "fold4": {
+            "actualMaxDdPct": 4.24,
+            "fixed060PctRiskMaxDdPct": 4.64
+          }
+        }
+      },
+      "byArchetype": {
+        "REGIME_CONFLUENCE": {
+          "trades": 610,
+          "winRatePct": 56.07,
+          "netR": 40.36,
+          "expectancyR": 0.066,
+          "profitFactor": 1.16,
+          "netPnlUsd": 1927.86
+        }
+      },
+      "stage2Passed": false,
+      "absoluteFloorsPassed": false,
+      "verdict": "REJECTED_STAGE2_ABSOLUTE_FLOOR",
+      "passedGates": 3,
+      "totalGates": 7,
+      "maxAllowedDDPct": 4.5,
+      "gates": [
+        {
+          "name": "SECURITY_AND_RISK_INTEGRITY",
+          "passed": false,
+          "detail": "Integrity breach (valid=true, astPassed=true, sandboxErrors=0, riskViolations=2)"
+        },
+        {
+          "name": "MIN_OOS_TRADE_COUNT",
+          "passed": true,
+          "detail": "OOS sample sufficient (610 >= 60 trades, minFold=145 >= 10)"
+        },
+        {
+          "name": "WFA_FOLD_CONSISTENCY",
+          "passed": true,
+          "detail": "Consistent positive expectancy across 3/4 OOS folds"
+        },
+        {
+          "name": "RISK_ADJUSTED_OUTPERFORMANCE",
+          "passed": true,
+          "detail": "Outperformed baseline (Exp 0.066R vs -0.063R, PF 1.16 vs 0.87, Sharpe 1.03 vs -1.01, Sortino 1.6 vs -1.43, score delta +1.245)"
+        },
+        {
+          "name": "DRAWDOWN_DISCIPLINE",
+          "passed": false,
+          "detail": "OOS Max Drawdown exceeds dual hybrid ceiling (chained=11.17%, worstFold=9.92% vs maxAllowedDDPct=4.5%, baseline=34.04%, Tier B cap=4.5%)"
+        },
+        {
+          "name": "STRESS_2X_FRICTION_SURVIVAL",
+          "passed": false,
+          "detail": "Failed 2.0x spread/slippage stress (NetR 9.45R, PF 1.04, ksFolds=1)"
+        },
+        {
+          "name": "PERTURBATION_STABILITY",
+          "passed": false,
+          "detail": "Unstable under minor perturbation (0/3 = 0%)"
+        }
+      ],
+      "absoluteFloorChecks": [
+        {
+          "code": "ABS_OOS_NET_R_POSITIVE",
+          "passed": true,
+          "detail": "Combined OOS Net R 40.36R (requires > 0)"
+        },
+        {
+          "code": "ABS_OOS_PROFIT_FACTOR",
+          "passed": true,
+          "detail": "Combined OOS PF 1.16 (requires >= 1.15)"
+        },
+        {
+          "code": "ABS_SAMPLE_FLOOR",
+          "passed": true,
+          "detail": "Combined OOS trades=610 (>=60), minFold=145 (>=10)"
+        },
+        {
+          "code": "ABS_STRESS_2X_SURVIVAL",
+          "passed": false,
+          "detail": "STRESS_2X survived=false, netR=9.45R, PF=1.04, ksFolds=1"
+        },
+        {
+          "code": "ABS_PERTURBATION_2_OF_3",
+          "passed": false,
+          "detail": "Perturbation clean positive=0/3 (requires >= 2 with 0 kill-switch folds)"
+        },
+        {
+          "code": "ABS_DUAL_DRAWDOWN_CAP",
+          "passed": false,
+          "detail": "chainedDD=11.17%, worstFoldDD=9.92% (requires both <= 4.5%)"
+        }
+      ],
+      "failureReasons": [
+        "SECURITY_AND_RISK_INTEGRITY: Integrity breach (valid=true, astPassed=true, sandboxErrors=0, riskViolations=2)",
+        "DRAWDOWN_DISCIPLINE: OOS Max Drawdown exceeds dual hybrid ceiling (chained=11.17%, worstFold=9.92% vs maxAllowedDDPct=4.5%, baseline=34.04%, Tier B cap=4.5%)",
+        "STRESS_2X_FRICTION_SURVIVAL: Failed 2.0x spread/slippage stress (NetR 9.45R, PF 1.04, ksFolds=1)",
+        "PERTURBATION_STABILITY: Unstable under minor perturbation (0/3 = 0%)",
+        "ABS_STRESS_2X_SURVIVAL: STRESS_2X survived=false, netR=9.45R, PF=1.04, ksFolds=1",
+        "ABS_PERTURBATION_2_OF_3: Perturbation clean positive=0/3 (requires >= 2 with 0 kill-switch folds)",
+        "ABS_DUAL_DRAWDOWN_CAP: chainedDD=11.17%, worstFoldDD=9.92% (requires both <= 4.5%)"
+      ]
+    },
+    {
+      "scenarioId": "M1_10K_MICRO_001",
+      "scenarioLabel": "Scenario M1 ($10k + 0.01 Micro-Lot Parity, 11-Pair)",
+      "scenarioPriority": 2,
+      "initialEquityUsd": 10000,
+      "minLot": 0.01,
+      "lotStep": 0.01,
+      "role": "GEN4_SLOT_1",
+      "slotLabel": "Gen-4 Slot #1",
+      "strategyKey": "strat_regime_adaptive_2026_session_regime_combo_rqt8_c2@1.4.0",
+      "generation": 4,
+      "sha256": "a28efec8ed3192ab79fd6395e007288524ae13183f686d323aea10111c35a225",
+      "changedDimensions": [
+        "volatilityShockCeiling"
+      ],
+      "elapsedSeconds": 197.57,
+      "candidateOos": {
+        "totalTrades": 516,
+        "netR": 26.95,
+        "expectancyR": 0.052,
+        "profitFactor": 1.12,
+        "sharpeRatio": 0.82,
+        "sortinoRatio": 1.25,
+        "netPnlUsd": 1042.65,
+        "netReturnPct": 10.43,
+        "chainedMaxDrawdownPct": 10.99,
+        "worstFoldMaxDrawdownPct": 9.68,
+        "minTradesInFold": 121,
+        "profitableFolds": "2/4",
+        "profitableFoldRatio": 0.5,
+        "killSwitchFolds": 1,
+        "riskViolationsCount": 2,
+        "continuousScore": 0.484
+      },
+      "perFold": [
+        {
+          "fold": 1,
+          "oosStart": "2024-08-21",
+          "oosEnd": "2025-01-20",
+          "trades": 121,
+          "netR": -0.48,
+          "expectancyR": 0,
+          "profitFactor": 0.99,
+          "maxDrawdownPct": 5.07,
+          "killSwitchTripped": false
+        },
+        {
+          "fold": 2,
+          "oosStart": "2025-01-20",
+          "oosEnd": "2025-06-18",
+          "trades": 136,
+          "netR": -2.48,
+          "expectancyR": -0.02,
+          "profitFactor": 0.96,
+          "maxDrawdownPct": 9.68,
+          "killSwitchTripped": true
+        },
+        {
+          "fold": 3,
+          "oosStart": "2025-06-18",
+          "oosEnd": "2025-11-14",
+          "trades": 138,
+          "netR": 28.42,
+          "expectancyR": 0.21,
+          "profitFactor": 1.56,
+          "maxDrawdownPct": 2.61,
+          "killSwitchTripped": false
+        },
+        {
+          "fold": 4,
+          "oosStart": "2025-11-14",
+          "oosEnd": "2026-04-15",
+          "trades": 121,
+          "netR": 1.49,
+          "expectancyR": 0.01,
+          "profitFactor": 1.03,
+          "maxDrawdownPct": 4.61,
+          "killSwitchTripped": false
+        }
+      ],
+      "stress2x": {
+        "survived": false,
+        "trades": 511,
+        "netR": -3.66,
+        "expectancyR": -0.01,
+        "profitFactor": 0.98,
+        "chainedMaxDrawdownPct": 11.56,
+        "worstFoldMaxDrawdownPct": 9.2,
+        "killSwitchTrippedFolds": 1
+      },
+      "perturbation": {
+        "survivalCount": 2,
+        "totalRuns": 3,
+        "survivalPct": 66.67,
+        "runs": [
+          {
+            "scenario": "SCORE_MINUS_1",
+            "trades": 627,
+            "netR": 1.27,
+            "expectancyR": 0,
+            "profitFactor": 1,
+            "chainedMaxDrawdownPct": 14.42,
+            "worstFoldMaxDrawdownPct": 9.67,
+            "killSwitchTrippedFolds": 1,
+            "positive": false
+          },
+          {
+            "scenario": "SCORE_PLUS_1",
+            "trades": 439,
+            "netR": 19.96,
+            "expectancyR": 0.05,
+            "profitFactor": 1.11,
+            "chainedMaxDrawdownPct": 8.74,
+            "worstFoldMaxDrawdownPct": 8.86,
+            "killSwitchTrippedFolds": 0,
+            "positive": true
+          },
+          {
+            "scenario": "BAR_JITTER_NOISE",
+            "trades": 489,
+            "netR": 7.85,
+            "expectancyR": 0.02,
+            "profitFactor": 1.04,
+            "chainedMaxDrawdownPct": 10.76,
+            "worstFoldMaxDrawdownPct": 9.14,
+            "killSwitchTrippedFolds": 0,
+            "positive": true
+          }
+        ]
+      },
+      "dualDrawdown": {
+        "initialEquityUsd": 10000,
+        "actualChainedMaxDdPct": 10.99,
+        "actualChainedMaxDdUsd": 1152.64,
+        "actualWorstFoldMaxDdPct": 9.68,
+        "fixed060ChainedMaxDdPct": 11.86,
+        "fixed060WorstFoldMaxDdPct": 10.41,
+        "minLotDdAmplificationRatio": 0.93,
+        "forcedMinLotTroughUsd": 0,
+        "normalLotTroughUsd": -1152.64,
+        "troughContribBySym": {
+          "XAUUSD": -369.48,
+          "NAS100": -550.64,
+          "USDCHF": -64.38,
+          "GBPJPY": -123.12,
+          "EURUSD": -59.93,
+          "NZDUSD": -63.25,
+          "EURJPY": 78.16
+        },
+        "fixed060ByFold": {
+          "fold1": {
+            "actualMaxDdPct": 5.07,
+            "fixed060PctRiskMaxDdPct": 5.51
+          },
+          "fold2": {
+            "actualMaxDdPct": 9.68,
+            "fixed060PctRiskMaxDdPct": 10.41
+          },
+          "fold3": {
+            "actualMaxDdPct": 2.61,
+            "fixed060PctRiskMaxDdPct": 2.68
+          },
+          "fold4": {
+            "actualMaxDdPct": 4.61,
+            "fixed060PctRiskMaxDdPct": 4.71
+          }
+        }
+      },
+      "byArchetype": {
+        "REGIME_CONFLUENCE": {
+          "trades": 516,
+          "winRatePct": 56.59,
+          "netR": 26.95,
+          "expectancyR": 0.052,
+          "profitFactor": 1.12,
+          "netPnlUsd": 1042.65
+        }
+      },
+      "stage2Passed": false,
+      "absoluteFloorsPassed": false,
+      "verdict": "REJECTED_STAGE2_ABSOLUTE_FLOOR",
+      "passedGates": 2,
+      "totalGates": 7,
+      "maxAllowedDDPct": 4.5,
+      "gates": [
+        {
+          "name": "SECURITY_AND_RISK_INTEGRITY",
+          "passed": false,
+          "detail": "Integrity breach (valid=true, astPassed=true, sandboxErrors=0, riskViolations=2)"
+        },
+        {
+          "name": "MIN_OOS_TRADE_COUNT",
+          "passed": true,
+          "detail": "OOS sample sufficient (516 >= 60 trades, minFold=121 >= 10)"
+        },
+        {
+          "name": "WFA_FOLD_CONSISTENCY",
+          "passed": false,
+          "detail": "Only 2/4 (50%) OOS folds profitable (requires >= 75%)"
+        },
+        {
+          "name": "RISK_ADJUSTED_OUTPERFORMANCE",
+          "passed": false,
+          "detail": "Did not outperform baseline on risk-adjusted metrics (Exp 0.052R vs -0.063R, PF 1.12 vs req >= 1.15, Sharpe 0.82 vs -1.01, Sortino 1.25 vs -1.43, score delta 1.117)"
+        },
+        {
+          "name": "DRAWDOWN_DISCIPLINE",
+          "passed": false,
+          "detail": "OOS Max Drawdown exceeds dual hybrid ceiling (chained=10.99%, worstFold=9.68% vs maxAllowedDDPct=4.5%, baseline=34.04%, Tier B cap=4.5%)"
+        },
+        {
+          "name": "STRESS_2X_FRICTION_SURVIVAL",
+          "passed": false,
+          "detail": "Failed 2.0x spread/slippage stress (NetR -3.66R, PF 0.98, ksFolds=1)"
+        },
+        {
+          "name": "PERTURBATION_STABILITY",
+          "passed": true,
+          "detail": "Perturbation stable (2/3 4-fold OOS scenarios positive = 66.67%)"
+        }
+      ],
+      "absoluteFloorChecks": [
+        {
+          "code": "ABS_OOS_NET_R_POSITIVE",
+          "passed": true,
+          "detail": "Combined OOS Net R 26.95R (requires > 0)"
+        },
+        {
+          "code": "ABS_OOS_PROFIT_FACTOR",
+          "passed": false,
+          "detail": "Combined OOS PF 1.12 (requires >= 1.15)"
+        },
+        {
+          "code": "ABS_SAMPLE_FLOOR",
+          "passed": true,
+          "detail": "Combined OOS trades=516 (>=60), minFold=121 (>=10)"
+        },
+        {
+          "code": "ABS_STRESS_2X_SURVIVAL",
+          "passed": false,
+          "detail": "STRESS_2X survived=false, netR=-3.66R, PF=0.98, ksFolds=1"
+        },
+        {
+          "code": "ABS_PERTURBATION_2_OF_3",
+          "passed": true,
+          "detail": "Perturbation clean positive=2/3 (requires >= 2 with 0 kill-switch folds)"
+        },
+        {
+          "code": "ABS_DUAL_DRAWDOWN_CAP",
+          "passed": false,
+          "detail": "chainedDD=10.99%, worstFoldDD=9.68% (requires both <= 4.5%)"
+        }
+      ],
+      "failureReasons": [
+        "SECURITY_AND_RISK_INTEGRITY: Integrity breach (valid=true, astPassed=true, sandboxErrors=0, riskViolations=2)",
+        "WFA_FOLD_CONSISTENCY: Only 2/4 (50%) OOS folds profitable (requires >= 75%)",
+        "RISK_ADJUSTED_OUTPERFORMANCE: Did not outperform baseline on risk-adjusted metrics (Exp 0.052R vs -0.063R, PF 1.12 vs req >= 1.15, Sharpe 0.82 vs -1.01, Sortino 1.25 vs -1.43, score delta 1.117)",
+        "DRAWDOWN_DISCIPLINE: OOS Max Drawdown exceeds dual hybrid ceiling (chained=10.99%, worstFold=9.68% vs maxAllowedDDPct=4.5%, baseline=34.04%, Tier B cap=4.5%)",
+        "STRESS_2X_FRICTION_SURVIVAL: Failed 2.0x spread/slippage stress (NetR -3.66R, PF 0.98, ksFolds=1)",
+        "ABS_OOS_PROFIT_FACTOR: Combined OOS PF 1.12 (requires >= 1.15)",
+        "ABS_STRESS_2X_SURVIVAL: STRESS_2X survived=false, netR=-3.66R, PF=0.98, ksFolds=1",
+        "ABS_DUAL_DRAWDOWN_CAP: chainedDD=10.99%, worstFoldDD=9.68% (requires both <= 4.5%)"
+      ]
+    },
+    {
+      "scenarioId": "M1_10K_MICRO_001",
+      "scenarioLabel": "Scenario M1 ($10k + 0.01 Micro-Lot Parity, 11-Pair)",
+      "scenarioPriority": 2,
+      "initialEquityUsd": 10000,
+      "minLot": 0.01,
+      "lotStep": 0.01,
+      "role": "GEN4_SLOT_2",
+      "slotLabel": "Gen-4 Slot #2",
+      "strategyKey": "strat_regime_adaptive_2026_session_regime_combo_vs4@1.4.0",
+      "generation": 4,
+      "sha256": "138ffbce160531f513330d83d75e61a7c816b89862df1a2aeff6823dfcfad876",
+      "changedDimensions": [
+        "volatilityShockCeiling",
+        "regimeGate"
+      ],
+      "elapsedSeconds": 248.14,
+      "candidateOos": {
+        "totalTrades": 454,
+        "netR": 30.03,
+        "expectancyR": 0.066,
+        "profitFactor": 1.16,
+        "sharpeRatio": 1.04,
+        "sortinoRatio": 1.6,
+        "netPnlUsd": 1559.99,
+        "netReturnPct": 15.6,
+        "chainedMaxDrawdownPct": 10.76,
+        "worstFoldMaxDrawdownPct": 9.07,
+        "minTradesInFold": 89,
+        "profitableFolds": "2/4",
+        "profitableFoldRatio": 0.5,
+        "killSwitchFolds": 1,
+        "riskViolationsCount": 2,
+        "continuousScore": 0.625
+      },
+      "perFold": [
+        {
+          "fold": 1,
+          "oosStart": "2024-08-21",
+          "oosEnd": "2025-01-20",
+          "trades": 121,
+          "netR": -1.59,
+          "expectancyR": -0.01,
+          "profitFactor": 0.97,
+          "maxDrawdownPct": 5.77,
+          "killSwitchTripped": false
+        },
+        {
+          "fold": 2,
+          "oosStart": "2025-01-20",
+          "oosEnd": "2025-06-18",
+          "trades": 89,
+          "netR": -5.13,
+          "expectancyR": -0.06,
+          "profitFactor": 0.88,
+          "maxDrawdownPct": 9.07,
+          "killSwitchTripped": true
+        },
+        {
+          "fold": 3,
+          "oosStart": "2025-06-18",
+          "oosEnd": "2025-11-14",
+          "trades": 137,
+          "netR": 27.93,
+          "expectancyR": 0.2,
+          "profitFactor": 1.54,
+          "maxDrawdownPct": 2.61,
+          "killSwitchTripped": false
+        },
+        {
+          "fold": 4,
+          "oosStart": "2025-11-14",
+          "oosEnd": "2026-04-15",
+          "trades": 107,
+          "netR": 8.82,
+          "expectancyR": 0.08,
+          "profitFactor": 1.21,
+          "maxDrawdownPct": 3.23,
+          "killSwitchTripped": false
+        }
+      ],
+      "stress2x": {
+        "survived": false,
+        "trades": 427,
+        "netR": 3.26,
+        "expectancyR": 0.01,
+        "profitFactor": 1.02,
+        "chainedMaxDrawdownPct": 11.39,
+        "worstFoldMaxDrawdownPct": 9.45,
+        "killSwitchTrippedFolds": 1
+      },
+      "perturbation": {
+        "survivalCount": 0,
+        "totalRuns": 3,
+        "survivalPct": 0,
+        "runs": [
+          {
+            "scenario": "SCORE_MINUS_1",
+            "trades": 512,
+            "netR": 0.7,
+            "expectancyR": 0,
+            "profitFactor": 1,
+            "chainedMaxDrawdownPct": 17,
+            "worstFoldMaxDrawdownPct": 9.92,
+            "killSwitchTrippedFolds": 2,
+            "positive": false
+          },
+          {
+            "scenario": "SCORE_PLUS_1",
+            "trades": 403,
+            "netR": 20.93,
+            "expectancyR": 0.05,
+            "profitFactor": 1.12,
+            "chainedMaxDrawdownPct": 10.23,
+            "worstFoldMaxDrawdownPct": 9.8,
+            "killSwitchTrippedFolds": 1,
+            "positive": false
+          },
+          {
+            "scenario": "BAR_JITTER_NOISE",
+            "trades": 439,
+            "netR": 23.37,
+            "expectancyR": 0.05,
+            "profitFactor": 1.13,
+            "chainedMaxDrawdownPct": 10.94,
+            "worstFoldMaxDrawdownPct": 9.2,
+            "killSwitchTrippedFolds": 1,
+            "positive": false
+          }
+        ]
+      },
+      "dualDrawdown": {
+        "initialEquityUsd": 10000,
+        "actualChainedMaxDdPct": 10.76,
+        "actualChainedMaxDdUsd": 1133.88,
+        "actualWorstFoldMaxDdPct": 9.07,
+        "fixed060ChainedMaxDdPct": 11.76,
+        "fixed060WorstFoldMaxDdPct": 9.86,
+        "minLotDdAmplificationRatio": 0.92,
+        "forcedMinLotTroughUsd": 0,
+        "normalLotTroughUsd": -1133.88,
+        "troughContribBySym": {
+          "NAS100": -647.53,
+          "GBPJPY": -26.75,
+          "XAUUSD": -322.14,
+          "USDJPY": 18.89,
+          "AUDUSD": -47.27,
+          "EURUSD": -64.58,
+          "EURJPY": 15.58,
+          "USDCHF": -60.08
+        },
+        "fixed060ByFold": {
+          "fold1": {
+            "actualMaxDdPct": 5.77,
+            "fixed060PctRiskMaxDdPct": 6.23
+          },
+          "fold2": {
+            "actualMaxDdPct": 9.07,
+            "fixed060PctRiskMaxDdPct": 9.86
+          },
+          "fold3": {
+            "actualMaxDdPct": 2.61,
+            "fixed060PctRiskMaxDdPct": 2.68
+          },
+          "fold4": {
+            "actualMaxDdPct": 3.23,
+            "fixed060PctRiskMaxDdPct": 3.84
+          }
+        }
+      },
+      "byArchetype": {
+        "REGIME_CONFLUENCE": {
+          "trades": 454,
+          "winRatePct": 58.37,
+          "netR": 30.03,
+          "expectancyR": 0.066,
+          "profitFactor": 1.16,
+          "netPnlUsd": 1559.99
+        }
+      },
+      "stage2Passed": false,
+      "absoluteFloorsPassed": false,
+      "verdict": "REJECTED_STAGE2_ABSOLUTE_FLOOR",
+      "passedGates": 2,
+      "totalGates": 7,
+      "maxAllowedDDPct": 4.5,
+      "gates": [
+        {
+          "name": "SECURITY_AND_RISK_INTEGRITY",
+          "passed": false,
+          "detail": "Integrity breach (valid=true, astPassed=true, sandboxErrors=0, riskViolations=2)"
+        },
+        {
+          "name": "MIN_OOS_TRADE_COUNT",
+          "passed": true,
+          "detail": "OOS sample sufficient (454 >= 60 trades, minFold=89 >= 10)"
+        },
+        {
+          "name": "WFA_FOLD_CONSISTENCY",
+          "passed": false,
+          "detail": "Only 2/4 (50%) OOS folds profitable (requires >= 75%)"
+        },
+        {
+          "name": "RISK_ADJUSTED_OUTPERFORMANCE",
+          "passed": true,
+          "detail": "Outperformed baseline (Exp 0.066R vs -0.063R, PF 1.16 vs 0.87, Sharpe 1.04 vs -1.01, Sortino 1.6 vs -1.43, score delta +1.258)"
+        },
+        {
+          "name": "DRAWDOWN_DISCIPLINE",
+          "passed": false,
+          "detail": "OOS Max Drawdown exceeds dual hybrid ceiling (chained=10.76%, worstFold=9.07% vs maxAllowedDDPct=4.5%, baseline=34.04%, Tier B cap=4.5%)"
+        },
+        {
+          "name": "STRESS_2X_FRICTION_SURVIVAL",
+          "passed": false,
+          "detail": "Failed 2.0x spread/slippage stress (NetR 3.26R, PF 1.02, ksFolds=1)"
+        },
+        {
+          "name": "PERTURBATION_STABILITY",
+          "passed": false,
+          "detail": "Unstable under minor perturbation (0/3 = 0%)"
+        }
+      ],
+      "absoluteFloorChecks": [
+        {
+          "code": "ABS_OOS_NET_R_POSITIVE",
+          "passed": true,
+          "detail": "Combined OOS Net R 30.03R (requires > 0)"
+        },
+        {
+          "code": "ABS_OOS_PROFIT_FACTOR",
+          "passed": true,
+          "detail": "Combined OOS PF 1.16 (requires >= 1.15)"
+        },
+        {
+          "code": "ABS_SAMPLE_FLOOR",
+          "passed": true,
+          "detail": "Combined OOS trades=454 (>=60), minFold=89 (>=10)"
+        },
+        {
+          "code": "ABS_STRESS_2X_SURVIVAL",
+          "passed": false,
+          "detail": "STRESS_2X survived=false, netR=3.26R, PF=1.02, ksFolds=1"
+        },
+        {
+          "code": "ABS_PERTURBATION_2_OF_3",
+          "passed": false,
+          "detail": "Perturbation clean positive=0/3 (requires >= 2 with 0 kill-switch folds)"
+        },
+        {
+          "code": "ABS_DUAL_DRAWDOWN_CAP",
+          "passed": false,
+          "detail": "chainedDD=10.76%, worstFoldDD=9.07% (requires both <= 4.5%)"
+        }
+      ],
+      "failureReasons": [
+        "SECURITY_AND_RISK_INTEGRITY: Integrity breach (valid=true, astPassed=true, sandboxErrors=0, riskViolations=2)",
+        "WFA_FOLD_CONSISTENCY: Only 2/4 (50%) OOS folds profitable (requires >= 75%)",
+        "DRAWDOWN_DISCIPLINE: OOS Max Drawdown exceeds dual hybrid ceiling (chained=10.76%, worstFold=9.07% vs maxAllowedDDPct=4.5%, baseline=34.04%, Tier B cap=4.5%)",
+        "STRESS_2X_FRICTION_SURVIVAL: Failed 2.0x spread/slippage stress (NetR 3.26R, PF 1.02, ksFolds=1)",
+        "PERTURBATION_STABILITY: Unstable under minor perturbation (0/3 = 0%)",
+        "ABS_STRESS_2X_SURVIVAL: STRESS_2X survived=false, netR=3.26R, PF=1.02, ksFolds=1",
+        "ABS_PERTURBATION_2_OF_3: Perturbation clean positive=0/3 (requires >= 2 with 0 kill-switch folds)",
+        "ABS_DUAL_DRAWDOWN_CAP: chainedDD=10.76%, worstFoldDD=9.07% (requires both <= 4.5%)"
+      ]
+    },
+    {
+      "scenarioId": "M1_10K_MICRO_001",
+      "scenarioLabel": "Scenario M1 ($10k + 0.01 Micro-Lot Parity, 11-Pair)",
+      "scenarioPriority": 2,
+      "initialEquityUsd": 10000,
+      "minLot": 0.01,
+      "lotStep": 0.01,
+      "role": "GEN4_SLOT_3",
+      "slotLabel": "Gen-4 Slot #3",
+      "strategyKey": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.4.0",
+      "generation": 4,
+      "sha256": "ae75eaa785d5ee8bf26843965da9dade8240fa489c6960aa12ea43acd8eaa0b2",
+      "changedDimensions": [
+        "volatilityShockCeiling"
+      ],
+      "elapsedSeconds": 259.79,
+      "candidateOos": {
+        "totalTrades": 482,
+        "netR": 34.93,
+        "expectancyR": 0.072,
+        "profitFactor": 1.17,
+        "sharpeRatio": 1.14,
+        "sortinoRatio": 1.74,
+        "netPnlUsd": 1789.6,
+        "netReturnPct": 17.9,
+        "chainedMaxDrawdownPct": 11.53,
+        "worstFoldMaxDrawdownPct": 9.98,
+        "minTradesInFold": 92,
+        "profitableFolds": "3/4",
+        "profitableFoldRatio": 0.75,
+        "killSwitchFolds": 1,
+        "riskViolationsCount": 2,
+        "continuousScore": 0.659
+      },
+      "perFold": [
+        {
+          "fold": 1,
+          "oosStart": "2024-08-21",
+          "oosEnd": "2025-01-20",
+          "trades": 137,
+          "netR": 1.49,
+          "expectancyR": 0.01,
+          "profitFactor": 1.02,
+          "maxDrawdownPct": 5.65,
+          "killSwitchTripped": false
+        },
+        {
+          "fold": 2,
+          "oosStart": "2025-01-20",
+          "oosEnd": "2025-06-18",
+          "trades": 92,
+          "netR": -7.98,
+          "expectancyR": -0.09,
+          "profitFactor": 0.83,
+          "maxDrawdownPct": 9.98,
+          "killSwitchTripped": true
+        },
+        {
+          "fold": 3,
+          "oosStart": "2025-06-18",
+          "oosEnd": "2025-11-14",
+          "trades": 145,
+          "netR": 29.68,
+          "expectancyR": 0.2,
+          "profitFactor": 1.56,
+          "maxDrawdownPct": 2.35,
+          "killSwitchTripped": false
+        },
+        {
+          "fold": 4,
+          "oosStart": "2025-11-14",
+          "oosEnd": "2026-04-15",
+          "trades": 108,
+          "netR": 11.74,
+          "expectancyR": 0.11,
+          "profitFactor": 1.28,
+          "maxDrawdownPct": 3.69,
+          "killSwitchTripped": false
+        }
+      ],
+      "stress2x": {
+        "survived": false,
+        "trades": 458,
+        "netR": 7.77,
+        "expectancyR": 0.02,
+        "profitFactor": 1.04,
+        "chainedMaxDrawdownPct": 12.14,
+        "worstFoldMaxDrawdownPct": 9.94,
+        "killSwitchTrippedFolds": 1
+      },
+      "perturbation": {
+        "survivalCount": 0,
+        "totalRuns": 3,
+        "survivalPct": 0,
+        "runs": [
+          {
+            "scenario": "SCORE_MINUS_1",
+            "trades": 571,
+            "netR": 9.87,
+            "expectancyR": 0.02,
+            "profitFactor": 1.04,
+            "chainedMaxDrawdownPct": 13.55,
+            "worstFoldMaxDrawdownPct": 9.74,
+            "killSwitchTrippedFolds": 1,
+            "positive": false
+          },
+          {
+            "scenario": "SCORE_PLUS_1",
+            "trades": 426,
+            "netR": 22.99,
+            "expectancyR": 0.05,
+            "profitFactor": 1.13,
+            "chainedMaxDrawdownPct": 10.24,
+            "worstFoldMaxDrawdownPct": 9.8,
+            "killSwitchTrippedFolds": 1,
+            "positive": false
+          },
+          {
+            "scenario": "BAR_JITTER_NOISE",
+            "trades": 477,
+            "netR": 16.89,
+            "expectancyR": 0.04,
+            "profitFactor": 1.08,
+            "chainedMaxDrawdownPct": 11.64,
+            "worstFoldMaxDrawdownPct": 10.01,
+            "killSwitchTrippedFolds": 1,
+            "positive": false
+          }
+        ]
+      },
+      "dualDrawdown": {
+        "initialEquityUsd": 10000,
+        "actualChainedMaxDdPct": 11.53,
+        "actualChainedMaxDdUsd": 1232.16,
+        "actualWorstFoldMaxDdPct": 9.98,
+        "fixed060ChainedMaxDdPct": 13.01,
+        "fixed060WorstFoldMaxDdPct": 11.33,
+        "minLotDdAmplificationRatio": 0.89,
+        "forcedMinLotTroughUsd": 0,
+        "normalLotTroughUsd": -1232.16,
+        "troughContribBySym": {
+          "EURUSD": -128,
+          "NAS100": -835.67,
+          "GBPJPY": -26.75,
+          "XAUUSD": -227.61,
+          "USDJPY": 16.31,
+          "EURJPY": 15.58,
+          "AUDUSD": 14.06,
+          "USDCHF": -60.08
+        },
+        "fixed060ByFold": {
+          "fold1": {
+            "actualMaxDdPct": 5.65,
+            "fixed060PctRiskMaxDdPct": 6.23
+          },
+          "fold2": {
+            "actualMaxDdPct": 9.98,
+            "fixed060PctRiskMaxDdPct": 11.33
+          },
+          "fold3": {
+            "actualMaxDdPct": 2.35,
+            "fixed060PctRiskMaxDdPct": 2.31
+          },
+          "fold4": {
+            "actualMaxDdPct": 3.69,
+            "fixed060PctRiskMaxDdPct": 4.07
+          }
+        }
+      },
+      "byArchetype": {
+        "REGIME_CONFLUENCE": {
+          "trades": 482,
+          "winRatePct": 58.3,
+          "netR": 34.93,
+          "expectancyR": 0.072,
+          "profitFactor": 1.17,
+          "netPnlUsd": 1789.6
+        }
+      },
+      "stage2Passed": false,
+      "absoluteFloorsPassed": false,
+      "verdict": "REJECTED_STAGE2_ABSOLUTE_FLOOR",
+      "passedGates": 3,
+      "totalGates": 7,
+      "maxAllowedDDPct": 4.5,
+      "gates": [
+        {
+          "name": "SECURITY_AND_RISK_INTEGRITY",
+          "passed": false,
+          "detail": "Integrity breach (valid=true, astPassed=true, sandboxErrors=0, riskViolations=2)"
+        },
+        {
+          "name": "MIN_OOS_TRADE_COUNT",
+          "passed": true,
+          "detail": "OOS sample sufficient (482 >= 60 trades, minFold=92 >= 10)"
+        },
+        {
+          "name": "WFA_FOLD_CONSISTENCY",
+          "passed": true,
+          "detail": "Consistent positive expectancy across 3/4 OOS folds"
+        },
+        {
+          "name": "RISK_ADJUSTED_OUTPERFORMANCE",
+          "passed": true,
+          "detail": "Outperformed baseline (Exp 0.072R vs -0.063R, PF 1.17 vs 0.87, Sharpe 1.14 vs -1.01, Sortino 1.74 vs -1.43, score delta +1.292)"
+        },
+        {
+          "name": "DRAWDOWN_DISCIPLINE",
+          "passed": false,
+          "detail": "OOS Max Drawdown exceeds dual hybrid ceiling (chained=11.53%, worstFold=9.98% vs maxAllowedDDPct=4.5%, baseline=34.04%, Tier B cap=4.5%)"
+        },
+        {
+          "name": "STRESS_2X_FRICTION_SURVIVAL",
+          "passed": false,
+          "detail": "Failed 2.0x spread/slippage stress (NetR 7.77R, PF 1.04, ksFolds=1)"
+        },
+        {
+          "name": "PERTURBATION_STABILITY",
+          "passed": false,
+          "detail": "Unstable under minor perturbation (0/3 = 0%)"
+        }
+      ],
+      "absoluteFloorChecks": [
+        {
+          "code": "ABS_OOS_NET_R_POSITIVE",
+          "passed": true,
+          "detail": "Combined OOS Net R 34.93R (requires > 0)"
+        },
+        {
+          "code": "ABS_OOS_PROFIT_FACTOR",
+          "passed": true,
+          "detail": "Combined OOS PF 1.17 (requires >= 1.15)"
+        },
+        {
+          "code": "ABS_SAMPLE_FLOOR",
+          "passed": true,
+          "detail": "Combined OOS trades=482 (>=60), minFold=92 (>=10)"
+        },
+        {
+          "code": "ABS_STRESS_2X_SURVIVAL",
+          "passed": false,
+          "detail": "STRESS_2X survived=false, netR=7.77R, PF=1.04, ksFolds=1"
+        },
+        {
+          "code": "ABS_PERTURBATION_2_OF_3",
+          "passed": false,
+          "detail": "Perturbation clean positive=0/3 (requires >= 2 with 0 kill-switch folds)"
+        },
+        {
+          "code": "ABS_DUAL_DRAWDOWN_CAP",
+          "passed": false,
+          "detail": "chainedDD=11.53%, worstFoldDD=9.98% (requires both <= 4.5%)"
+        }
+      ],
+      "failureReasons": [
+        "SECURITY_AND_RISK_INTEGRITY: Integrity breach (valid=true, astPassed=true, sandboxErrors=0, riskViolations=2)",
+        "DRAWDOWN_DISCIPLINE: OOS Max Drawdown exceeds dual hybrid ceiling (chained=11.53%, worstFold=9.98% vs maxAllowedDDPct=4.5%, baseline=34.04%, Tier B cap=4.5%)",
+        "STRESS_2X_FRICTION_SURVIVAL: Failed 2.0x spread/slippage stress (NetR 7.77R, PF 1.04, ksFolds=1)",
+        "PERTURBATION_STABILITY: Unstable under minor perturbation (0/3 = 0%)",
+        "ABS_STRESS_2X_SURVIVAL: STRESS_2X survived=false, netR=7.77R, PF=1.04, ksFolds=1",
+        "ABS_PERTURBATION_2_OF_3: Perturbation clean positive=0/3 (requires >= 2 with 0 kill-switch folds)",
+        "ABS_DUAL_DRAWDOWN_CAP: chainedDD=11.53%, worstFoldDD=9.98% (requires both <= 4.5%)"
+      ]
+    },
+    {
+      "scenarioId": "M2_25K_NATIVE_010",
+      "scenarioLabel": "Scenario M2 ($25k + 0.10 Native Trive .GK Lot, 11-Pair)",
+      "scenarioPriority": 1,
+      "initialEquityUsd": 25000,
+      "minLot": 0.1,
+      "lotStep": 0.1,
+      "role": "CONTROL_GEN3_C2",
+      "slotLabel": "Control (Gen-3 C2)",
+      "strategyKey": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.3.0",
+      "generation": 3,
+      "sha256": "30e8d91a74e643649c3413632b1c0016cfe55660345bdd5dc6249f52db7e977b",
+      "changedDimensions": [
+        "archetypePruning",
+        "frictionAndMacroGate"
+      ],
+      "elapsedSeconds": 182.81,
+      "candidateOos": {
+        "totalTrades": 592,
+        "netR": 69.05,
+        "expectancyR": 0.117,
+        "profitFactor": 1.28,
+        "sharpeRatio": 1.6,
+        "sortinoRatio": 2.84,
+        "netPnlUsd": 12808.42,
+        "netReturnPct": 51.23,
+        "chainedMaxDrawdownPct": 10.4,
+        "worstFoldMaxDrawdownPct": 9.32,
+        "minTradesInFold": 136,
+        "profitableFolds": "4/4",
+        "profitableFoldRatio": 1,
+        "killSwitchFolds": 1,
+        "riskViolationsCount": 2,
+        "continuousScore": 1.076
+      },
+      "perFold": [
+        {
+          "fold": 1,
+          "oosStart": "2024-08-21",
+          "oosEnd": "2025-01-20",
+          "trades": 149,
+          "netR": 7.05,
+          "expectancyR": 0.05,
+          "profitFactor": 1.11,
+          "maxDrawdownPct": 3.4,
+          "killSwitchTripped": false
+        },
+        {
+          "fold": 2,
+          "oosStart": "2025-01-20",
+          "oosEnd": "2025-06-18",
+          "trades": 148,
+          "netR": 10.2,
+          "expectancyR": 0.07,
+          "profitFactor": 1.15,
+          "maxDrawdownPct": 9.32,
+          "killSwitchTripped": true
+        },
+        {
+          "fold": 3,
+          "oosStart": "2025-06-18",
+          "oosEnd": "2025-11-14",
+          "trades": 159,
+          "netR": 40.87,
+          "expectancyR": 0.26,
+          "profitFactor": 1.7,
+          "maxDrawdownPct": 3.12,
+          "killSwitchTripped": false
+        },
+        {
+          "fold": 4,
+          "oosStart": "2025-11-14",
+          "oosEnd": "2026-04-15",
+          "trades": 136,
+          "netR": 10.93,
+          "expectancyR": 0.08,
+          "profitFactor": 1.2,
+          "maxDrawdownPct": 8.16,
+          "killSwitchTripped": false
+        }
+      ],
+      "stress2x": {
+        "survived": false,
+        "trades": 505,
+        "netR": 26.68,
+        "expectancyR": 0.05,
+        "profitFactor": 1.12,
+        "chainedMaxDrawdownPct": 12.42,
+        "worstFoldMaxDrawdownPct": 10.36,
+        "killSwitchTrippedFolds": 2
+      },
+      "perturbation": {
+        "survivalCount": 0,
+        "totalRuns": 3,
+        "survivalPct": 0,
+        "runs": [
+          {
+            "scenario": "SCORE_MINUS_1",
+            "trades": 468,
+            "netR": 27.65,
+            "expectancyR": 0.06,
+            "profitFactor": 1.13,
+            "chainedMaxDrawdownPct": 11.95,
+            "worstFoldMaxDrawdownPct": 9.91,
+            "killSwitchTrippedFolds": 2,
+            "positive": false
+          },
+          {
+            "scenario": "SCORE_PLUS_1",
+            "trades": 436,
+            "netR": 46.9,
+            "expectancyR": 0.11,
+            "profitFactor": 1.26,
+            "chainedMaxDrawdownPct": 8.93,
+            "worstFoldMaxDrawdownPct": 9.04,
+            "killSwitchTrippedFolds": 2,
+            "positive": false
+          },
+          {
+            "scenario": "BAR_JITTER_NOISE",
+            "trades": 440,
+            "netR": 28.56,
+            "expectancyR": 0.06,
+            "profitFactor": 1.15,
+            "chainedMaxDrawdownPct": 11.71,
+            "worstFoldMaxDrawdownPct": 9.87,
+            "killSwitchTrippedFolds": 2,
+            "positive": false
+          }
+        ]
+      },
+      "dualDrawdown": {
+        "initialEquityUsd": 25000,
+        "actualChainedMaxDdPct": 10.4,
+        "actualChainedMaxDdUsd": 3280.46,
+        "actualWorstFoldMaxDdPct": 9.32,
+        "fixed060ChainedMaxDdPct": 8.71,
+        "fixed060WorstFoldMaxDdPct": 7.42,
+        "minLotDdAmplificationRatio": 1.19,
+        "forcedMinLotTroughUsd": -1999.57,
+        "normalLotTroughUsd": -1280.89,
+        "troughContribBySym": {
+          "NAS100": -1005.89,
+          "XAUUSD": -1965.75,
+          "USDCHF": -171.67,
+          "GBPJPY": -137.15
+        },
+        "fixed060ByFold": {
+          "fold1": {
+            "actualMaxDdPct": 3.4,
+            "fixed060PctRiskMaxDdPct": 5.62
+          },
+          "fold2": {
+            "actualMaxDdPct": 9.32,
+            "fixed060PctRiskMaxDdPct": 7.42
+          },
+          "fold3": {
+            "actualMaxDdPct": 3.12,
+            "fixed060PctRiskMaxDdPct": 2.83
+          },
+          "fold4": {
+            "actualMaxDdPct": 8.16,
+            "fixed060PctRiskMaxDdPct": 4.57
+          }
+        }
+      },
+      "byArchetype": {
+        "REGIME_CONFLUENCE": {
+          "trades": 592,
+          "winRatePct": 43.58,
+          "netR": 69.05,
+          "expectancyR": 0.117,
+          "profitFactor": 1.28,
+          "netPnlUsd": 12808.42
+        }
+      },
+      "stage2Passed": false,
+      "absoluteFloorsPassed": false,
+      "verdict": "REJECTED_STAGE2_ABSOLUTE_FLOOR",
+      "passedGates": 3,
+      "totalGates": 7,
+      "maxAllowedDDPct": 4.5,
+      "gates": [
+        {
+          "name": "SECURITY_AND_RISK_INTEGRITY",
+          "passed": false,
+          "detail": "Integrity breach (valid=true, astPassed=true, sandboxErrors=0, riskViolations=2)"
+        },
+        {
+          "name": "MIN_OOS_TRADE_COUNT",
+          "passed": true,
+          "detail": "OOS sample sufficient (592 >= 60 trades, minFold=136 >= 10)"
+        },
+        {
+          "name": "WFA_FOLD_CONSISTENCY",
+          "passed": true,
+          "detail": "Consistent positive expectancy across 4/4 OOS folds"
+        },
+        {
+          "name": "RISK_ADJUSTED_OUTPERFORMANCE",
+          "passed": true,
+          "detail": "Outperformed baseline (Exp 0.117R vs -0.027R, PF 1.28 vs 0.94, Sharpe 1.6 vs -0.39, Sortino 2.84 vs -0.62, score delta +1.4)"
+        },
+        {
+          "name": "DRAWDOWN_DISCIPLINE",
+          "passed": false,
+          "detail": "OOS Max Drawdown exceeds dual hybrid ceiling (chained=10.4%, worstFold=9.32% vs maxAllowedDDPct=4.5%, baseline=19.37%, Tier B cap=4.5%)"
+        },
+        {
+          "name": "STRESS_2X_FRICTION_SURVIVAL",
+          "passed": false,
+          "detail": "Failed 2.0x spread/slippage stress (NetR 26.68R, PF 1.12, ksFolds=2)"
+        },
+        {
+          "name": "PERTURBATION_STABILITY",
+          "passed": false,
+          "detail": "Unstable under minor perturbation (0/3 = 0%)"
+        }
+      ],
+      "absoluteFloorChecks": [
+        {
+          "code": "ABS_OOS_NET_R_POSITIVE",
+          "passed": true,
+          "detail": "Combined OOS Net R 69.05R (requires > 0)"
+        },
+        {
+          "code": "ABS_OOS_PROFIT_FACTOR",
+          "passed": true,
+          "detail": "Combined OOS PF 1.28 (requires >= 1.15)"
+        },
+        {
+          "code": "ABS_SAMPLE_FLOOR",
+          "passed": true,
+          "detail": "Combined OOS trades=592 (>=60), minFold=136 (>=10)"
+        },
+        {
+          "code": "ABS_STRESS_2X_SURVIVAL",
+          "passed": false,
+          "detail": "STRESS_2X survived=false, netR=26.68R, PF=1.12, ksFolds=2"
+        },
+        {
+          "code": "ABS_PERTURBATION_2_OF_3",
+          "passed": false,
+          "detail": "Perturbation clean positive=0/3 (requires >= 2 with 0 kill-switch folds)"
+        },
+        {
+          "code": "ABS_DUAL_DRAWDOWN_CAP",
+          "passed": false,
+          "detail": "chainedDD=10.4%, worstFoldDD=9.32% (requires both <= 4.5%)"
+        }
+      ],
+      "failureReasons": [
+        "SECURITY_AND_RISK_INTEGRITY: Integrity breach (valid=true, astPassed=true, sandboxErrors=0, riskViolations=2)",
+        "DRAWDOWN_DISCIPLINE: OOS Max Drawdown exceeds dual hybrid ceiling (chained=10.4%, worstFold=9.32% vs maxAllowedDDPct=4.5%, baseline=19.37%, Tier B cap=4.5%)",
+        "STRESS_2X_FRICTION_SURVIVAL: Failed 2.0x spread/slippage stress (NetR 26.68R, PF 1.12, ksFolds=2)",
+        "PERTURBATION_STABILITY: Unstable under minor perturbation (0/3 = 0%)",
+        "ABS_STRESS_2X_SURVIVAL: STRESS_2X survived=false, netR=26.68R, PF=1.12, ksFolds=2",
+        "ABS_PERTURBATION_2_OF_3: Perturbation clean positive=0/3 (requires >= 2 with 0 kill-switch folds)",
+        "ABS_DUAL_DRAWDOWN_CAP: chainedDD=10.4%, worstFoldDD=9.32% (requires both <= 4.5%)"
+      ]
+    },
+    {
+      "scenarioId": "M2_25K_NATIVE_010",
+      "scenarioLabel": "Scenario M2 ($25k + 0.10 Native Trive .GK Lot, 11-Pair)",
+      "scenarioPriority": 1,
+      "initialEquityUsd": 25000,
+      "minLot": 0.1,
+      "lotStep": 0.1,
+      "role": "GEN4_SLOT_1",
+      "slotLabel": "Gen-4 Slot #1",
+      "strategyKey": "strat_regime_adaptive_2026_session_regime_combo_rqt8_c2@1.4.0",
+      "generation": 4,
+      "sha256": "a28efec8ed3192ab79fd6395e007288524ae13183f686d323aea10111c35a225",
+      "changedDimensions": [
+        "volatilityShockCeiling"
+      ],
+      "elapsedSeconds": 234.8,
+      "candidateOos": {
+        "totalTrades": 436,
+        "netR": 46.3,
+        "expectancyR": 0.106,
+        "profitFactor": 1.25,
+        "sharpeRatio": 1.46,
+        "sortinoRatio": 2.57,
+        "netPnlUsd": 5649.26,
+        "netReturnPct": 22.6,
+        "chainedMaxDrawdownPct": 11.77,
+        "worstFoldMaxDrawdownPct": 9.78,
+        "minTradesInFold": 78,
+        "profitableFolds": "3/4",
+        "profitableFoldRatio": 0.75,
+        "killSwitchFolds": 2,
+        "riskViolationsCount": 3,
+        "continuousScore": 0.921
+      },
+      "perFold": [
+        {
+          "fold": 1,
+          "oosStart": "2024-08-21",
+          "oosEnd": "2025-01-20",
+          "trades": 121,
+          "netR": 0.08,
+          "expectancyR": 0,
+          "profitFactor": 1,
+          "maxDrawdownPct": 4.78,
+          "killSwitchTripped": false
+        },
+        {
+          "fold": 2,
+          "oosStart": "2025-01-20",
+          "oosEnd": "2025-06-18",
+          "trades": 78,
+          "netR": 8.07,
+          "expectancyR": 0.1,
+          "profitFactor": 1.22,
+          "maxDrawdownPct": 9.78,
+          "killSwitchTripped": true
+        },
+        {
+          "fold": 3,
+          "oosStart": "2025-06-18",
+          "oosEnd": "2025-11-14",
+          "trades": 140,
+          "netR": 34.95,
+          "expectancyR": 0.25,
+          "profitFactor": 1.67,
+          "maxDrawdownPct": 3.11,
+          "killSwitchTripped": false
+        },
+        {
+          "fold": 4,
+          "oosStart": "2025-11-14",
+          "oosEnd": "2026-04-15",
+          "trades": 97,
+          "netR": 3.2,
+          "expectancyR": 0.03,
+          "profitFactor": 1.08,
+          "maxDrawdownPct": 9.47,
+          "killSwitchTripped": true
+        }
+      ],
+      "stress2x": {
+        "survived": false,
+        "trades": 432,
+        "netR": 16.27,
+        "expectancyR": 0.04,
+        "profitFactor": 1.08,
+        "chainedMaxDrawdownPct": 12.69,
+        "worstFoldMaxDrawdownPct": 10.03,
+        "killSwitchTrippedFolds": 2
+      },
+      "perturbation": {
+        "survivalCount": 0,
+        "totalRuns": 3,
+        "survivalPct": 0,
+        "runs": [
+          {
+            "scenario": "SCORE_MINUS_1",
+            "trades": 561,
+            "netR": 28.27,
+            "expectancyR": 0.05,
+            "profitFactor": 1.11,
+            "chainedMaxDrawdownPct": 11.88,
+            "worstFoldMaxDrawdownPct": 9.92,
+            "killSwitchTrippedFolds": 2,
+            "positive": false
+          },
+          {
+            "scenario": "SCORE_PLUS_1",
+            "trades": 399,
+            "netR": 35.14,
+            "expectancyR": 0.09,
+            "profitFactor": 1.2,
+            "chainedMaxDrawdownPct": 8.21,
+            "worstFoldMaxDrawdownPct": 9.27,
+            "killSwitchTrippedFolds": 1,
+            "positive": false
+          },
+          {
+            "scenario": "BAR_JITTER_NOISE",
+            "trades": 344,
+            "netR": 26.31,
+            "expectancyR": 0.08,
+            "profitFactor": 1.18,
+            "chainedMaxDrawdownPct": 12.1,
+            "worstFoldMaxDrawdownPct": 9.93,
+            "killSwitchTrippedFolds": 2,
+            "positive": false
+          }
+        ]
+      },
+      "dualDrawdown": {
+        "initialEquityUsd": 25000,
+        "actualChainedMaxDdPct": 11.77,
+        "actualChainedMaxDdUsd": 3446.95,
+        "actualWorstFoldMaxDdPct": 9.78,
+        "fixed060ChainedMaxDdPct": 6.97,
+        "fixed060WorstFoldMaxDdPct": 6.37,
+        "minLotDdAmplificationRatio": 1.69,
+        "forcedMinLotTroughUsd": -3445.36,
+        "normalLotTroughUsd": -1.59,
+        "troughContribBySym": {
+          "XAUUSD": -1104.65,
+          "EURUSD": -172.2,
+          "NAS100": -2381.74,
+          "EURJPY": 38.34,
+          "AUDUSD": 43.3,
+          "USDCHF": 149.92,
+          "USDJPY": -19.92
+        },
+        "fixed060ByFold": {
+          "fold1": {
+            "actualMaxDdPct": 4.78,
+            "fixed060PctRiskMaxDdPct": 6.37
+          },
+          "fold2": {
+            "actualMaxDdPct": 9.78,
+            "fixed060PctRiskMaxDdPct": 5.42
+          },
+          "fold3": {
+            "actualMaxDdPct": 3.11,
+            "fixed060PctRiskMaxDdPct": 2.89
+          },
+          "fold4": {
+            "actualMaxDdPct": 9.47,
+            "fixed060PctRiskMaxDdPct": 4.23
+          }
+        }
+      },
+      "byArchetype": {
+        "REGIME_CONFLUENCE": {
+          "trades": 436,
+          "winRatePct": 43.58,
+          "netR": 46.3,
+          "expectancyR": 0.106,
+          "profitFactor": 1.25,
+          "netPnlUsd": 5649.26
+        }
+      },
+      "stage2Passed": false,
+      "absoluteFloorsPassed": false,
+      "verdict": "REJECTED_STAGE2_ABSOLUTE_FLOOR",
+      "passedGates": 3,
+      "totalGates": 7,
+      "maxAllowedDDPct": 4.5,
+      "gates": [
+        {
+          "name": "SECURITY_AND_RISK_INTEGRITY",
+          "passed": false,
+          "detail": "Integrity breach (valid=true, astPassed=true, sandboxErrors=0, riskViolations=3)"
+        },
+        {
+          "name": "MIN_OOS_TRADE_COUNT",
+          "passed": true,
+          "detail": "OOS sample sufficient (436 >= 60 trades, minFold=78 >= 10)"
+        },
+        {
+          "name": "WFA_FOLD_CONSISTENCY",
+          "passed": true,
+          "detail": "Consistent positive expectancy across 3/4 OOS folds"
+        },
+        {
+          "name": "RISK_ADJUSTED_OUTPERFORMANCE",
+          "passed": true,
+          "detail": "Outperformed baseline (Exp 0.106R vs -0.027R, PF 1.25 vs 0.94, Sharpe 1.46 vs -0.39, Sortino 2.57 vs -0.62, score delta +1.245)"
+        },
+        {
+          "name": "DRAWDOWN_DISCIPLINE",
+          "passed": false,
+          "detail": "OOS Max Drawdown exceeds dual hybrid ceiling (chained=11.77%, worstFold=9.78% vs maxAllowedDDPct=4.5%, baseline=19.37%, Tier B cap=4.5%)"
+        },
+        {
+          "name": "STRESS_2X_FRICTION_SURVIVAL",
+          "passed": false,
+          "detail": "Failed 2.0x spread/slippage stress (NetR 16.27R, PF 1.08, ksFolds=2)"
+        },
+        {
+          "name": "PERTURBATION_STABILITY",
+          "passed": false,
+          "detail": "Unstable under minor perturbation (0/3 = 0%)"
+        }
+      ],
+      "absoluteFloorChecks": [
+        {
+          "code": "ABS_OOS_NET_R_POSITIVE",
+          "passed": true,
+          "detail": "Combined OOS Net R 46.3R (requires > 0)"
+        },
+        {
+          "code": "ABS_OOS_PROFIT_FACTOR",
+          "passed": true,
+          "detail": "Combined OOS PF 1.25 (requires >= 1.15)"
+        },
+        {
+          "code": "ABS_SAMPLE_FLOOR",
+          "passed": true,
+          "detail": "Combined OOS trades=436 (>=60), minFold=78 (>=10)"
+        },
+        {
+          "code": "ABS_STRESS_2X_SURVIVAL",
+          "passed": false,
+          "detail": "STRESS_2X survived=false, netR=16.27R, PF=1.08, ksFolds=2"
+        },
+        {
+          "code": "ABS_PERTURBATION_2_OF_3",
+          "passed": false,
+          "detail": "Perturbation clean positive=0/3 (requires >= 2 with 0 kill-switch folds)"
+        },
+        {
+          "code": "ABS_DUAL_DRAWDOWN_CAP",
+          "passed": false,
+          "detail": "chainedDD=11.77%, worstFoldDD=9.78% (requires both <= 4.5%)"
+        }
+      ],
+      "failureReasons": [
+        "SECURITY_AND_RISK_INTEGRITY: Integrity breach (valid=true, astPassed=true, sandboxErrors=0, riskViolations=3)",
+        "DRAWDOWN_DISCIPLINE: OOS Max Drawdown exceeds dual hybrid ceiling (chained=11.77%, worstFold=9.78% vs maxAllowedDDPct=4.5%, baseline=19.37%, Tier B cap=4.5%)",
+        "STRESS_2X_FRICTION_SURVIVAL: Failed 2.0x spread/slippage stress (NetR 16.27R, PF 1.08, ksFolds=2)",
+        "PERTURBATION_STABILITY: Unstable under minor perturbation (0/3 = 0%)",
+        "ABS_STRESS_2X_SURVIVAL: STRESS_2X survived=false, netR=16.27R, PF=1.08, ksFolds=2",
+        "ABS_PERTURBATION_2_OF_3: Perturbation clean positive=0/3 (requires >= 2 with 0 kill-switch folds)",
+        "ABS_DUAL_DRAWDOWN_CAP: chainedDD=11.77%, worstFoldDD=9.78% (requires both <= 4.5%)"
+      ]
+    },
+    {
+      "scenarioId": "M2_25K_NATIVE_010",
+      "scenarioLabel": "Scenario M2 ($25k + 0.10 Native Trive .GK Lot, 11-Pair)",
+      "scenarioPriority": 1,
+      "initialEquityUsd": 25000,
+      "minLot": 0.1,
+      "lotStep": 0.1,
+      "role": "GEN4_SLOT_2",
+      "slotLabel": "Gen-4 Slot #2",
+      "strategyKey": "strat_regime_adaptive_2026_session_regime_combo_vs4@1.4.0",
+      "generation": 4,
+      "sha256": "138ffbce160531f513330d83d75e61a7c816b89862df1a2aeff6823dfcfad876",
+      "changedDimensions": [
+        "volatilityShockCeiling",
+        "regimeGate"
+      ],
+      "elapsedSeconds": 251.53,
+      "candidateOos": {
+        "totalTrades": 472,
+        "netR": 41.3,
+        "expectancyR": 0.088,
+        "profitFactor": 1.2,
+        "sharpeRatio": 1.19,
+        "sortinoRatio": 2.09,
+        "netPnlUsd": 7439.63,
+        "netReturnPct": 29.76,
+        "chainedMaxDrawdownPct": 11.87,
+        "worstFoldMaxDrawdownPct": 9.75,
+        "minTradesInFold": 102,
+        "profitableFolds": "2/4",
+        "profitableFoldRatio": 0.5,
+        "killSwitchFolds": 1,
+        "riskViolationsCount": 2,
+        "continuousScore": 0.747
+      },
+      "perFold": [
+        {
+          "fold": 1,
+          "oosStart": "2024-08-21",
+          "oosEnd": "2025-01-20",
+          "trades": 121,
+          "netR": -1.03,
+          "expectancyR": -0.01,
+          "profitFactor": 0.98,
+          "maxDrawdownPct": 5,
+          "killSwitchTripped": false
+        },
+        {
+          "fold": 2,
+          "oosStart": "2025-01-20",
+          "oosEnd": "2025-06-18",
+          "trades": 102,
+          "netR": -2.27,
+          "expectancyR": -0.02,
+          "profitFactor": 0.96,
+          "maxDrawdownPct": 9.75,
+          "killSwitchTripped": true
+        },
+        {
+          "fold": 3,
+          "oosStart": "2025-06-18",
+          "oosEnd": "2025-11-14",
+          "trades": 139,
+          "netR": 35.34,
+          "expectancyR": 0.25,
+          "profitFactor": 1.67,
+          "maxDrawdownPct": 3.11,
+          "killSwitchTripped": false
+        },
+        {
+          "fold": 4,
+          "oosStart": "2025-11-14",
+          "oosEnd": "2026-04-15",
+          "trades": 110,
+          "netR": 9.26,
+          "expectancyR": 0.08,
+          "profitFactor": 1.21,
+          "maxDrawdownPct": 4.93,
+          "killSwitchTripped": false
+        }
+      ],
+      "stress2x": {
+        "survived": false,
+        "trades": 435,
+        "netR": 16.04,
+        "expectancyR": 0.04,
+        "profitFactor": 1.08,
+        "chainedMaxDrawdownPct": 12.47,
+        "worstFoldMaxDrawdownPct": 9.65,
+        "killSwitchTrippedFolds": 1
+      },
+      "perturbation": {
+        "survivalCount": 1,
+        "totalRuns": 3,
+        "survivalPct": 33.33,
+        "runs": [
+          {
+            "scenario": "SCORE_MINUS_1",
+            "trades": 549,
+            "netR": 26.1,
+            "expectancyR": 0.05,
+            "profitFactor": 1.11,
+            "chainedMaxDrawdownPct": 12.55,
+            "worstFoldMaxDrawdownPct": 9.85,
+            "killSwitchTrippedFolds": 1,
+            "positive": false
+          },
+          {
+            "scenario": "SCORE_PLUS_1",
+            "trades": 411,
+            "netR": 24.91,
+            "expectancyR": 0.06,
+            "profitFactor": 1.14,
+            "chainedMaxDrawdownPct": 7.61,
+            "worstFoldMaxDrawdownPct": 7.53,
+            "killSwitchTrippedFolds": 0,
+            "positive": true
+          },
+          {
+            "scenario": "BAR_JITTER_NOISE",
+            "trades": 451,
+            "netR": 29.99,
+            "expectancyR": 0.07,
+            "profitFactor": 1.15,
+            "chainedMaxDrawdownPct": 11.94,
+            "worstFoldMaxDrawdownPct": 10.01,
+            "killSwitchTrippedFolds": 1,
+            "positive": false
+          }
+        ]
+      },
+      "dualDrawdown": {
+        "initialEquityUsd": 25000,
+        "actualChainedMaxDdPct": 11.87,
+        "actualChainedMaxDdUsd": 3323.53,
+        "actualWorstFoldMaxDdPct": 9.75,
+        "fixed060ChainedMaxDdPct": 12.63,
+        "fixed060WorstFoldMaxDdPct": 10.89,
+        "minLotDdAmplificationRatio": 0.94,
+        "forcedMinLotTroughUsd": -1696.59,
+        "normalLotTroughUsd": -1626.94,
+        "troughContribBySym": {
+          "AUDUSD": -114.1,
+          "XAUUSD": -314.75,
+          "EURUSD": -172.2,
+          "NAS100": -2398.91,
+          "EURJPY": 25.56,
+          "GBPJPY": -220.38,
+          "USDCHF": -128.75
+        },
+        "fixed060ByFold": {
+          "fold1": {
+            "actualMaxDdPct": 5,
+            "fixed060PctRiskMaxDdPct": 6.61
+          },
+          "fold2": {
+            "actualMaxDdPct": 9.75,
+            "fixed060PctRiskMaxDdPct": 10.89
+          },
+          "fold3": {
+            "actualMaxDdPct": 3.11,
+            "fixed060PctRiskMaxDdPct": 3.06
+          },
+          "fold4": {
+            "actualMaxDdPct": 5.44,
+            "fixed060PctRiskMaxDdPct": 3.99
+          }
+        }
+      },
+      "byArchetype": {
+        "REGIME_CONFLUENCE": {
+          "trades": 472,
+          "winRatePct": 41.74,
+          "netR": 41.3,
+          "expectancyR": 0.087,
+          "profitFactor": 1.2,
+          "netPnlUsd": 7439.63
+        }
+      },
+      "stage2Passed": false,
+      "absoluteFloorsPassed": false,
+      "verdict": "REJECTED_STAGE2_ABSOLUTE_FLOOR",
+      "passedGates": 2,
+      "totalGates": 7,
+      "maxAllowedDDPct": 4.5,
+      "gates": [
+        {
+          "name": "SECURITY_AND_RISK_INTEGRITY",
+          "passed": false,
+          "detail": "Integrity breach (valid=true, astPassed=true, sandboxErrors=0, riskViolations=2)"
+        },
+        {
+          "name": "MIN_OOS_TRADE_COUNT",
+          "passed": true,
+          "detail": "OOS sample sufficient (472 >= 60 trades, minFold=102 >= 10)"
+        },
+        {
+          "name": "WFA_FOLD_CONSISTENCY",
+          "passed": false,
+          "detail": "Only 2/4 (50%) OOS folds profitable (requires >= 75%)"
+        },
+        {
+          "name": "RISK_ADJUSTED_OUTPERFORMANCE",
+          "passed": true,
+          "detail": "Outperformed baseline (Exp 0.088R vs -0.027R, PF 1.2 vs 0.94, Sharpe 1.19 vs -0.39, Sortino 2.09 vs -0.62, score delta +1.071)"
+        },
+        {
+          "name": "DRAWDOWN_DISCIPLINE",
+          "passed": false,
+          "detail": "OOS Max Drawdown exceeds dual hybrid ceiling (chained=11.87%, worstFold=9.75% vs maxAllowedDDPct=4.5%, baseline=19.37%, Tier B cap=4.5%)"
+        },
+        {
+          "name": "STRESS_2X_FRICTION_SURVIVAL",
+          "passed": false,
+          "detail": "Failed 2.0x spread/slippage stress (NetR 16.04R, PF 1.08, ksFolds=1)"
+        },
+        {
+          "name": "PERTURBATION_STABILITY",
+          "passed": false,
+          "detail": "Unstable under minor perturbation (1/3 = 33.33%)"
+        }
+      ],
+      "absoluteFloorChecks": [
+        {
+          "code": "ABS_OOS_NET_R_POSITIVE",
+          "passed": true,
+          "detail": "Combined OOS Net R 41.3R (requires > 0)"
+        },
+        {
+          "code": "ABS_OOS_PROFIT_FACTOR",
+          "passed": true,
+          "detail": "Combined OOS PF 1.2 (requires >= 1.15)"
+        },
+        {
+          "code": "ABS_SAMPLE_FLOOR",
+          "passed": true,
+          "detail": "Combined OOS trades=472 (>=60), minFold=102 (>=10)"
+        },
+        {
+          "code": "ABS_STRESS_2X_SURVIVAL",
+          "passed": false,
+          "detail": "STRESS_2X survived=false, netR=16.04R, PF=1.08, ksFolds=1"
+        },
+        {
+          "code": "ABS_PERTURBATION_2_OF_3",
+          "passed": false,
+          "detail": "Perturbation clean positive=1/3 (requires >= 2 with 0 kill-switch folds)"
+        },
+        {
+          "code": "ABS_DUAL_DRAWDOWN_CAP",
+          "passed": false,
+          "detail": "chainedDD=11.87%, worstFoldDD=9.75% (requires both <= 4.5%)"
+        }
+      ],
+      "failureReasons": [
+        "SECURITY_AND_RISK_INTEGRITY: Integrity breach (valid=true, astPassed=true, sandboxErrors=0, riskViolations=2)",
+        "WFA_FOLD_CONSISTENCY: Only 2/4 (50%) OOS folds profitable (requires >= 75%)",
+        "DRAWDOWN_DISCIPLINE: OOS Max Drawdown exceeds dual hybrid ceiling (chained=11.87%, worstFold=9.75% vs maxAllowedDDPct=4.5%, baseline=19.37%, Tier B cap=4.5%)",
+        "STRESS_2X_FRICTION_SURVIVAL: Failed 2.0x spread/slippage stress (NetR 16.04R, PF 1.08, ksFolds=1)",
+        "PERTURBATION_STABILITY: Unstable under minor perturbation (1/3 = 33.33%)",
+        "ABS_STRESS_2X_SURVIVAL: STRESS_2X survived=false, netR=16.04R, PF=1.08, ksFolds=1",
+        "ABS_PERTURBATION_2_OF_3: Perturbation clean positive=1/3 (requires >= 2 with 0 kill-switch folds)",
+        "ABS_DUAL_DRAWDOWN_CAP: chainedDD=11.87%, worstFoldDD=9.75% (requires both <= 4.5%)"
+      ]
+    },
+    {
+      "scenarioId": "M2_25K_NATIVE_010",
+      "scenarioLabel": "Scenario M2 ($25k + 0.10 Native Trive .GK Lot, 11-Pair)",
+      "scenarioPriority": 1,
+      "initialEquityUsd": 25000,
+      "minLot": 0.1,
+      "lotStep": 0.1,
+      "role": "GEN4_SLOT_3",
+      "slotLabel": "Gen-4 Slot #3",
+      "strategyKey": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.4.0",
+      "generation": 4,
+      "sha256": "ae75eaa785d5ee8bf26843965da9dade8240fa489c6960aa12ea43acd8eaa0b2",
+      "changedDimensions": [
+        "volatilityShockCeiling"
+      ],
+      "elapsedSeconds": 238.8,
+      "candidateOos": {
+        "totalTrades": 498,
+        "netR": 51.08,
+        "expectancyR": 0.103,
+        "profitFactor": 1.24,
+        "sharpeRatio": 1.4,
+        "sortinoRatio": 2.46,
+        "netPnlUsd": 9976.27,
+        "netReturnPct": 39.91,
+        "chainedMaxDrawdownPct": 11.57,
+        "worstFoldMaxDrawdownPct": 9.92,
+        "minTradesInFold": 103,
+        "profitableFolds": "3/4",
+        "profitableFoldRatio": 0.75,
+        "killSwitchFolds": 1,
+        "riskViolationsCount": 2,
+        "continuousScore": 0.891
+      },
+      "perFold": [
+        {
+          "fold": 1,
+          "oosStart": "2024-08-21",
+          "oosEnd": "2025-01-20",
+          "trades": 137,
+          "netR": 5.56,
+          "expectancyR": 0.04,
+          "profitFactor": 1.09,
+          "maxDrawdownPct": 5.55,
+          "killSwitchTripped": false
+        },
+        {
+          "fold": 2,
+          "oosStart": "2025-01-20",
+          "oosEnd": "2025-06-18",
+          "trades": 103,
+          "netR": -2.31,
+          "expectancyR": -0.02,
+          "profitFactor": 0.96,
+          "maxDrawdownPct": 9.92,
+          "killSwitchTripped": true
+        },
+        {
+          "fold": 3,
+          "oosStart": "2025-06-18",
+          "oosEnd": "2025-11-14",
+          "trades": 147,
+          "netR": 35.74,
+          "expectancyR": 0.24,
+          "profitFactor": 1.65,
+          "maxDrawdownPct": 3.11,
+          "killSwitchTripped": false
+        },
+        {
+          "fold": 4,
+          "oosStart": "2025-11-14",
+          "oosEnd": "2026-04-15",
+          "trades": 111,
+          "netR": 12.09,
+          "expectancyR": 0.11,
+          "profitFactor": 1.27,
+          "maxDrawdownPct": 5.93,
+          "killSwitchTripped": false
+        }
+      ],
+      "stress2x": {
+        "survived": false,
+        "trades": 463,
+        "netR": 22.52,
+        "expectancyR": 0.05,
+        "profitFactor": 1.11,
+        "chainedMaxDrawdownPct": 12.18,
+        "worstFoldMaxDrawdownPct": 9.85,
+        "killSwitchTrippedFolds": 1
+      },
+      "perturbation": {
+        "survivalCount": 1,
+        "totalRuns": 3,
+        "survivalPct": 33.33,
+        "runs": [
+          {
+            "scenario": "SCORE_MINUS_1",
+            "trades": 576,
+            "netR": 29.1,
+            "expectancyR": 0.05,
+            "profitFactor": 1.11,
+            "chainedMaxDrawdownPct": 12.16,
+            "worstFoldMaxDrawdownPct": 9.9,
+            "killSwitchTrippedFolds": 1,
+            "positive": false
+          },
+          {
+            "scenario": "SCORE_PLUS_1",
+            "trades": 385,
+            "netR": 19.65,
+            "expectancyR": 0.05,
+            "profitFactor": 1.12,
+            "chainedMaxDrawdownPct": 10.41,
+            "worstFoldMaxDrawdownPct": 10.1,
+            "killSwitchTrippedFolds": 2,
+            "positive": false
+          },
+          {
+            "scenario": "BAR_JITTER_NOISE",
+            "trades": 489,
+            "netR": 24.77,
+            "expectancyR": 0.05,
+            "profitFactor": 1.11,
+            "chainedMaxDrawdownPct": 11.33,
+            "worstFoldMaxDrawdownPct": 9.34,
+            "killSwitchTrippedFolds": 0,
+            "positive": true
+          }
+        ]
+      },
+      "dualDrawdown": {
+        "initialEquityUsd": 25000,
+        "actualChainedMaxDdPct": 11.57,
+        "actualChainedMaxDdUsd": 3336.37,
+        "actualWorstFoldMaxDdPct": 9.92,
+        "fixed060ChainedMaxDdPct": 12.1,
+        "fixed060WorstFoldMaxDdPct": 10.8,
+        "minLotDdAmplificationRatio": 0.96,
+        "forcedMinLotTroughUsd": -1390.15,
+        "normalLotTroughUsd": -1946.22,
+        "troughContribBySym": {
+          "EURUSD": -287.5,
+          "NAS100": -2840.6,
+          "GBPJPY": -47.12,
+          "XAUUSD": -148.55,
+          "USDJPY": 48.39,
+          "EURJPY": 40.76,
+          "AUDUSD": 27,
+          "USDCHF": -128.75
+        },
+        "fixed060ByFold": {
+          "fold1": {
+            "actualMaxDdPct": 5.55,
+            "fixed060PctRiskMaxDdPct": 6.65
+          },
+          "fold2": {
+            "actualMaxDdPct": 9.92,
+            "fixed060PctRiskMaxDdPct": 10.8
+          },
+          "fold3": {
+            "actualMaxDdPct": 3.11,
+            "fixed060PctRiskMaxDdPct": 2.44
+          },
+          "fold4": {
+            "actualMaxDdPct": 5.93,
+            "fixed060PctRiskMaxDdPct": 4.19
+          }
+        }
+      },
+      "byArchetype": {
+        "REGIME_CONFLUENCE": {
+          "trades": 498,
+          "winRatePct": 42.57,
+          "netR": 51.08,
+          "expectancyR": 0.103,
+          "profitFactor": 1.24,
+          "netPnlUsd": 9976.27
+        }
+      },
+      "stage2Passed": false,
+      "absoluteFloorsPassed": false,
+      "verdict": "REJECTED_STAGE2_ABSOLUTE_FLOOR",
+      "passedGates": 3,
+      "totalGates": 7,
+      "maxAllowedDDPct": 4.5,
+      "gates": [
+        {
+          "name": "SECURITY_AND_RISK_INTEGRITY",
+          "passed": false,
+          "detail": "Integrity breach (valid=true, astPassed=true, sandboxErrors=0, riskViolations=2)"
+        },
+        {
+          "name": "MIN_OOS_TRADE_COUNT",
+          "passed": true,
+          "detail": "OOS sample sufficient (498 >= 60 trades, minFold=103 >= 10)"
+        },
+        {
+          "name": "WFA_FOLD_CONSISTENCY",
+          "passed": true,
+          "detail": "Consistent positive expectancy across 3/4 OOS folds"
+        },
+        {
+          "name": "RISK_ADJUSTED_OUTPERFORMANCE",
+          "passed": true,
+          "detail": "Outperformed baseline (Exp 0.103R vs -0.027R, PF 1.24 vs 0.94, Sharpe 1.4 vs -0.39, Sortino 2.46 vs -0.62, score delta +1.215)"
+        },
+        {
+          "name": "DRAWDOWN_DISCIPLINE",
+          "passed": false,
+          "detail": "OOS Max Drawdown exceeds dual hybrid ceiling (chained=11.57%, worstFold=9.92% vs maxAllowedDDPct=4.5%, baseline=19.37%, Tier B cap=4.5%)"
+        },
+        {
+          "name": "STRESS_2X_FRICTION_SURVIVAL",
+          "passed": false,
+          "detail": "Failed 2.0x spread/slippage stress (NetR 22.52R, PF 1.11, ksFolds=1)"
+        },
+        {
+          "name": "PERTURBATION_STABILITY",
+          "passed": false,
+          "detail": "Unstable under minor perturbation (1/3 = 33.33%)"
+        }
+      ],
+      "absoluteFloorChecks": [
+        {
+          "code": "ABS_OOS_NET_R_POSITIVE",
+          "passed": true,
+          "detail": "Combined OOS Net R 51.08R (requires > 0)"
+        },
+        {
+          "code": "ABS_OOS_PROFIT_FACTOR",
+          "passed": true,
+          "detail": "Combined OOS PF 1.24 (requires >= 1.15)"
+        },
+        {
+          "code": "ABS_SAMPLE_FLOOR",
+          "passed": true,
+          "detail": "Combined OOS trades=498 (>=60), minFold=103 (>=10)"
+        },
+        {
+          "code": "ABS_STRESS_2X_SURVIVAL",
+          "passed": false,
+          "detail": "STRESS_2X survived=false, netR=22.52R, PF=1.11, ksFolds=1"
+        },
+        {
+          "code": "ABS_PERTURBATION_2_OF_3",
+          "passed": false,
+          "detail": "Perturbation clean positive=1/3 (requires >= 2 with 0 kill-switch folds)"
+        },
+        {
+          "code": "ABS_DUAL_DRAWDOWN_CAP",
+          "passed": false,
+          "detail": "chainedDD=11.57%, worstFoldDD=9.92% (requires both <= 4.5%)"
+        }
+      ],
+      "failureReasons": [
+        "SECURITY_AND_RISK_INTEGRITY: Integrity breach (valid=true, astPassed=true, sandboxErrors=0, riskViolations=2)",
+        "DRAWDOWN_DISCIPLINE: OOS Max Drawdown exceeds dual hybrid ceiling (chained=11.57%, worstFold=9.92% vs maxAllowedDDPct=4.5%, baseline=19.37%, Tier B cap=4.5%)",
+        "STRESS_2X_FRICTION_SURVIVAL: Failed 2.0x spread/slippage stress (NetR 22.52R, PF 1.11, ksFolds=1)",
+        "PERTURBATION_STABILITY: Unstable under minor perturbation (1/3 = 33.33%)",
+        "ABS_STRESS_2X_SURVIVAL: STRESS_2X survived=false, netR=22.52R, PF=1.11, ksFolds=1",
+        "ABS_PERTURBATION_2_OF_3: Perturbation clean positive=1/3 (requires >= 2 with 0 kill-switch folds)",
+        "ABS_DUAL_DRAWDOWN_CAP: chainedDD=11.57%, worstFoldDD=9.92% (requires both <= 4.5%)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,889 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="MetaTrader 5 Real Investor Viewer & Strategy Tester Terminal - The Founder Algorithmic Systems.">
+  <title>MT5 Investor Terminal | The Founder</title>
+  <link rel="stylesheet" href="/tenants/founder/assets/site.css?v=9">
+  <!-- Telegram Web App (TWA) SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script>
+    if (window.Telegram && window.Telegram.WebApp) {
+      window.Telegram.WebApp.ready();
+      window.Telegram.WebApp.expand();
+      try {
+        if (window.Telegram.WebApp.setHeaderColor) {
+          window.Telegram.WebApp.setHeaderColor('#0c1824');
+        }
+        if (window.Telegram.WebApp.setBackgroundColor) {
+          window.Telegram.WebApp.setBackgroundColor('#07121b');
+        }
+      } catch (e) {}
+    }
+  </script>
+</head>
+<body class="terminal-body">
+<header class="site-header">
+  <nav class="nav container">
+    <a class="brand" data-route="/" href="/founder"><strong>THE FOUNDER</strong><span>Expert Advisor</span></a>
+    <button class="menu-toggle" aria-expanded="false">Menu</button>
+    <div class="nav-links">
+      <a data-route="/robots" href="/founder/robots">Robots</a>
+      <a data-route="/performance" href="/founder/performance">Performance</a>
+      <a data-route="/research" href="/founder/research">Research</a>
+      <a class="active" data-route="/terminal" href="/founder/terminal">Terminal MT5</a>
+      <a data-route="/about" href="/founder/about">About</a>
+      <a class="nav-cta" data-route="/chat" href="/founder/chat">Talk to Timmy AI</a>
+    </div>
+  </nav>
+</header>
+
+<!-- TOP TELEMETRY STRIP -->
+<section class="terminal-ticker-bar">
+  <div class="container terminal-ticker-inner">
+    <div class="telemetry-chip" id="ticker-status-chip">
+      <span class="pulse-live" id="ticker-pulse"></span>
+      <strong id="ticker-status">--</strong>
+      <span class="telemetry-sep">|</span>
+      <span id="ticker-server">--</span>
+    </div>
+    <div class="telemetry-stat" id="ticker-stat-login">
+      <span class="stat-label">LOGIN:</span>
+      <span class="stat-val" id="ticker-login">--</span>
+    </div>
+    <div class="telemetry-stat" id="ticker-stat-auth">
+      <span class="stat-label">STATUS OTORISASI:</span>
+      <span class="stat-badge-investor" id="ticker-auth-badge">--</span>
+    </div>
+    <div class="telemetry-stat" id="ticker-stat-balance">
+      <span class="stat-label">BALANCE:</span>
+      <span class="stat-val text-green" id="ticker-balance">--</span>
+    </div>
+    <div class="telemetry-stat" id="ticker-stat-equity">
+      <span class="stat-label">EQUITY:</span>
+      <span class="stat-val text-green" id="ticker-equity">--</span>
+    </div>
+    <div class="telemetry-stat" id="ticker-stat-margin-level" style="display:none;">
+      <span class="stat-label">MARGIN LEVEL:</span>
+      <span class="stat-val" id="ticker-margin-level">--</span>
+    </div>
+    <div class="telemetry-stat" id="ticker-quote-gold" style="display:none;">
+      <span class="stat-label">GOLD (XAUUSD):</span>
+      <span class="stat-val text-accent" id="ticker-gold-bidask">--</span>
+      <span class="badge-tag-pure" id="ticker-gold-spread" style="font-size:0.65rem; padding:2px 5px; margin-left:4px;">Spread: --</span>
+    </div>
+    <div class="telemetry-stat" id="ticker-stat-ping" style="display:none;">
+      <span class="stat-label">PING:</span>
+      <span class="stat-val mono-muted" id="ticker-ping">--</span>
+    </div>
+  </div>
+</section>
+
+<main class="terminal-main">
+  <section class="terminal-header-section">
+    <div class="container">
+      <div class="terminal-header-grid">
+        <div>
+          <div class="eyebrow">LIVE SURVEILLANCE &amp; STRATEGY TESTER</div>
+          <h1 class="terminal-title">MT5 Investor Terminal.</h1>
+          <p class="terminal-subtitle">Audit performa akun trading real dengan hak akses <em>Investor Viewer</em>, pantau rasio statistik kuantitatif, dan uji Expert Advisor pilihan Anda terhadap data tick presisi 100%.</p>
+        </div>
+
+        <!-- ACCOUNT SELECTION & MANAGEMENT CARD -->
+        <div class="account-mgmt-box">
+          <div class="mgmt-box-header">
+            <span class="mgmt-badge">DAFTAR AKUN MT5</span>
+            <div class="mgmt-btn-group">
+              <button type="button" class="btn-terminal-sm btn-accent" id="btn-test-connection" title="Uji handshake kredensial ke broker RoboForex">⚡ Cek Koneksi</button>
+              <button type="button" class="btn-terminal-sm btn-edit" id="btn-edit-credentials" title="Perbarui password investor">🔑 Edit Password</button>
+              <button type="button" class="btn-terminal-sm btn-add" id="btn-open-add-account" title="Tambah Akun MT5 Baru">+ Tambah</button>
+              <button type="button" class="btn-terminal-sm btn-danger" id="btn-delete-active-account" title="Hapus Akun Aktif">Hapus</button>
+            </div>
+          </div>
+          
+          <div class="mgmt-selector-row">
+            <label for="active-account-select" class="mgmt-label">Akun Aktif:</label>
+            <select id="active-account-select" class="terminal-select">
+              <option value="">Memuat akun…</option>
+            </select>
+          </div>
+
+          <div class="account-quick-meta" id="account-quick-meta">
+            <div id="quick-owner-wrap"><span>Pemilik Akun:</span> <strong id="quick-owner">--</strong></div>
+            <div id="quick-broker-wrap"><span>Broker:</span> <strong id="quick-broker">--</strong></div>
+            <div id="quick-leverage-wrap"><span>Leverage:</span> <strong id="quick-leverage">--</strong></div>
+            <div id="quick-currency-wrap"><span>Mata Uang:</span> <strong id="quick-currency">--</strong></div>
+            <div id="quick-robot-wrap"><span>Status EA:</span> <strong id="quick-robot" class="badge-unapplied">Belum Di-apply (Akun Asli)</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROBOT TESTING CONSOLE -->
+  <section class="section" style="padding-top: 10px; padding-bottom: 24px;">
+    <div class="container">
+      <div class="tester-control-panel">
+        <div class="tester-control-header">
+          <div class="tester-brand">
+            <span class="tester-icon">⚡</span>
+            <div>
+              <h3 style="margin:0; font-size:1.05rem; letter-spacing:0.02em;">AUDIT &amp; STRESS-TEST ROBOT TERHADAP AKUN REAL</h3>
+              <p style="margin:2px 0 0; font-size:0.8rem; color:var(--muted);">Uji algoritma robot dari katalog Firestore terhadap tick riwayat akun RoboForex-Pro.</p>
+            </div>
+          </div>
+          <div class="tester-actions">
+            <div class="tester-input-group">
+              <label for="select-test-robot">Pilih Robot:</label>
+              <select id="select-test-robot" class="terminal-select-inline">
+                <option value="gold-momentum">Gold Momentum (XAUUSD M15)</option>
+                <option value="trend-matrix">Trend Matrix (EURUSD H1)</option>
+                <option value="candle-reversal-martingale">E A_ Candle Reversal_ Martingale</option>
+                <option value="martingale-trailing">Martingale Trailing v2 Pro</option>
+              </select>
+            </div>
+
+            <div class="tester-input-group">
+              <label for="select-test-mode">Model Eksekusi:</label>
+              <select id="select-test-mode" class="terminal-select-inline">
+                <option value="real-ticks">Setiap Tick (Real Ticks 100% Quality)</option>
+                <option value="1min-ohlc">1 Menit OHLC</option>
+                <option value="open-prices">Harga Pembukaan Saja</option>
+              </select>
+            </div>
+
+            <button type="button" class="btn-run-test" id="btn-run-audit">
+              <span class="btn-run-icon">&#9654;</span> Jalankan Uji Audit
+            </button>
+          </div>
+        </div>
+
+        <!-- LIVE AUDIT PROGRESS BAR (HIDDEN BY DEFAULT) -->
+        <div id="audit-progress-wrapper" class="audit-progress-wrapper" style="display:none;">
+          <div class="audit-progress-info">
+            <span id="audit-progress-status" class="mono-muted">Memuat data real ticks dari RoboForex-Pro...</span>
+            <span id="audit-progress-percent" class="text-accent font-mono">0%</span>
+          </div>
+          <div class="audit-progress-bar-bg">
+            <div id="audit-progress-fill" class="audit-progress-bar-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRATEGY TESTER REPORT TABLE (EXACT MATCH WITH SCREENSHOT) -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+
+      <!-- AUTHENTICATION ALERT BANNER (WHEN WRONG PASSWORD) -->
+      <div id="terminal-auth-banner" class="terminal-auth-alert" style="display:none;">
+        <div class="auth-alert-icon">⚠️</div>
+        <div class="auth-alert-content">
+          <h4 id="auth-alert-title">OTORISASI GAGAL (Error 10015)</h4>
+          <p id="auth-alert-desc">Password investor yang dimasukkan salah. Broker menolak koneksi ke server RoboForex-Pro.</p>
+        </div>
+        <button type="button" class="btn-auth-fix" id="btn-banner-fix-pass">🔑 Masukkan Password yang Benar</button>
+      </div>
+
+      <!-- LIVE ACCOUNT FINANCIALS & REAL TRADE HISTORY (ABOVE STRATEGY TESTER) -->
+      <div class="account-overview-section" id="account-overview-section">
+        
+        <!-- SECTION TITLEBAR -->
+        <div class="account-overview-header">
+          <div class="overview-title-badge">
+            <span class="pulse-live" id="acc-live-pulse"></span>
+            <span class="overview-label">RINGKASAN AKUN ASLI &amp; HISTORY TRANSAKSI REAL</span>
+          </div>
+          <div class="overview-account-meta" id="overview-account-meta">
+            <span>Akun: <strong id="acc-meta-login">--</strong></span>
+            <span class="meta-sep" id="meta-sep-server">&bull;</span>
+            <span id="acc-meta-server-wrap">Server: <strong id="acc-meta-server">--</strong></span>
+            <span class="meta-sep" id="meta-sep-broker">&bull;</span>
+            <span id="acc-meta-broker-wrap">Broker: <strong id="acc-meta-broker">--</strong></span>
+            <span class="meta-sep">&bull;</span>
+            <span>Tipe: <strong id="acc-meta-type" class="badge-investor-tag">REAL Investor</strong></span>
+            <span class="meta-sep">&bull;</span>
+            <span>Akses: <strong id="acc-meta-access" style="color:#b9f263;">Investor Read-Only</strong></span>
+            <span class="meta-sep" id="meta-sep-robot">&bull;</span>
+            <span id="acc-meta-robot-wrap">Status EA: <strong id="acc-meta-robot-status" class="badge-tag-pure">Belum Di-apply (Akun Asli)</strong></span>
+          </div>
+        </div>
+
+        <!-- 5 METRIC CARDS (BALANCE, EQUITY, TOTAL KEUNTUNGAN, MARGIN LEVEL, FLOATING P/L) -->
+        <div class="account-metrics-grid">
+          <!-- CARD 1: BALANCE -->
+          <div class="acc-metric-card" id="acc-card-balance">
+            <div class="acc-card-head">
+              <span class="acc-card-label">SALDO ASLI (BALANCE)</span>
+              <span class="acc-card-icon">💰</span>
+            </div>
+            <div class="acc-card-value text-accent" id="acc-val-balance">--</div>
+            <div class="acc-card-sub" id="acc-sub-deposit-wrap" style="display:none;">
+              <span>Modal Awal:</span> <strong id="acc-sub-deposit">$0.00</strong>
+            </div>
+          </div>
+
+          <!-- CARD 2: EQUITY -->
+          <div class="acc-metric-card" id="acc-card-equity">
+            <div class="acc-card-head">
+              <span class="acc-card-label">EKUITAS ASLI (EQUITY)</span>
+              <span class="acc-card-icon">📈</span>
+            </div>
+            <div class="acc-card-value text-success" id="acc-val-equity">--</div>
+            <div class="acc-card-sub" id="acc-sub-freemargin-wrap">
+              <span>Margin Bebas:</span> <strong id="acc-sub-freemargin">--</strong>
+            </div>
+          </div>
+
+          <!-- CARD 3: TOTAL PROFIT -->
+          <div class="acc-metric-card highlight-profit" id="acc-card-profit">
+            <div class="acc-card-head">
+              <span class="acc-card-label">TOTAL KEUNTUNGAN ASLI (NET PROFIT)</span>
+              <span class="acc-card-icon">⚡</span>
+            </div>
+            <div class="acc-card-value text-success" id="acc-val-profit">--</div>
+            <div class="acc-card-sub" id="acc-sub-profit-meta">
+              <span id="acc-sub-roi-wrap" style="display:none;"><span>ROI: <strong class="text-success" id="acc-sub-roi">+0.00%</strong></span><span class="meta-sep">&bull;</span></span>
+              <span id="acc-sub-winrate-wrap" style="display:none;"><span>Winrate: <strong class="text-success" id="acc-sub-winrate">0.00%</strong></span></span>
+            </div>
+          </div>
+
+          <!-- CARD 4: MARGIN LEVEL -->
+          <div class="acc-metric-card" id="acc-card-margin-level" style="display:none;">
+            <div class="acc-card-head">
+              <span class="acc-card-label">TINGKAT MARGIN (MARGIN LEVEL)</span>
+              <span class="acc-card-icon">🛡️</span>
+            </div>
+            <div class="acc-card-value text-acid" id="acc-val-marginlevel">--</div>
+            <div class="acc-card-sub">
+              <span>Margin:</span> <strong id="acc-sub-margin">$0.00</strong>
+            </div>
+          </div>
+
+          <!-- CARD 5: FLOATING P/L & TRADES -->
+          <div class="acc-metric-card" id="acc-card-floating" style="display:none;">
+            <div class="acc-card-head">
+              <span class="acc-card-label">FLOATING P/L (POSISI AKTIF)</span>
+              <span class="acc-card-icon">⚖️</span>
+            </div>
+            <div class="acc-card-value" id="acc-val-floating">--</div>
+            <div class="acc-card-sub">
+              <span>Posisi Terbuka:</span> <strong id="acc-sub-positions">0 Aktif</strong>
+              <span class="meta-sep">&bull;</span>
+              <strong id="acc-sub-trades">0 History Deals</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- LIVE OPEN POSITIONS PANEL (FLOATING ACTIVE TRADES) -->
+        <div class="trade-history-wrapper" id="open-positions-wrapper" style="display:none; margin-bottom: 24px; border: 1px solid rgba(185, 242, 99, 0.35); background: linear-gradient(180deg, rgba(185,242,99,0.04) 0%, rgba(5,15,10,0.85) 100%);">
+          <div class="history-titlebar" style="background: rgba(185, 242, 99, 0.08);">
+            <div class="history-title">
+              <span class="pulse-live"></span>
+              <span style="color:#b9f263; font-weight:700; letter-spacing:0.04em;">POSISI TERBUKA AKTIF (LIVE BROKER TRADES)</span>
+              <span class="badge-deal-count" id="live-positions-badge" style="background:rgba(185,242,99,0.2); color:#b9f263; border: 1px solid rgba(185,242,99,0.4);">0 Posisi</span>
+            </div>
+            <div style="font-family:var(--mono); font-size:0.85rem; display:flex; align-items:center; gap:8px;">
+              <span style="color:var(--muted);">Total Floating P/L:</span>
+              <strong id="live-total-floating" class="text-success" style="font-size:1.05rem; font-weight:800;">$0.00</strong>
+            </div>
+          </div>
+
+          <div class="history-table-scroll">
+            <table class="history-table" id="open-positions-table">
+              <thead>
+                <tr>
+                  <th>Waktu Buka</th>
+                  <th>Tiket</th>
+                  <th>Simbol</th>
+                  <th>Tipe</th>
+                  <th class="tar">Volume</th>
+                  <th class="tar">Harga Buka</th>
+                  <th class="tar">Harga Saat Ini</th>
+                  <th class="tar">S / L</th>
+                  <th class="tar">T / P</th>
+                  <th class="tar">Profit Mengambang ($)</th>
+                  <th>Komentar Eksekusi</th>
+                </tr>
+              </thead>
+              <tbody id="open-positions-table-body">
+                <!-- Injected via JavaScript from live Meta data -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TRADE HISTORY TABLE PANEL -->
+        <div class="trade-history-wrapper" id="trade-history-wrapper" style="display:none;">
+          <div class="history-titlebar">
+            <div class="history-title">
+              <span class="history-app-icon">&#9776;</span>
+              <span>RIWAYAT TRANSAKSI ASLI AKUN (REAL TRADE &amp; DEAL HISTORY)</span>
+              <span class="badge-deal-count" id="history-badge-count">0 Deals Riil</span>
+            </div>
+            <div class="history-controls">
+              <div class="history-filters">
+                <button type="button" class="btn-hist-filter active" data-filter="all">Semua</button>
+                <button type="button" class="btn-hist-filter" data-filter="buy">Buy</button>
+                <button type="button" class="btn-hist-filter" data-filter="sell">Sell</button>
+                <button type="button" class="btn-hist-filter" data-filter="profit">Profit (+)</button>
+                <button type="button" class="btn-hist-filter" data-filter="loss">Loss (-)</button>
+              </div>
+              <input type="text" id="history-search-input" placeholder="🔍 Cari Tiket / Simbol..." class="history-search-input">
+            </div>
+          </div>
+
+          <div class="history-table-scroll">
+            <table class="history-table" id="history-table">
+              <thead>
+                <tr>
+                  <th>Waktu Buka</th>
+                  <th>Tiket</th>
+                  <th>Simbol</th>
+                  <th>Tipe</th>
+                  <th class="tar">Volume</th>
+                  <th class="tar">Harga Buka</th>
+                  <th class="tar">S / L</th>
+                  <th class="tar">T / P</th>
+                  <th>Waktu Tutup</th>
+                  <th class="tar">Harga Tutup</th>
+                  <th class="tar">Komisi</th>
+                  <th class="tar">Swap</th>
+                  <th class="tar">Profit ($)</th>
+                  <th>Komentar Eksekusi</th>
+                </tr>
+              </thead>
+              <tbody id="history-table-body">
+                <!-- Injected via JavaScript -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- HISTORY SUMMARY FOOTER BAR -->
+          <div class="history-footer-summary" id="history-footer-summary">
+            <div class="h-sum-item" id="h-sum-deposit-wrap" style="display:none;"><span>Deposit Awal:</span> <strong id="h-sum-deposit">$0.00</strong></div>
+            <div class="h-sum-item" id="h-sum-trades-wrap"><span>Total Deals:</span> <strong id="h-sum-trades">0 Deals</strong></div>
+            <div class="h-sum-item" id="h-sum-grossprofit-wrap" style="display:none;"><span>Keuntungan Kotor:</span> <strong class="text-success" id="h-sum-grossprofit">+$0.00</strong></div>
+            <div class="h-sum-item" id="h-sum-grossloss-wrap" style="display:none;"><span>Kerugian Kotor:</span> <strong class="text-danger" id="h-sum-grossloss">-$0.00</strong></div>
+            <div class="h-sum-item" id="h-sum-netprofit-wrap"><span>Keuntungan Bersih:</span> <strong class="text-success" id="h-sum-netprofit">+$0.00</strong></div>
+            <div class="h-sum-item highlight" id="h-sum-balance-wrap"><span>Saldo Asli Akhir:</span> <strong id="h-sum-balance">$0.00</strong></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- OMNICHANNEL NOTIFICATION & RISK SENTINEL CONTROL PANEL -->
+      <div class="notification-panel-card" style="margin-top: 24px; margin-bottom: 24px; background: #0c1824; border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 8px; padding: 22px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 14px; margin-bottom: 18px; flex-wrap: wrap; gap: 10px;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span style="font-size: 1.6rem;">📡</span>
+            <div>
+              <h3 style="margin: 0; font-size: 1.1rem; color: #fff; font-weight: 700; letter-spacing: 0.02em;">SENTINEL RISK BOT (TELEGRAM)</h3>
+              <p style="margin: 3px 0 0; font-size: 0.82rem; color: #94a3b8;">Terima notifikasi margin kritis, sirene batas drawdown Prop Firm, dan rapor harian jam 23:59 langsung di ponsel.</p>
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <span class="badge-tag-pure" id="notif-bot-badge" style="background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.3); padding: 5px 12px; font-size: 0.8rem; font-weight: 600;">🤖 TheFounderAI</span>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px;">
+          <!-- KOLOM 1: PENGATURAN KANAL & DETEKSI OTOMATIS -->
+          <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 6px; padding: 16px;">
+            <label style="display: block; font-size: 0.78rem; color: #94a3b8; margin-bottom: 8px; font-weight: 700; letter-spacing: 0.04em;">PILIH KANAL PENERIMA:</label>
+            <div style="display: flex; gap: 16px; margin-bottom: 14px;">
+              <label style="display: flex; align-items: center; gap: 6px; font-size: 0.85rem; color: #e2e8f0; cursor: pointer;">
+                <input type="radio" name="notif-channel" value="telegram" checked> <strong>Telegram (<span data-signal-bot-handle>TheFounderAI</span>)</strong>
+              </label>
+            </div>
+
+            <label for="notif-telegram-chatid" style="display: block; font-size: 0.78rem; color: #94a3b8; margin-bottom: 6px; font-weight: 700; letter-spacing: 0.04em;">TELEGRAM CHAT ID / TARGET:</label>
+            <div style="display: flex; gap: 8px;">
+              <input type="text" id="notif-telegram-chatid" placeholder="Ketik ID atau klik Deteksi Otomatis..." style="flex: 1; background: #060e15; border: 1px solid #1e293b; color: #fff; padding: 9px 12px; border-radius: 5px; font-family: monospace; font-size: 0.85rem;">
+              <button type="button" id="btn-detect-telegram-chat" class="btn-terminal-sm btn-accent" style="white-space: nowrap; padding: 8px 14px; font-weight: 600;" title="Deteksi Chat ID otomatis dari pesan Telegram masuk">🔍 Deteksi Otomatis</button>
+            </div>
+            <div id="notif-detect-info" style="font-size: 0.76rem; color: #94a3b8; margin-top: 8px; line-height: 1.4;">
+              💡 <em>Langkah: Buka Telegram <strong><a data-signal-bot-link href="#" target="_blank" rel="noopener" style="color:#60a5fa; text-decoration:underline;"><span data-signal-bot-handle>TheFounderAI</span></a></strong>, tekan <strong>Start</strong> / ketik pesan apapun, lalu klik tombol <strong>Deteksi Otomatis</strong> di atas.</em>
+            </div>
+          </div>
+
+          <!-- KOLOM 2: TEMPLATE TEST ALERT & EKSEKUSI PING -->
+          <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 6px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <label for="notif-test-type" style="display: block; font-size: 0.78rem; color: #94a3b8; margin-bottom: 6px; font-weight: 700; letter-spacing: 0.04em;">PILIH SIMULASI TEST ALERT:</label>
+              <select id="notif-test-type" class="terminal-select" style="width: 100%; margin-bottom: 12px; font-size: 0.85rem; padding: 8px 10px;">
+                <option value="DAILY_REPORT">📊 Rapor Harian Trading (Daily PnL Card)</option>
+                <option value="MARGIN_WARNING">🚨 Sirene Darurat: Margin Level Kritis (&lt; 200%)</option>
+                <option value="PROP_FIRM_ALERT">⚠️ Sirene Prop Firm: Drawdown Limit Alert (-3.8%)</option>
+                <option value="CUSTOM">⚡ Pesan Tes Kustom (Ping Sentinel)</option>
+              </select>
+            </div>
+
+            <div>
+              <button type="button" id="btn-send-test-notif" style="width: 100%; background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%); color: #fff; border: 1px solid #3b82f6; padding: 10px 18px; font-weight: 700; font-size: 0.88rem; cursor: pointer; border-radius: 5px; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s ease;">
+                <span>🚀</span> Tembakkan Notifikasi ke Telegram Sekarang
+              </button>
+              <div id="notif-test-result" style="margin-top: 10px; font-size: 0.82rem; padding: 8px 12px; border-radius: 4px; display: none;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BARIS KONTROL PENGAWAS OTOMATIS (AUTONOMOUS WATCHDOG 24/7) -->
+        <div style="margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+          <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="pulse-live" id="sentinel-pulse-dot" style="background:#10b981;"></span>
+              <strong id="sentinel-status-label" style="color: #34d399; font-size: 0.9rem;">PENGAWAS OTOMATIS: AKTIF (24/7)</strong>
+            </div>
+            <span style="color: #64748b;">•</span>
+            <span style="font-size: 0.8rem; color: #94a3b8;" id="sentinel-interval-label">Interval: Adaptive (30s)</span>
+            <span style="color: #64748b;">•</span>
+            <span style="font-size: 0.8rem; color: #94a3b8;">Rapor Otomatis: <strong style="color: #e2e8f0;">Setiap 23:59 WIB</strong></span>
+          </div>
+
+          <div style="display: flex; gap: 10px; align-items: center;">
+            <button type="button" id="btn-trigger-cron-now" class="btn-terminal-sm" style="background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.4); color: #34d399; padding: 6px 12px; font-weight: 600;" title="Simulasikan pengiriman laporan harian 23:59 langsung ke Telegram">
+              ⏰ Tes Tembak Rapor 23:59 Sekarang
+            </button>
+            <button type="button" id="btn-toggle-sentinel" class="btn-terminal-sm btn-danger" style="padding: 6px 12px; font-weight: 600;">
+              Matikan Pengawas
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt5-report-wrapper" id="strategy-tester-report-wrapper" style="display:none;">
+        <div class="mt5-report-titlebar">
+          <div class="report-badge">
+            <span class="report-app-icon">&#9878;</span>
+            <span>MetaTrader 5 Strategy Tester Report (Simulasi Backtest EA)</span>
+          </div>
+          <div class="report-meta-info">
+            <span>Akun: <strong id="rep-account-num">—</strong> (<span id="rep-server-name">—</span>)</span>
+            <span class="meta-sep">&bull;</span>
+            <span>Robot Diuji: <strong id="rep-robot-title" class="text-accent">Gold Momentum</strong></span>
+            <span class="meta-sep">&bull;</span>
+            <span class="badge-investor-tag">Simulasi Benchmark</span>
+          </div>
+        </div>
+
+        <!-- AUTHENTIC MT5 REPORT TABLE -->
+        <div class="mt5-table-container">
+          <table class="mt5-report-table" id="mt5-report-table">
+            <tbody>
+              <!-- ROW 1: KUALITAS RIWAYAT & BAR TICK -->
+              <tr class="mt5-row-highlight">
+                <td class="col-label">Kualitas Riwayat</td>
+                <td class="col-val col-green-bold" id="rep-quality-text">0%</td>
+                <td class="col-quality-bar-cell" colspan="4">
+                  <div class="quality-bar-container">
+                    <div class="quality-bar-fill" id="rep-quality-bar" style="width: 0%;"></div>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="col-label">Bar</td>
+                <td class="col-val" id="rep-bars">0</td>
+                <td class="col-label">Tick</td>
+                <td class="col-val" id="rep-ticks">0</td>
+                <td class="col-label">Simbol</td>
+                <td class="col-val" id="rep-symbols">0</td>
+              </tr>
+
+              <!-- SEPARATOR 1 -->
+              <tr class="mt5-section-sep"><td colspan="6"></td></tr>
+
+              <!-- ROW 2: DEPOSIT AWAL & PENARIKAN -->
+              <tr>
+                <td class="col-label">Deposit Awal</td>
+                <td class="col-val" id="rep-deposit">0.00</td>
+                <td class="col-label"></td>
+                <td class="col-val"></td>
+                <td class="col-label"></td>
+                <td class="col-val"></td>
+              </tr>
+              <tr>
+                <td class="col-label">Total Keuntungan Bersih</td>
+                <td class="col-val col-green" id="rep-net-profit">0.00</td>
+                <td class="col-label">Penarikan Saldo Mutlak</td>
+                <td class="col-val" id="rep-abs-bal-dd">0.00</td>
+                <td class="col-label">penarikan Ekuitas Mutlak</td>
+                <td class="col-val" id="rep-abs-eq-dd">0.00</td>
+              </tr>
+              <tr>
+                <td class="col-label">Keuntungan Kotor</td>
+                <td class="col-val col-green" id="rep-gross-profit">0.00</td>
+                <td class="col-label">Penarikan Saldo Maksimal</td>
+                <td class="col-val" id="rep-max-bal-dd">0.00 (0.00%)</td>
+                <td class="col-label">Penarikan Ekuitas Maksimal</td>
+                <td class="col-val" id="rep-max-eq-dd">0.00 (0.00%)</td>
+              </tr>
+              <tr>
+                <td class="col-label">Kerugian Kotor</td>
+                <td class="col-val col-red" id="rep-gross-loss">0.00</td>
+                <td class="col-label">Penarikan Relatif Saldo</td>
+                <td class="col-val" id="rep-rel-bal-dd">0.00% (0.00)</td>
+                <td class="col-label">Penarikan Relatif Ekuitas</td>
+                <td class="col-val" id="rep-rel-eq-dd">0.00% (0.00)</td>
+              </tr>
+
+              <!-- SEPARATOR 2 -->
+              <tr class="mt5-section-sep"><td colspan="6"></td></tr>
+
+              <!-- ROW 3: RASIO KUANTITATIF & STATISTIK -->
+              <tr>
+                <td class="col-label">Faktor Keuntungan</td>
+                <td class="col-val" id="rep-profit-factor">0.00</td>
+                <td class="col-label">Hasil yang diharapkan</td>
+                <td class="col-val" id="rep-expected-payoff">0.00</td>
+                <td class="col-label">Tingkat Margin</td>
+                <td class="col-val" id="rep-margin-level">0.00%</td>
+              </tr>
+              <tr>
+                <td class="col-label">Faktor Pemulihan</td>
+                <td class="col-val" id="rep-recovery-factor">0.00</td>
+                <td class="col-label">Rasio Sharpe</td>
+                <td class="col-val col-accent" id="rep-sharpe">0.00</td>
+                <td class="col-label">Z-Score</td>
+                <td class="col-val" id="rep-z-score">0.00 (0.00%)</td>
+              </tr>
+              <tr>
+                <td class="col-label">AHPR</td>
+                <td class="col-val" id="rep-ahpr">0.00 (0.00%)</td>
+                <td class="col-label">Korelasi LR</td>
+                <td class="col-val" id="rep-lr-corr">0.00</td>
+                <td class="col-label">Hasil OnTester</td>
+                <td class="col-val" id="rep-ontester">0</td>
+              </tr>
+              <tr>
+                <td class="col-label">GHPR</td>
+                <td class="col-val" id="rep-ghpr">0.00 (0.00%)</td>
+                <td class="col-label">LR Standard Error</td>
+                <td class="col-val" id="rep-lr-std-err">0.00</td>
+                <td class="col-label"></td>
+                <td class="col-val"></td>
+              </tr>
+
+              <!-- SEPARATOR 3 -->
+              <tr class="mt5-section-sep"><td colspan="6"></td></tr>
+
+              <!-- ROW 4: ANALISIS TRADE & DEAL -->
+              <tr>
+                <td class="col-label">Total Trade</td>
+                <td class="col-val" id="rep-total-trades">0</td>
+                <td class="col-label">Short Trades (menang %)</td>
+                <td class="col-val" id="rep-short-trades">0 (0.00%)</td>
+                <td class="col-label">Trade Panjang(menang %)</td>
+                <td class="col-val" id="rep-long-trades">0 (0.00%)</td>
+              </tr>
+              <tr>
+                <td class="col-label">Total Deal</td>
+                <td class="col-val" id="rep-total-deals">0</td>
+                <td class="col-label">Keuntungan Dagang (% dari total)</td>
+                <td class="col-val col-green" id="rep-profit-trades">0 (0.00%)</td>
+                <td class="col-label">Trade Kalah (% dari total)</td>
+                <td class="col-val col-red" id="rep-loss-trades">0 (0.00%)</td>
+              </tr>
+              <tr>
+                <td class="col-label" style="text-align:right;">Terbesar</td>
+                <td class="col-label" style="font-weight:600;">Keuntungan Dagang</td>
+                <td class="col-val col-green" id="rep-largest-profit">0.00</td>
+                <td class="col-label">Kerugian Dagang</td>
+                <td class="col-val col-red" id="rep-largest-loss" colspan="2">0.00</td>
+              </tr>
+              <tr>
+                <td class="col-label" style="text-align:right;">Rata-rata</td>
+                <td class="col-label" style="font-weight:600;">Keuntungan Dagang</td>
+                <td class="col-val col-green" id="rep-avg-profit">0.00</td>
+                <td class="col-label">Kerugian Dagang</td>
+                <td class="col-val col-red" id="rep-avg-loss" colspan="2">0.00</td>
+              </tr>
+              <tr>
+                <td class="col-label" style="text-align:right;">Maksimum</td>
+                <td class="col-label" style="font-weight:600;">kemenangan berurutan ($)</td>
+                <td class="col-val" id="rep-max-consec-win-money">0 (0.00)</td>
+                <td class="col-label">kekalahan berurutan ($)</td>
+                <td class="col-val col-red" id="rep-max-consec-loss-money" colspan="2">0 (0.00)</td>
+              </tr>
+              <tr>
+                <td class="col-label" style="text-align:right;">Maksimal</td>
+                <td class="col-label" style="font-weight:600;">keuntungan berurutan (hitung)</td>
+                <td class="col-val" id="rep-max-consec-profit-cnt">0.00 (0)</td>
+                <td class="col-label">kekalahan berurutan (count)</td>
+                <td class="col-val col-red" id="rep-max-consec-loss-cnt" colspan="2">0.00 (0)</td>
+              </tr>
+              <tr>
+                <td class="col-label" style="text-align:right;">Rataan</td>
+                <td class="col-label" style="font-weight:600;">kemenangan berurutan</td>
+                <td class="col-val" id="rep-avg-consec-win">0</td>
+                <td class="col-label">kekalahan berurutan</td>
+                <td class="col-val col-red" id="rep-avg-consec-loss" colspan="2">0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUANT EVALUATION & EQUITY CURVE PREVIEW -->
+  <section class="section" id="strategy-tester-bottom-section" style="padding-top: 10px; display:none;">
+    <div class="container">
+      <div class="terminal-bottom-grid">
+        <!-- EQUITY TRAJECTORY CARD -->
+        <div class="equity-card">
+          <div class="card-no" id="equity-card-no">EQUITY TRAJECTORY / 0 TRADES</div>
+          <h3>Kurva Pertumbuhan Akun &amp; Drawdown</h3>
+          <p id="equity-card-desc" style="font-size:0.85rem; color:var(--muted); margin-bottom:16px;">Pertumbuhan ekuitas dan penarikan saldo (drawdown) dari hasil simulasi pengujian EA. Jalankan audit robot untuk memvisualisasikan kurva pertumbuhan.</p>
+          
+          <div class="equity-visual-box">
+            <svg viewBox="0 0 700 220" class="equity-svg" preserveAspectRatio="none">
+              <!-- Grid Lines -->
+              <line x1="0" y1="40" x2="700" y2="40" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3"/>
+              <line x1="0" y1="90" x2="700" y2="90" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3"/>
+              <line x1="0" y1="140" x2="700" y2="140" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3"/>
+              <line x1="0" y1="190" x2="700" y2="190" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3"/>
+              
+              <!-- Drawdown area shading -->
+              <path d="M 280 130 L 320 155 L 360 148 L 400 120 Z" fill="rgba(239, 68, 68, 0.15)"/>
+              
+              <!-- Growth Gradient Area -->
+              <defs>
+                <linearGradient id="equityGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#b9f263" stop-opacity="0.3"/>
+                  <stop offset="100%" stop-color="#b9f263" stop-opacity="0.0"/>
+                </linearGradient>
+              </defs>
+              <path d="M 0 190 Q 70 175 140 160 T 280 130 Q 320 155 360 148 T 460 95 T 560 60 T 700 30 L 700 220 L 0 220 Z" fill="url(#equityGradient)" />
+              
+              <!-- Growth Line -->
+              <path d="M 0 190 Q 70 175 140 160 T 280 130 Q 320 155 360 148 T 460 95 T 560 60 T 700 30" fill="none" stroke="#b9f263" stroke-width="2.5" stroke-linecap="round"/>
+              
+              <!-- Peak Markers -->
+              <circle cx="700" cy="30" r="5" fill="#b9f263"/>
+              <text id="equity-svg-peak" x="590" y="24" fill="#b9f263" font-size="11" font-family="var(--mono)" font-weight="bold">$0.00</text>
+              <circle cx="0" cy="190" r="4" fill="#9ca3af"/>
+              <text id="equity-svg-start" x="10" y="184" fill="#9ca3af" font-size="10" font-family="var(--mono)">$0.00</text>
+              <text id="equity-svg-dd" x="310" y="172" fill="#ef4444" font-size="10" font-family="var(--mono)">Max DD 0.00%</text>
+            </svg>
+          </div>
+          <div class="equity-legend">
+            <span id="equity-legend-balance"><span class="dot green"></span> Saldo Real ($0.00)</span>
+            <span id="equity-legend-dd"><span class="dot red"></span> Max Drawdown ($0.00)</span>
+            <span id="equity-legend-trades"><span class="dot white"></span> 0 Closed Trades</span>
+          </div>
+        </div>
+
+        <!-- TIMMY AI QUANT AUDIT EVALUATION -->
+        <div class="quant-audit-card">
+          <div class="card-no">TIMMY AI / QUANT SURVEILLANCE</div>
+          <h3>Evaluasi Kuantitatif Timmy AI</h3>
+          
+          <div class="audit-verdict-box">
+            <div class="verdict-header">
+              <span class="pulse-live"></span>
+              <strong id="audit-verdict-title">SURVEILLANCE STANDBY</strong>
+            </div>
+            <p id="timmy-audit-text" style="font-size:0.88rem; line-height:1.6; color:#d1d5db; margin:8px 0 12px;">
+              Belum ada simulasi uji backtest yang dijalankan untuk akun ini. Pilih robot di atas dan klik "Jalankan Uji Audit" untuk menguji algoritma terhadap riwayat akun RoboForex-Pro.
+            </p>
+          </div>
+
+          <div class="audit-metrics-grid">
+            <div class="metric-pill">
+              <span class="pill-label">Sharpe Ratio</span>
+              <span class="pill-val text-accent" id="audit-pill-sharpe">0.00</span>
+            </div>
+            <div class="metric-pill">
+              <span class="pill-label">Win Rate</span>
+              <span class="pill-val text-green" id="audit-pill-winrate">0.00%</span>
+            </div>
+            <div class="metric-pill">
+              <span class="pill-label">Profit Factor</span>
+              <span class="pill-val" id="audit-pill-pf">0.00</span>
+            </div>
+            <div class="metric-pill">
+              <span class="pill-label">Recovery Factor</span>
+              <span class="pill-val" id="audit-pill-recovery">0.00</span>
+            </div>
+          </div>
+
+          <div style="margin-top:20px;">
+            <a class="button-sm" data-route="/chat" href="/founder/chat?topic=audit-akun">
+              Diskusi Mendalam dengan Timmy AI &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- METATRADER 5 TERMINAL JOURNAL / LIVE LOG CONSOLE -->
+  <section class="section" style="padding-top: 10px; padding-bottom: 24px;">
+    <div class="container">
+      <div class="journal-wrapper">
+        <div class="journal-header">
+          <div class="journal-title">
+            <span class="journal-icon">📓</span>
+            <div>
+              <strong style="font-size:0.95rem; letter-spacing:0.02em;">MetaTrader 5 Terminal Journal &amp; Socket Handshake Log</strong>
+              <small style="display:block; color:var(--muted); font-family:var(--mono); margin-top:2px;">Pantau log koneksi real-time, status handshake otorisasi akun, dan transmisi socket broker.</small>
+            </div>
+          </div>
+          <div class="journal-actions">
+            <button type="button" class="btn-journal-action btn-accent" id="btn-run-ping-test">⚡ Uji Handshake Broker</button>
+            <button type="button" class="btn-journal-action" id="btn-clear-journal">Bersihkan</button>
+          </div>
+        </div>
+        <div class="journal-console" id="journal-console">
+          <div class="journal-line mono-muted">[Inisialisasi] MT5 Terminal Journal siap. Klik "⚡ Cek Koneksi" atau "Uji Handshake" untuk melihat proses autentikasi broker...</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-content">
+    <p>&copy; 2026 The Founder. Algorithmic Trading Systems &amp; Quantitative Infrastructure.</p>
+    <div class="footer-links">
+      <a data-route="/robots" href="/founder/robots">Robots</a>
+      <a data-route="/performance" href="/founder/performance">Performance</a>
+      <a data-route="/terminal" href="/founder/terminal">Terminal MT5</a>
+      <a data-route="/chat" href="/founder/chat">Timmy AI</a>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL: TAMBAH AKUN MT5 -->
+<div id="add-account-modal" class="ea-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="add-account-title">
+  <div class="ea-modal-card" style="max-width: 520px;">
+    <div class="ea-modal-header">
+      <div>
+        <span class="card-no" style="font-size:0.65rem;letter-spacing:0.08em;">METATRADER 5 ACCOUNT CONNECTOR</span>
+        <h3 id="add-account-title" style="margin:2px 0 0;">Tambah Akun MT5 Baru</h3>
+      </div>
+      <button type="button" class="ea-modal-close" id="btn-close-add-modal" aria-label="Tutup modal">&times;</button>
+    </div>
+
+    <div class="ea-modal-body">
+      <div id="add-account-alert" class="ea-alert"></div>
+
+      <form id="form-add-account" class="ea-form">
+        <div class="form-group">
+          <label for="input-mt5-login">Nomor Login MT5 <span class="req">*</span></label>
+          <input type="text" id="input-mt5-login" required placeholder="Nomor login MT5" class="form-input">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="input-mt5-password">Investor Password (Read-Only) <span class="req">*</span></label>
+            <input type="password" id="input-mt5-password" required placeholder="Password investor" class="form-input">
+          </div>
+          <div class="form-group">
+            <label for="input-mt5-server">Server Broker <span class="req">*</span></label>
+            <input type="text" id="input-mt5-server" required value="RoboForex-Pro" placeholder="Contoh: RoboForex-Pro" class="form-input">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="input-mt5-broker">Nama Broker</label>
+            <input type="text" id="input-mt5-broker" value="RoboForex Ltd" class="form-input">
+          </div>
+          <div class="form-group">
+            <label for="input-mt5-type">Tipe Akun</label>
+            <select id="input-mt5-type" class="form-input">
+              <option value="REAL" selected>REAL</option>
+              <option value="DEMO">DEMO</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="input-mt5-deposit">Deposit Awal (USD)</label>
+          <input type="number" id="input-mt5-deposit" value="0" step="1000" class="form-input">
+        </div>
+
+        <div style="margin-top:14px; font-size:0.78rem; color:var(--muted); line-height:1.4;">
+          🛡 <em>Akses menggunakan Investor Viewer hanya membaca riwayat transaksi, saldo, dan laporan tanpa hak eksekusi order. Data akun akan disimpan secara aman di Firestore.</em>
+        </div>
+
+        <div class="ea-modal-actions" style="margin-top:20px;">
+          <button type="button" class="btn-cancel" id="btn-cancel-add-modal">Batal</button>
+          <button type="submit" class="btn-submit" id="btn-submit-add-account">Hubungkan &amp; Simpan Akun</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: KONFIRMASI HAPUS AKUN -->
+<div id="delete-account-modal" class="ea-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="del-modal-title">
+  <div class="ea-modal-card" style="max-width: 440px;">
+    <div class="ea-modal-header">
+      <div>
+        <span class="card-no" style="font-size:0.65rem; color:var(--danger); letter-spacing:0.08em;">KONFIRMASI PENGHAPUSAN</span>
+        <h3 id="del-modal-title" style="margin:2px 0 0;">Hapus Akun MT5?</h3>
+      </div>
+      <button type="button" class="ea-modal-close" id="btn-close-del-modal" aria-label="Tutup modal">&times;</button>
+    </div>
+    <div class="ea-modal-body">
+      <p style="font-size:0.88rem; color:#d1d5db; line-height:1.5;">
+        Apakah Anda yakin ingin menghapus akun MT5 <strong id="del-account-number" class="text-accent">—</strong> dari sistem? Data konfigurasi akun akan dihapus dari Firestore.
+      </p>
+      <div class="ea-modal-actions" style="margin-top:20px;">
+        <button type="button" class="btn-cancel" id="btn-cancel-del-modal">Batal</button>
+        <button type="button" class="btn-delete-confirm" id="btn-confirm-delete-account">Hapus Akun</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: EDIT PASSWORD INVESTOR -->
+<div id="edit-credentials-modal" class="ea-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="edit-cred-title">
+  <div class="ea-modal-card" style="max-width: 460px;">
+    <div class="ea-modal-header">
+      <div>
+        <span class="card-no" style="font-size:0.65rem;letter-spacing:0.08em;">KREDENSIAL INVESTOR MT5</span>
+        <h3 id="edit-cred-title" style="margin:2px 0 0;">Perbarui Password Investor</h3>
+      </div>
+      <button type="button" class="ea-modal-close" id="btn-close-edit-cred" aria-label="Tutup modal">&times;</button>
+    </div>
+
+    <div class="ea-modal-body">
+      <div id="edit-cred-alert" class="ea-alert"></div>
+
+      <form id="form-edit-credentials" class="ea-form">
+        <div class="form-group">
+          <label for="edit-mt5-login">Nomor Login MT5</label>
+          <input type="text" id="edit-mt5-login" readonly class="form-input" style="opacity:0.75; background:#040907;">
+        </div>
+
+        <div class="form-group">
+          <label for="edit-mt5-server">Server Broker</label>
+          <input type="text" id="edit-mt5-server" value="RoboForex-Pro" class="form-input">
+        </div>
+
+        <div class="form-group">
+          <label for="edit-mt5-password">Investor Password (Read-Only) <span class="req">*</span></label>
+          <input type="password" id="edit-mt5-password" required placeholder="Masukkan password investor" class="form-input">
+          <small style="color:var(--dim); font-size:0.74rem; margin-top:5px; line-height:1.4; display:block;">
+            💡 <em>Jika Anda memasukkan "xxxxx" atau kata acak, server akan menolak dengan error 10015 (DISCONNECTED). Masukkan password investor asli untuk mendapatkan status otorisasi CONNECTED.</em>
+          </small>
+        </div>
+
+        <div class="ea-modal-actions" style="margin-top:20px;">
+          <button type="button" class="btn-cancel" id="btn-cancel-edit-cred">Batal</button>
+          <button type="submit" class="btn-submit" id="btn-submit-edit-cred">⚡ Uji &amp; Simpan Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="/tenants/founder/assets/site.js?v=10"></script>
+</body>
+</html>

@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="The Founder — operator sign-in" />
+  <title>The Founder — Sign In</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;200;300;400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'igloo-void':   '#000000',
+            'igloo-abyss':  '#050505',
+            'igloo-ice':    '#BFEFFF',
+            'igloo-cyan':   '#38D2FF',
+            'igloo-frost':  '#7FDBFF',
+            'igloo-glacier':'#5EA8FF',
+            'igloo-violet': '#8B7CFF',
+            'igloo-orchid': '#C79BFF',
+          },
+          fontFamily: {
+            display: ['Outfit', 'Inter', 'system-ui', 'sans-serif'],
+            sans:    ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+          letterSpacing: {
+            'ultra': '0.42em',
+            'mega':  '0.28em',
+          },
+          transitionTimingFunction: {
+            'bounce-soft': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+            'ice':         'cubic-bezier(0.22, 1, 0.36, 1)',
+          },
+          boxShadow: {
+            'glass':      '0 0 0 1px rgba(255,255,255,0.06) inset, 0 40px 120px -30px rgba(0,0,0,0.9)',
+            'halo':       '0 0 0 1px rgba(191,239,255,0.25), 0 0 24px 2px rgba(56,210,255,0.25)',
+            'halo-lg':    '0 0 0 1px rgba(191,239,255,0.45), 0 0 48px 6px rgba(56,210,255,0.40), 0 0 120px 20px rgba(139,124,255,0.20)',
+            'input-glow': '0 0 0 1px rgba(191,239,255,0.35), 0 0 18px 0 rgba(56,210,255,0.22)',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translate3d(0, 0, 0) rotate(0deg)' },
+              '50%':      { transform: 'translate3d(0, -22px, 0) rotate(0.6deg)' },
+            },
+            'float-alt': {
+              '0%, 100%': { transform: 'translate3d(0, 0, 0) rotate(var(--r, 0deg))' },
+              '50%':      { transform: 'translate3d(0, 14px, 0) rotate(calc(var(--r, 0deg) + 3deg))' },
+            },
+            breathe: {
+              '0%, 100%': { transform: 'scale(1) translate3d(0,0,0)',    opacity: '0.7' },
+              '50%':      { transform: 'scale(1.18) translate3d(2%, -2%, 0)', opacity: '1' },
+            },
+            'breathe-slow': {
+              '0%, 100%': { transform: 'scale(1.05) translate3d(0,0,0)', opacity: '0.5' },
+              '50%':      { transform: 'scale(0.9) translate3d(-3%, 3%, 0)', opacity: '0.8' },
+            },
+            'spin-slow': { to: { transform: 'rotate(360deg)' } },
+            'spin-rev':  { to: { transform: 'rotate(-360deg)' } },
+            shimmer: {
+              '0%':   { backgroundPosition: '-200% 0' },
+              '100%': { backgroundPosition: '200% 0' },
+            },
+            pulseDot: {
+              '0%, 100%': { transform: 'scale(1)',   opacity: '1' },
+              '50%':      { transform: 'scale(1.6)', opacity: '0.35' },
+            },
+            'rise-in': {
+              '0%':   { opacity: '0', transform: 'translate3d(0, 18px, 0)' },
+              '100%': { opacity: '1', transform: 'translate3d(0, 0, 0)' },
+            },
+            shake: {
+              '0%, 100%': { transform: 'translateX(0)' },
+              '20%':      { transform: 'translateX(-6px)' },
+              '40%':      { transform: 'translateX(6px)' },
+              '60%':      { transform: 'translateX(-4px)' },
+              '80%':      { transform: 'translateX(4px)' },
+            },
+          },
+          animation: {
+            'float':        'float 7s ease-in-out infinite',
+            'float-alt':    'float-alt 9s ease-in-out infinite',
+            'breathe':      'breathe 11s ease-in-out infinite',
+            'breathe-slow': 'breathe-slow 15s ease-in-out infinite',
+            'spin-slow':    'spin-slow 40s linear infinite',
+            'spin-rev':     'spin-rev 60s linear infinite',
+            'shimmer':      'shimmer 3.5s linear infinite',
+            'pulse-dot':    'pulseDot 2.2s ease-in-out infinite',
+            'rise-in':      'rise-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both',
+            'shake':        'shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ------------------------------------------------------------------
+       Base
+    ------------------------------------------------------------------ */
+    :root {
+      color-scheme: dark;
+      --ice:    191, 239, 255;
+      --cyan:   56, 210, 255;
+      --violet: 139, 124, 255;
+      --orchid: 199, 155, 255;
+    }
+    html, body { height: 100%; background: #000; }
+    body {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+    ::selection { background: rgba(var(--cyan), 0.35); color: #fff; }
+
+    /* Smooth conic angle animation (Chrome/Edge/Safari) */
+    @property --angle {
+      syntax: '<angle>';
+      initial-value: 0deg;
+      inherits: false;
+    }
+    @keyframes rotate-angle { to { --angle: 360deg; } }
+
+    /* ------------------------------------------------------------------
+       Film grain + vignette
+    ------------------------------------------------------------------ */
+    .grain::before {
+      content: "";
+      position: fixed; inset: -50%;
+      width: 200%; height: 200%;
+      pointer-events: none; z-index: 40;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+      animation: grain 1.2s steps(6) infinite;
+      mix-blend-mode: screen;
+    }
+    @keyframes grain {
+      0%,100% { transform: translate(0,0); }
+      20% { transform: translate(-3%, 2%); }
+      40% { transform: translate(2%, -4%); }
+      60% { transform: translate(-1%, 3%); }
+      80% { transform: translate(3%, -1%); }
+    }
+    .vignette {
+      background: radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,0.75) 100%);
+    }
+
+    /* Subtle blueprint grid */
+    .grid-lines {
+      background-image:
+        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse at 50% 40%, rgba(0,0,0,0.9), transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 40%, rgba(0,0,0,0.9), transparent 75%);
+    }
+
+    /* ------------------------------------------------------------------
+       Aurora blobs
+    ------------------------------------------------------------------ */
+    .aurora {
+      position: absolute; border-radius: 9999px;
+      filter: blur(80px); will-change: transform, opacity;
+      mix-blend-mode: screen;
+    }
+    .aurora-1 { background: radial-gradient(circle at 30% 30%, rgba(var(--cyan),0.95), rgba(var(--cyan),0) 68%); }
+    .aurora-2 { background: radial-gradient(circle at 60% 40%, rgba(var(--violet),0.9), rgba(var(--violet),0) 68%); }
+    .aurora-3 { background: radial-gradient(circle at 50% 50%, rgba(var(--ice),0.55), rgba(var(--ice),0) 60%); }
+    .aurora-4 { background: radial-gradient(circle at 50% 50%, rgba(var(--orchid),0.5), rgba(var(--orchid),0) 60%); }
+
+    /* ------------------------------------------------------------------
+       Glass
+    ------------------------------------------------------------------ */
+    .glass {
+      background: linear-gradient(160deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.025) 45%, rgba(255,255,255,0.05) 100%);
+      backdrop-filter: blur(24px) saturate(140%);
+      -webkit-backdrop-filter: blur(24px) saturate(140%);
+      border: 1px solid rgba(255,255,255,0.10);
+    }
+    /* Edge highlight — a thin refracting rim of light */
+    .glass::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(var(--ice),0.55), rgba(255,255,255,0.05) 30%, rgba(255,255,255,0.02) 60%, rgba(var(--violet),0.35));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+      opacity: 0.8;
+    }
+    /* Shard sheen that follows the pointer */
+    .glass::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 0%), rgba(var(--ice),0.10), transparent 40%);
+      transition: opacity 0.4s ease;
+    }
+
+    /* ------------------------------------------------------------------
+       Inputs
+    ------------------------------------------------------------------ */
+    .ice-input {
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(255,255,255,0.09);
+      transition:
+        border-color 0.35s cubic-bezier(0.22,1,0.36,1),
+        box-shadow   0.45s cubic-bezier(0.22,1,0.36,1),
+        background   0.35s ease,
+        transform    0.45s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .ice-input::placeholder { color: rgba(255,255,255,0.28); }
+    .ice-input:hover { border-color: rgba(255,255,255,0.18); background: rgba(255,255,255,0.04); }
+    .ice-input:focus {
+      outline: none;
+      border-color: rgba(var(--ice),0.55);
+      background: rgba(var(--ice),0.035);
+      box-shadow: 0 0 0 1px rgba(var(--ice),0.30), 0 0 22px 0 rgba(var(--cyan),0.22), 0 0 60px -10px rgba(var(--violet),0.25);
+      transform: translateY(-1px);
+    }
+    .ice-input:-webkit-autofill,
+    .ice-input:-webkit-autofill:hover,
+    .ice-input:-webkit-autofill:focus {
+      -webkit-text-fill-color: #fff;
+      -webkit-box-shadow: 0 0 0 1000px #0b0f14 inset;
+      transition: background-color 9999s ease-out;
+    }
+    /* Underline flare that grows on focus */
+    .field { position: relative; }
+    .field::after {
+      content: ""; position: absolute; left: 50%; bottom: 0; height: 1px; width: 0;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, transparent, rgba(var(--ice),0.9), rgba(var(--cyan),0.9), transparent);
+      transition: width 0.55s cubic-bezier(0.22,1,0.36,1);
+      filter: drop-shadow(0 0 6px rgba(var(--cyan),0.8));
+      border-radius: 9999px;
+    }
+    .field:focus-within::after { width: 78%; }
+    .field label {
+      transition: color 0.3s ease, letter-spacing 0.4s cubic-bezier(0.22,1,0.36,1);
+    }
+    .field:focus-within label { color: rgb(var(--ice)); letter-spacing: 0.34em; }
+
+    /* ------------------------------------------------------------------
+       Primary CTA — iridescent rotating rim + pointer halo
+    ------------------------------------------------------------------ */
+    .cta-wrap {
+      position: relative; border-radius: 9999px; padding: 1.5px; isolation: isolate;
+      background: conic-gradient(from var(--angle),
+        rgba(var(--ice),0.95), rgba(var(--cyan),0.9), rgba(var(--violet),0.9),
+        rgba(var(--orchid),0.85), rgba(var(--ice),0.95));
+      animation: rotate-angle 6s linear infinite;
+      transition: transform 0.55s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.55s cubic-bezier(0.22,1,0.36,1);
+      box-shadow: 0 0 0 0 rgba(var(--cyan),0), 0 10px 40px -12px rgba(var(--cyan),0.35);
+    }
+    .cta-wrap::before { /* soft aurora bloom behind the button */
+      content: ""; position: absolute; inset: -18px; border-radius: inherit; z-index: -1;
+      background: conic-gradient(from var(--angle),
+        rgba(var(--cyan),0.55), rgba(var(--violet),0.45), rgba(var(--orchid),0.4), rgba(var(--cyan),0.55));
+      filter: blur(26px); opacity: 0.35;
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22,1,0.36,1);
+      transform: scale(0.92);
+    }
+    .cta-wrap:hover { transform: scale(1.035) translateY(-1px); }
+    .cta-wrap:hover::before { opacity: 0.85; transform: scale(1.05); }
+    .cta-wrap:active { transform: scale(0.985); transition-duration: 0.12s; }
+    .cta {
+      position: relative; overflow: hidden; width: 100%;
+      border-radius: 9999px; background: #050505;
+      transition: background 0.4s ease;
+    }
+    .cta::before { /* pointer-following halo */
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(220px circle at var(--mx,50%) var(--my,50%), rgba(var(--ice),0.22), transparent 55%);
+      opacity: 0; transition: opacity 0.4s ease;
+    }
+    .cta::after { /* streak of light that sweeps across on hover */
+      content: ""; position: absolute; top: -40%; bottom: -40%; width: 40%; left: -60%;
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,0.18), transparent);
+      transform: skewX(-18deg); pointer-events: none;
+      transition: left 0.9s cubic-bezier(0.22,1,0.36,1);
+    }
+    .cta-wrap:hover .cta::before { opacity: 1; }
+    .cta-wrap:hover .cta::after  { left: 130%; }
+    .cta-wrap:hover .cta { background: #0a0d12; }
+    .cta[disabled] { cursor: progress; }
+
+    /* Google — monochrome outline that breathes on hover */
+    .ghost-btn {
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.015);
+      transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1), border-color 0.35s ease, background 0.35s ease, box-shadow 0.5s ease;
+    }
+    .ghost-btn:hover {
+      transform: scale(1.02) translateY(-1px);
+      border-color: rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.045);
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.06), 0 0 40px -12px rgba(255,255,255,0.35);
+    }
+    .ghost-btn:active { transform: scale(0.99); transition-duration: 0.12s; }
+
+    /* ------------------------------------------------------------------
+       Hero orb
+    ------------------------------------------------------------------ */
+    .orb {
+      border-radius: 9999px; position: relative;
+      background:
+        radial-gradient(circle at 32% 28%, rgba(255,255,255,0.95) 0%, rgba(var(--ice),0.55) 12%, transparent 34%),
+        radial-gradient(circle at 70% 75%, rgba(var(--violet),0.55) 0%, transparent 45%),
+        conic-gradient(from var(--angle),
+          #7fdbff, #38d2ff, #5ea8ff, #8b7cff, #c79bff, #bfefff, #38d2ff, #7fdbff);
+      box-shadow:
+        inset -30px -40px 90px rgba(0,0,0,0.65),
+        inset 20px 20px 60px rgba(255,255,255,0.15),
+        0 0 80px 10px rgba(var(--cyan),0.25),
+        0 0 220px 40px rgba(var(--violet),0.15);
+      animation: rotate-angle 18s linear infinite;
+      filter: saturate(1.15) contrast(1.05);
+    }
+    .orb::before { /* frosted refraction layer */
+      content: ""; position: absolute; inset: 0; border-radius: inherit;
+      background: radial-gradient(circle at 50% 120%, rgba(0,0,0,0.6), transparent 60%),
+                  radial-gradient(circle at 20% 15%, rgba(255,255,255,0.35), transparent 30%);
+      mix-blend-mode: soft-light;
+    }
+    .orb::after { /* specular ridge */
+      content: ""; position: absolute; inset: 6%; border-radius: inherit;
+      border: 1px solid rgba(255,255,255,0.18);
+      mask-image: linear-gradient(200deg, #000 20%, transparent 55%);
+      -webkit-mask-image: linear-gradient(200deg, #000 20%, transparent 55%);
+    }
+    .orbit { border-radius: 9999px; position: absolute; }
+    .orbit-dash { border: 1px dashed rgba(255,255,255,0.14); }
+    .orbit-thin { border: 1px solid rgba(255,255,255,0.08); }
+    .orbit-glow { border: 1px solid rgba(var(--ice),0.25); box-shadow: 0 0 30px -6px rgba(var(--cyan),0.5), inset 0 0 30px -10px rgba(var(--cyan),0.4); }
+    .orbiter {
+      position: absolute; top: 50%; left: 50%; width: 10px; height: 10px; border-radius: 9999px;
+      background: #fff; box-shadow: 0 0 14px 3px rgba(var(--ice),0.9), 0 0 40px 8px rgba(var(--cyan),0.5);
+      transform: translate(-50%, -50%) rotate(var(--o, 0deg)) translateX(var(--d, 200px));
+    }
+    .shard {
+      position: absolute; border-radius: 24px;
+      background: linear-gradient(150deg, rgba(255,255,255,0.10), rgba(255,255,255,0.02));
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: 0 30px 60px -20px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.25);
+    }
+
+    .hero-stage { transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.22,1,0.36,1); }
+
+    /* Text shimmer on the tracked brand line */
+    .brand-shimmer {
+      background: linear-gradient(90deg, rgba(255,255,255,0.55) 0%, #fff 45%, rgba(var(--ice),1) 50%, #fff 55%, rgba(255,255,255,0.55) 100%);
+      background-size: 200% 100%;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+
+    /* Stagger helpers */
+    .d1 { animation-delay: .05s } .d2 { animation-delay: .15s } .d3 { animation-delay: .25s }
+    .d4 { animation-delay: .35s } .d5 { animation-delay: .45s } .d6 { animation-delay: .55s } .d7 { animation-delay: .65s }
+
+    /* Toast */
+    .toast { transition: transform .55s cubic-bezier(.34,1.56,.64,1), opacity .4s ease; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+      .grain::before { display: none; }
+    }
+  </style>
+</head>
+
+<body class="grain bg-igloo-void text-white font-sans min-h-screen relative selection:bg-igloo-cyan/30">
+
+  <!-- ================================================================
+       BACKGROUND: void + aurora + grid + vignette
+  ================================================================= -->
+  <div class="fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+    <div class="absolute inset-0 bg-igloo-void"></div>
+    <div class="absolute inset-0 grid-lines"></div>
+
+    <div class="aurora aurora-1 animate-breathe      w-[60vw] h-[60vw] max-w-[820px] max-h-[820px] -top-[18vw] -left-[12vw]"></div>
+    <div class="aurora aurora-2 animate-breathe-slow w-[55vw] h-[55vw] max-w-[760px] max-h-[760px] top-[30vh] -right-[14vw]" style="animation-delay:-4s"></div>
+    <div class="aurora aurora-3 animate-breathe      w-[36vw] h-[36vw] max-w-[520px] max-h-[520px] bottom-[-10vh] left-[28vw]" style="animation-delay:-7s; animation-duration:13s"></div>
+    <div class="aurora aurora-4 animate-breathe-slow w-[28vw] h-[28vw] max-w-[420px] max-h-[420px] top-[8vh] left-[52vw]" style="animation-delay:-2s; animation-duration:17s"></div>
+
+    <!-- horizon glow line -->
+    <div class="absolute left-1/2 top-[52%] -translate-x-1/2 w-[140vw] h-px bg-gradient-to-r from-transparent via-igloo-ice/20 to-transparent blur-[1px]"></div>
+
+    <div class="absolute inset-0 vignette"></div>
+  </div>
+
+  <!-- ================================================================
+       TOP BAR
+  ================================================================= -->
+  <header class="fixed top-0 inset-x-0 z-30 animate-rise-in d1">
+    <div class="mx-auto max-w-[1440px] px-6 sm:px-10 pt-7 flex items-center justify-between">
+      <a href="/login" class="group flex items-center gap-3">
+        <span class="relative grid place-items-center w-9 h-9 rounded-full border border-white/15 bg-white/[0.03] backdrop-blur-md transition-all duration-500 ease-bounce-soft group-hover:scale-110 group-hover:border-igloo-ice/50 group-hover:shadow-halo">
+          <!-- Logo mark: a minimal iceberg / prism -->
+          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round">
+            <path d="M12 3 4 15l8 6 8-6L12 3Z"/>
+            <path d="M12 3v18M4 15l8-3 8 3" opacity=".6"/>
+          </svg>
+        </span>
+        <span class="font-display font-extralight tracking-ultra text-[11px] uppercase text-white/80 group-hover:text-white transition-colors">The Founder</span>
+      </a>
+
+      <div class="hidden sm:flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-md px-4 py-2">
+        <span class="relative flex h-1.5 w-1.5">
+          <span class="absolute inline-flex h-full w-full rounded-full bg-igloo-cyan animate-pulse-dot"></span>
+          <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-igloo-ice"></span>
+        </span>
+        <span class="font-display font-light tracking-mega text-[10px] uppercase text-white/60">founder.syordsitanala.com</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================================================================
+       MAIN — split screen
+  ================================================================= -->
+  <main class="relative z-10 min-h-screen overflow-x-clip">
+    <div class="mx-auto max-w-[1440px] min-h-screen grid grid-cols-1 lg:grid-cols-2 items-center gap-12 lg:gap-6 px-6 sm:px-10 pt-28 pb-20 lg:py-24">
+
+      <!-- ---------------------------------------------------------
+           LEFT — form
+      ---------------------------------------------------------- -->
+      <section class="order-2 lg:order-1 w-full flex justify-center lg:justify-end lg:pr-8 xl:pr-16">
+        <div id="card" class="glass relative w-full max-w-[460px] rounded-[36px] p-8 sm:p-10 lg:p-12 shadow-glass animate-rise-in d2">
+
+          <!-- Card header -->
+          <div class="text-center mb-10">
+            <p class="font-display font-extralight tracking-ultra text-[10px] uppercase text-white/45 mb-4">Restricted Access</p>
+            <h1 class="font-display font-thin tracking-[0.16em] sm:tracking-[0.22em] text-[22px] sm:text-[30px] leading-none uppercase">
+              <span class="brand-shimmer animate-shimmer">The Founder</span>
+            </h1>
+            <p class="mt-4 text-[13px] leading-relaxed text-white/45 font-light">
+              Sign in to continue to the platform.
+            </p>
+          </div>
+
+          <!-- Form -->
+          <form id="login-form" class="space-y-6" novalidate autocomplete="on">
+
+            <!-- Email -->
+            <div class="field animate-rise-in d3">
+              <label for="email" class="block font-display font-light tracking-mega text-[10px] uppercase text-white/50 mb-2 ml-5">Email</label>
+              <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required
+                     placeholder="you@syordsitanala.com"
+                     class="ice-input w-full rounded-full px-6 py-4 text-[15px] font-light text-white placeholder-white/30" />
+            </div>
+
+            <!-- Password -->
+            <div class="field animate-rise-in d4">
+              <div class="flex items-center justify-between mb-2 mx-5">
+                <label for="password" class="font-display font-light tracking-mega text-[10px] uppercase text-white/50">Password</label>
+                <a href="#" class="text-[11px] text-white/35 hover:text-igloo-ice transition-colors duration-300 font-light">Forgot?</a>
+              </div>
+              <div class="relative">
+                <input id="password" name="password" type="password" autocomplete="current-password" required minlength="6"
+                       placeholder="••••••••••"
+                       class="ice-input w-full rounded-full pl-6 pr-14 py-4 text-[15px] font-light text-white placeholder-white/30 tracking-wide" />
+                <button type="button" id="toggle-pass" aria-label="Show password" aria-pressed="false"
+                        class="absolute right-2 top-1/2 -translate-y-1/2 grid place-items-center w-10 h-10 rounded-full text-white/40 hover:text-igloo-ice hover:bg-white/5 transition-all duration-500 ease-bounce-soft hover:scale-110 active:scale-95">
+                  <!-- eye -->
+                  <svg id="eye-open" viewBox="0 0 24 24" class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/>
+                    <circle cx="12" cy="12" r="2.75"/>
+                  </svg>
+                  <!-- eye off -->
+                  <svg id="eye-closed" viewBox="0 0 24 24" class="w-[18px] h-[18px] hidden" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 3l18 18"/>
+                    <path d="M10.6 5.9A10.9 10.9 0 0 1 12 5.5c6.5 0 10 6.5 10 6.5a17.3 17.3 0 0 1-3.2 3.9M6.4 6.4A16.9 16.9 0 0 0 2 12s3.5 6.5 10 6.5c1.7 0 3.2-.4 4.5-1"/>
+                    <path d="M9.9 9.9a2.75 2.75 0 0 0 3.9 3.9"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Remember -->
+            <div class="flex items-center justify-between px-1 animate-rise-in d5">
+              <label class="group inline-flex items-center gap-3 cursor-pointer select-none">
+                <input type="checkbox" id="remember" name="remember" class="peer sr-only" />
+                <span class="relative h-5 w-9 rounded-full border border-white/15 bg-white/5 transition-all duration-500 ease-bounce-soft peer-checked:bg-igloo-cyan/25 peer-checked:border-igloo-ice/50 peer-checked:shadow-halo peer-focus-visible:ring-2 peer-focus-visible:ring-igloo-ice/50">
+                  <span class="absolute left-0.5 top-0.5 h-[14px] w-[14px] rounded-full bg-white/60 transition-all duration-500 ease-bounce-soft group-has-[:checked]:translate-x-4 group-has-[:checked]:bg-white group-has-[:checked]:shadow-[0_0_10px_rgba(191,239,255,.9)]"></span>
+                </span>
+                <span class="text-[12px] text-white/45 group-hover:text-white/70 transition-colors font-light">Keep me signed in</span>
+              </label>
+              <span class="font-display tracking-mega text-[9px] uppercase text-white/25">v2.0</span>
+            </div>
+
+            <!-- Error -->
+            <p id="form-error" role="alert" aria-live="polite" class="hidden text-center text-[12px] text-rose-300/90 font-light -mt-2"></p>
+
+            <!-- CTA -->
+            <div class="pt-2 animate-rise-in d6">
+              <div class="cta-wrap">
+                <button type="submit" id="submit-btn" class="cta group px-8 py-[17px]">
+                  <span class="relative z-10 flex items-center justify-center gap-3">
+                    <span id="btn-label" class="font-display font-light tracking-ultra text-[12px] uppercase text-white transition-all duration-500">Enter the Void</span>
+                    <svg id="btn-arrow" viewBox="0 0 24 24" class="w-4 h-4 text-igloo-ice transition-transform duration-500 ease-bounce-soft group-hover:translate-x-1.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 12h14M13 6l6 6-6 6"/>
+                    </svg>
+                    <svg id="btn-spinner" viewBox="0 0 24 24" class="hidden w-4 h-4 text-igloo-ice animate-spin" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                      <path d="M12 3a9 9 0 1 0 9 9" />
+                    </svg>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Divider -->
+            <div class="relative flex items-center gap-4 py-1 animate-rise-in d6">
+              <span class="h-px flex-1 bg-gradient-to-r from-transparent to-white/15"></span>
+              <span class="font-display tracking-mega text-[9px] uppercase text-white/35">or</span>
+              <span class="h-px flex-1 bg-gradient-to-l from-transparent to-white/15"></span>
+            </div>
+
+            <!-- Google -->
+            <a href="/auth/google" id="google-btn"
+               class="ghost-btn flex w-full items-center justify-center gap-3 rounded-full px-6 py-4 text-white/80 hover:text-white animate-rise-in d7">
+              <!-- monochrome G -->
+              <svg viewBox="0 0 24 24" class="w-[18px] h-[18px]" fill="currentColor" aria-hidden="true">
+                <path d="M21.6 12.23c0-.68-.06-1.33-.17-1.96H12v3.71h5.38a4.6 4.6 0 0 1-2 3.02v2.5h3.24c1.9-1.75 2.98-4.32 2.98-7.27Z"/>
+                <path d="M12 21.6c2.7 0 4.96-.9 6.62-2.42l-3.24-2.5c-.9.6-2.04.96-3.38.96-2.6 0-4.8-1.76-5.59-4.12H3.07v2.58A9.99 9.99 0 0 0 12 21.6Z"/>
+                <path d="M6.41 13.52A6 6 0 0 1 6.1 11.6c0-.67.11-1.31.31-1.92V7.1H3.07A10 10 0 0 0 2 11.6c0 1.61.39 3.14 1.07 4.5l3.34-2.58Z"/>
+                <path d="M12 5.58c1.47 0 2.78.5 3.82 1.5l2.86-2.87C16.95 2.6 14.7 1.6 12 1.6a9.99 9.99 0 0 0-8.93 5.5l3.34 2.58C7.2 7.34 9.4 5.58 12 5.58Z"/>
+              </svg>
+              <span class="text-[13px] font-normal tracking-wide">Continue with Google</span>
+            </a>
+          </form>
+
+          <!-- Card footer -->
+          <p class="mt-10 text-center text-[11px] leading-relaxed text-white/30 font-light">
+            By continuing you agree to the
+            <a href="#" class="text-white/50 hover:text-igloo-ice transition-colors underline-offset-4 hover:underline">Terms</a>
+            and
+            <a href="#" class="text-white/50 hover:text-igloo-ice transition-colors underline-offset-4 hover:underline">Privacy Policy</a>.
+          </p>
+        </div>
+      </section>
+
+      <!-- ---------------------------------------------------------
+           RIGHT — hero orb
+      ---------------------------------------------------------- -->
+      <section class="order-1 lg:order-2 w-full flex justify-center lg:justify-start lg:pl-8 xl:pl-16 animate-rise-in d3" aria-hidden="true">
+        <div class="relative w-[260px] h-[260px] sm:w-[360px] sm:h-[360px] lg:w-[480px] lg:h-[480px] xl:w-[540px] xl:h-[540px]">
+
+          <!-- Back bloom -->
+          <div class="absolute inset-[-12%] sm:inset-[-30%] rounded-full bg-[radial-gradient(circle,rgba(56,210,255,0.35),rgba(139,124,255,0.18)_40%,transparent_70%)] blur-3xl animate-breathe"></div>
+
+          <div id="hero" class="hero-stage relative w-full h-full">
+            <div class="absolute inset-0 animate-float">
+
+              <!-- Rings -->
+              <div class="orbit orbit-thin inset-[-6%] animate-spin-rev"></div>
+              <div class="orbit orbit-dash inset-0 animate-spin-slow"></div>
+              <div class="orbit orbit-glow inset-[9%]"></div>
+              <div class="orbit orbit-thin inset-[14%] border-white/5"></div>
+
+              <!-- Orbiters -->
+              <div class="absolute inset-0 animate-spin-slow" style="animation-duration:22s">
+                <span class="orbiter" style="--o:0deg;   --d:50%"></span>
+              </div>
+              <div class="absolute inset-0 animate-spin-rev" style="animation-duration:34s">
+                <span class="orbiter w-1.5 h-1.5" style="--o:140deg; --d:56%"></span>
+              </div>
+
+              <!-- Orb -->
+              <div class="orb absolute inset-[22%]"></div>
+
+              <!-- Core flare -->
+              <div class="absolute inset-[36%] rounded-full bg-white/70 blur-2xl mix-blend-screen animate-breathe" style="animation-duration:6s"></div>
+
+              <!-- Floating glass shards -->
+              <div class="shard w-[30%] h-[18%] left-[-6%] top-[18%] rotate-[-14deg] animate-float-alt" style="--r:-14deg; animation-delay:-2s">
+                <div class="p-3 sm:p-4 h-full flex flex-col justify-between">
+                  <span class="font-display tracking-mega text-[8px] sm:text-[9px] uppercase text-white/50">Latency</span>
+                  <span class="font-display font-extralight text-[14px] sm:text-[20px] text-white tracking-tight leading-none">42<span class="text-igloo-ice/70 text-[10px] ml-0.5">ms</span></span>
+                </div>
+              </div>
+
+              <div class="shard w-[34%] h-[20%] right-[-8%] bottom-[16%] rotate-[10deg] animate-float-alt" style="--r:10deg; animation-delay:-5s; animation-duration:11s">
+                <div class="p-3 sm:p-4 h-full flex flex-col justify-between">
+                  <span class="font-display tracking-mega text-[8px] sm:text-[9px] uppercase text-white/50">Status</span>
+                  <span class="flex items-center gap-2">
+                    <span class="relative flex h-1.5 w-1.5">
+                      <span class="absolute inline-flex h-full w-full rounded-full bg-igloo-cyan animate-pulse-dot"></span>
+                      <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-igloo-ice"></span>
+                    </span>
+                    <span class="font-display font-light text-[11px] sm:text-[13px] tracking-mega uppercase text-white">Online</span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="shard w-[16%] h-[16%] rounded-full right-[6%] top-[4%] animate-float-alt grid place-items-center" style="animation-delay:-8s; animation-duration:8s">
+                <svg viewBox="0 0 24 24" class="w-1/2 h-1/2 text-igloo-ice/80" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round">
+                  <path d="M12 3 4 15l8 6 8-6L12 3Z"/><path d="M12 3v18M4 15l8-3 8 3" opacity=".6"/>
+                </svg>
+              </div>
+
+              <div class="shard w-[10%] h-[10%] rounded-2xl left-[10%] bottom-[8%] rotate-45 animate-float-alt" style="--r:45deg; animation-delay:-3s; animation-duration:12s"></div>
+            </div>
+          </div>
+
+          <!-- Caption under the orb (desktop) -->
+          <div class="hidden lg:flex absolute -bottom-16 inset-x-0 justify-center">
+            <p class="font-display font-extralight tracking-ultra text-[10px] uppercase text-white/35 text-center">
+              Market · Risk · Execution
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ================================================================
+       FOOTER
+  ================================================================= -->
+  <footer class="relative lg:fixed lg:bottom-0 lg:inset-x-0 z-30 pointer-events-none -mt-10 lg:mt-0">
+    <div class="mx-auto max-w-[1440px] px-6 sm:px-10 pb-6 flex items-end justify-between">
+      <p class="font-display tracking-mega text-[9px] uppercase text-white/25">© <span id="year"></span> The Founder</p>
+      <p class="hidden sm:block font-display tracking-mega text-[9px] uppercase text-white/25">Built on the void</p>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="toast fixed bottom-8 left-1/2 -translate-x-1/2 translate-y-20 opacity-0 z-50 pointer-events-none">
+    <div class="glass rounded-full px-6 py-3 flex items-center gap-3 text-[13px] font-light">
+      <span id="toast-dot" class="h-1.5 w-1.5 rounded-full bg-igloo-ice shadow-[0_0_12px_rgba(191,239,255,.9)]"></span>
+      <span id="toast-text">Ready</span>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       SCRIPT
+  ================================================================= -->
+  <script>
+    (() => {
+      'use strict';
+
+      const $ = (s, r = document) => r.querySelector(s);
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isTouch = window.matchMedia('(hover: none)').matches;
+
+      // Year
+      $('#year').textContent = new Date().getFullYear();
+
+      /* ------------------------------------------------------------
+         Pointer-tracked halos: card sheen + CTA glow
+      ------------------------------------------------------------ */
+      const card = $('#card');
+      const cta  = $('#submit-btn');
+
+      const trackPointer = (el) => {
+        el.addEventListener('pointermove', (e) => {
+          const r = el.getBoundingClientRect();
+          el.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
+          el.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
+        }, { passive: true });
+      };
+      if (!isTouch) { trackPointer(card); trackPointer(cta); }
+
+      /* ------------------------------------------------------------
+         Hero parallax / tilt
+      ------------------------------------------------------------ */
+      const hero = $('#hero');
+      if (!reduceMotion && !isTouch && hero) {
+        let tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
+        const lerp = (a, b, t) => a + (b - a) * t;
+
+        window.addEventListener('pointermove', (e) => {
+          const nx = (e.clientX / window.innerWidth)  - 0.5;
+          const ny = (e.clientY / window.innerHeight) - 0.5;
+          tx = ny * -14;   // rotateX
+          ty = nx *  18;   // rotateY
+          if (!raf) raf = requestAnimationFrame(tick);
+        }, { passive: true });
+
+        function tick() {
+          cx = lerp(cx, tx, 0.08);
+          cy = lerp(cy, ty, 0.08);
+          hero.style.transform = `perspective(1200px) rotateX(${cx.toFixed(2)}deg) rotateY(${cy.toFixed(2)}deg)`;
+          if (Math.abs(cx - tx) > 0.01 || Math.abs(cy - ty) > 0.01) raf = requestAnimationFrame(tick);
+          else raf = null;
+        }
+      }
+
+      /* ------------------------------------------------------------
+         Password visibility
+      ------------------------------------------------------------ */
+      const pass = $('#password');
+      const toggle = $('#toggle-pass');
+      toggle.addEventListener('click', () => {
+        const show = pass.type === 'password';
+        pass.type = show ? 'text' : 'password';
+        $('#eye-open').classList.toggle('hidden', show);
+        $('#eye-closed').classList.toggle('hidden', !show);
+        toggle.setAttribute('aria-pressed', String(show));
+        toggle.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+        pass.focus({ preventScroll: true });
+      });
+
+      /* ------------------------------------------------------------
+         Toast
+      ------------------------------------------------------------ */
+      const toast = $('#toast');
+      let toastTimer;
+      const showToast = (msg, tone = 'ice') => {
+        $('#toast-text').textContent = msg;
+        const dot = $('#toast-dot');
+        dot.className = 'h-1.5 w-1.5 rounded-full ' + (
+          tone === 'error' ? 'bg-rose-400 shadow-[0_0_12px_rgba(251,113,133,.9)]'
+                           : 'bg-igloo-ice shadow-[0_0_12px_rgba(191,239,255,.9)]');
+        toast.classList.remove('translate-y-20', 'opacity-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 3200);
+      };
+
+      /* ------------------------------------------------------------
+         Form submit
+      ------------------------------------------------------------ */
+      const form   = $('#login-form');
+      const email  = $('#email');
+      const errEl  = $('#form-error');
+      const label  = $('#btn-label');
+      const arrow  = $('#btn-arrow');
+      const spin   = $('#btn-spinner');
+      const AUTH_ENDPOINT = '/auth/login';
+      const PARAMS        = new URLSearchParams(location.search);
+      const NEXT_RAW      = PARAMS.get('next') || '';
+      const isSafeNext    = NEXT_RAW.startsWith('/') && !NEXT_RAW.startsWith('//') && !NEXT_RAW.startsWith('/\\')
+                            && !NEXT_RAW.startsWith('/login') && !NEXT_RAW.startsWith('/auth/');
+      const REDIRECT_TO   = isSafeNext ? NEXT_RAW : '/terminal';
+      const ERROR_MESSAGES = {
+        google_unavailable: 'Login Google belum diaktifkan di server ini.',
+        google_denied:      'Login Google dibatalkan.',
+        google_state:       'Sesi Google kedaluwarsa. Silakan coba lagi.',
+        google_unverified:  'Email Google belum terverifikasi.',
+        google_forbidden:   'Akun Google ini tidak memiliki akses.',
+        google_failed:      'Login Google gagal. Silakan coba lagi.',
+      };
+
+      const setError = (msg) => {
+        errEl.textContent = msg;
+        errEl.classList.toggle('hidden', !msg);
+        if (msg) {
+          card.classList.remove('animate-shake');
+          void card.offsetWidth; // restart animation
+          card.classList.add('animate-shake');
+        }
+      };
+
+      const setBusy = (busy, text) => {
+        cta.disabled = busy;
+        label.textContent = text || (busy ? 'Opening the void' : 'Enter the Void');
+        arrow.classList.toggle('hidden', busy);
+        spin.classList.toggle('hidden', !busy);
+      };
+
+      const validEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        setError('');
+
+        const emailVal = email.value.trim();
+        const passVal  = pass.value;
+
+        if (!validEmail(emailVal)) { setError('Enter a valid email address.'); email.focus(); return; }
+        if (passVal.length < 6)    { setError('Password must be at least 6 characters.'); pass.focus(); return; }
+
+        setBusy(true);
+
+        try {
+          const res = await fetch(AUTH_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify({ email: emailVal, password: passVal, remember: $('#remember').checked, next: REDIRECT_TO }),
+          });
+
+          if (res.ok) {
+            const data = await res.json().catch(() => ({}));
+            if (data && data.token) sessionStorage.setItem('gtv_token', data.token);
+            setBusy(true, 'Access granted');
+            showToast('Welcome back. Redirecting…');
+            setTimeout(() => { location.href = data.redirect || REDIRECT_TO; }, 900);
+            return;
+          }
+
+          const data = await res.json().catch(() => ({}));
+          setError(data.message || (res.status === 401 ? 'Email atau password salah.' : res.status === 404 ? 'Endpoint login tidak ditemukan di server.' : 'Sign in gagal. Silakan coba lagi.'));
+          setBusy(false);
+        } catch (err) {
+          setError('Network error. Check your connection and try again.');
+          showToast('Could not reach the auth service.', 'error');
+          setBusy(false);
+        }
+      });
+
+      // Live-clear error state while typing
+      [email, pass].forEach((el) => el.addEventListener('input', () => { if (!errEl.classList.contains('hidden')) setError(''); }));
+
+      /* ------------------------------------------------------------
+         Google button — small feedback before navigation
+      ------------------------------------------------------------ */
+      const googleBtn = $('#google-btn');
+      googleBtn.href = '/auth/google?next=' + encodeURIComponent(REDIRECT_TO);
+      googleBtn.addEventListener('click', () => showToast('Redirecting to Google…'));
+
+      // Tampilkan pesan error dari redirect OAuth (?error=...)
+      const errKey = PARAMS.get('error');
+      if (errKey && ERROR_MESSAGES[errKey]) { setError(ERROR_MESSAGES[errKey]); showToast(ERROR_MESSAGES[errKey], 'error'); }
+
+      // Sembunyikan tombol Google bila server tidak mengaktifkannya; sudah login → langsung masuk
+      fetch('/auth/status', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : null).then((st) => {
+        if (!st) return;
+        if (!st.googleLogin) { googleBtn.classList.add('hidden'); const div = googleBtn.previousElementSibling; if (div) div.classList.add('hidden'); }
+        if (!st.configured) setError('Login belum dikonfigurasi di server (LOGIN_USERS).');
+      }).catch(() => {});
+      fetch('/auth/me', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : null).then((me) => {
+        if (me && me.authenticated) { showToast('Sudah masuk sebagai ' + me.email); setTimeout(() => { location.replace(REDIRECT_TO); }, 600); }
+      }).catch(() => {});
+
+      /* ------------------------------------------------------------
+         Magnetic hover on the CTA (subtle, bouncy)
+      ------------------------------------------------------------ */
+      if (!reduceMotion && !isTouch) {
+        const wrap = cta.parentElement;
+        wrap.addEventListener('pointermove', (e) => {
+          const r = wrap.getBoundingClientRect();
+          const dx = (e.clientX - (r.left + r.width / 2)) / r.width;
+          const dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+          wrap.style.transform = `translate(${dx * 6}px, ${dy * 6}px) scale(1.035)`;
+        }, { passive: true });
+        wrap.addEventListener('pointerleave', () => { wrap.style.transform = ''; });
+      }
+    })();
+  </script>
+</body>
+</html>

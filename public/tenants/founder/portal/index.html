@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="description" content="Client Private Portal — The Founder Algorithmic Systems. Real-time MT5 portfolio audit, equity curve, HWM profit sharing settlement, and institutional risk surveillance.">
+  <title>Client Private Portal | The Founder EA</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Manrope:wght@500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Telegram Web App (TWA) SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script>
+    if (window.Telegram && window.Telegram.WebApp) {
+      window.Telegram.WebApp.ready();
+      window.Telegram.WebApp.expand();
+      try {
+        if (window.Telegram.WebApp.setHeaderColor) window.Telegram.WebApp.setHeaderColor('#0b1723');
+        if (window.Telegram.WebApp.setBackgroundColor) window.Telegram.WebApp.setBackgroundColor('#060e16');
+      } catch (e) {}
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-dark: #060e16;
+      --bg-card: #0b1723;
+      --bg-card-hover: #0f2030;
+      --bg-card-alt: #08131d;
+      --border-subtle: rgba(45, 114, 153, 0.22);
+      --border-accent: rgba(185, 242, 99, 0.4);
+      --ink: #e6edf3;
+      --ink-dim: #94a3b8;
+      --ink-muted: #64748b;
+      --acid: #b9f263;
+      --acid-glow: rgba(185, 242, 99, 0.15);
+      --emerald: #10b981;
+      --emerald-glow: rgba(16, 185, 129, 0.18);
+      --amber: #f59e0b;
+      --amber-glow: rgba(245, 158, 11, 0.18);
+      --crimson: #ef4444;
+      --cyan: #06b6d4;
+      --font-title: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Roboto Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(ellipse 90% 45% at 50% -15%, rgba(14, 45, 66, 0.7) 0%, transparent 80%),
+        radial-gradient(circle at 90% 90%, rgba(185, 242, 99, 0.04) 0%, transparent 50%),
+        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+      color: var(--ink);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      padding-bottom: 50px;
+    }
+
+    /* Container */
+    .portal-container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header Nav */
+    .portal-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(6, 14, 22, 0.86);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 0;
+    }
+    .portal-nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-title);
+      font-weight: 800;
+      color: #04100c;
+      font-size: 1.1rem;
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.35);
+    }
+    .brand-text h1 {
+      font-family: var(--font-title);
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .brand-badge {
+      font-size: 0.62rem;
+      background: rgba(185, 242, 99, 0.15);
+      color: var(--acid);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      border: 1px solid rgba(185, 242, 99, 0.3);
+    }
+    .brand-text p {
+      font-size: 0.72rem;
+      color: var(--ink-dim);
+    }
+
+    /* Actions Header */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-account-switch {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 6px 12px;
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-family: var(--font-mono);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .btn-account-switch:hover {
+      border-color: var(--acid);
+      background: var(--bg-card-hover);
+    }
+    .btn-refresh {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-dim);
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+    .btn-refresh:hover {
+      color: var(--acid);
+      border-color: var(--acid);
+    }
+    .spin {
+      animation: spinAnim 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    @keyframes spinAnim {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Telemetry Strip */
+    .telemetry-strip {
+      background: #08131d;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.73rem;
+      padding: 7px 0;
+      color: var(--ink-dim);
+      font-family: var(--font-mono);
+    }
+    .telemetry-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .telemetry-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+      animation: pulseAnim 2s infinite ease-in-out;
+    }
+    @keyframes pulseAnim {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.55; }
+    }
+
+    /* Hero Banner */
+    .portal-hero {
+      padding: 24px 0 16px;
+    }
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.7rem;
+      font-family: var(--font-mono);
+      color: var(--acid);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .hero-title {
+      font-family: var(--font-title);
+      font-size: clamp(1.4rem, 3.5vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+    .hero-subtitle {
+      font-size: 0.88rem;
+      color: var(--ink-dim);
+      max-width: 680px;
+      margin-top: 6px;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin: 18px 0 24px;
+    }
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(45, 114, 153, 0.45);
+    }
+    .kpi-card.highlight {
+      background: linear-gradient(145deg, #0b1c2b 0%, #0c1824 100%);
+      border-color: rgba(16, 185, 129, 0.35);
+      box-shadow: 0 4px 20px rgba(16, 185, 129, 0.08);
+    }
+    .kpi-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .kpi-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-family: var(--font-mono);
+    }
+    .kpi-tag {
+      font-size: 0.65rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-weight: 600;
+    }
+    .tag-emerald { background: var(--emerald-glow); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.3); }
+    .tag-acid { background: var(--acid-glow); color: var(--acid); border: 1px solid rgba(185, 242, 99, 0.3); }
+    .tag-amber { background: var(--amber-glow); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.3); }
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+    .kpi-value.green { color: #34d399; }
+    .kpi-value.acid { color: var(--acid); }
+    .kpi-sub {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Tab Navigation */
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 20px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs-bar::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--ink-dim);
+      font-family: var(--font-title);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 10px 16px;
+      cursor: pointer;
+      position: relative;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+    .tab-btn:hover {
+      color: #ffffff;
+    }
+    .tab-btn.active {
+      color: var(--acid);
+    }
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--acid);
+      box-shadow: 0 0 10px var(--acid);
+    }
+    .tab-pane {
+      display: none;
+    }
+    .tab-pane.active {
+      display: block;
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Content Cards */
+    .portal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .portal-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .portal-card-title {
+      font-family: var(--font-title);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .portal-card-subtitle {
+      font-size: 0.78rem;
+      color: var(--ink-dim);
+      margin-top: 2px;
+    }
+
+    /* Interactive SVG Chart */
+    .chart-container {
+      width: 100%;
+      height: 240px;
+      background: #08131d;
+      border-radius: 10px;
+      border: 1px solid rgba(45, 114, 153, 0.18);
+      position: relative;
+      padding: 10px 0;
+      overflow: hidden;
+    }
+    .chart-tooltip {
+      position: absolute;
+      background: rgba(11, 23, 35, 0.95);
+      border: 1px solid var(--acid);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #fff;
+      pointer-events: none;
+      display: none;
+      z-index: 20;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    }
+
+    /* Tables */
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 8px;
+    }
+    .portal-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      text-align: left;
+    }
+    .portal-table th {
+      background: #08131d;
+      color: var(--ink-dim);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .portal-table td {
+      padding: 12px;
+      border-bottom: 1px solid rgba(45, 114, 153, 0.12);
+      color: var(--ink);
+    }
+    .portal-table tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .badge-buy {
+      background: var(--emerald-glow);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+    .badge-sell {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--crimson);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+    .val-positive { color: #34d399; font-family: var(--font-mono); font-weight: 600; }
+    .val-negative { color: #f87171; font-family: var(--font-mono); font-weight: 600; }
+
+    /* Invoicing Section */
+    .hwm-banner {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(6, 182, 212, 0.05) 100%);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .hwm-info h3 {
+      font-family: var(--font-title);
+      font-size: 0.95rem;
+      color: #ffffff;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hwm-info p {
+      font-size: 0.8rem;
+      color: var(--ink-dim);
+      max-width: 620px;
+    }
+    .hwm-stat {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 8px 16px;
+      border-radius: 8px;
+      text-align: right;
+    }
+    .hwm-stat-label { font-size: 0.68rem; color: var(--ink-dim); font-family: var(--font-mono); text-transform: uppercase; }
+    .hwm-stat-value { font-size: 1.15rem; font-family: var(--font-mono); color: var(--acid); font-weight: 700; }
+
+    /* Invoice List Cards */
+    .invoice-card {
+      background: #08131d;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      transition: all 0.2s ease;
+    }
+    .invoice-card:hover {
+      border-color: rgba(45, 114, 153, 0.45);
+      background: #0a1724;
+    }
+    .inv-main {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .inv-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(185, 242, 99, 0.1);
+      border: 1px solid rgba(185, 242, 99, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      color: var(--acid);
+    }
+    .inv-details h4 {
+      font-size: 0.92rem;
+      font-family: var(--font-mono);
+      color: #ffffff;
+    }
+    .inv-details p {
+      font-size: 0.74rem;
+      color: var(--ink-dim);
+      margin-top: 2px;
+    }
+    .inv-numbers {
+      text-align: right;
+    }
+    .inv-amount {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--acid);
+    }
+    .inv-idr {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+    }
+    .status-badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .status-paid { background: var(--emerald-glow); color: var(--emerald); border: 1px solid var(--emerald); }
+    .status-pending { background: var(--amber-glow); color: var(--amber); border: 1px solid var(--amber); }
+    .status-unpaid { background: rgba(239, 68, 68, 0.15); color: var(--crimson); border: 1px solid var(--crimson); }
+
+    .btn-pay-drawer {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .btn-pay-drawer:hover {
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.4);
+      transform: translateY(-1px);
+    }
+
+    /* Settlement Modal / Drawer */
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(3, 8, 14, 0.82);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.active {
+      display: flex;
+    }
+    .modal-card {
+      background: #0b1723;
+      border: 1px solid var(--border-accent);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+      animation: modalPop 0.25s ease-out;
+    }
+    @keyframes modalPop {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-header h3 {
+      font-family: var(--font-title);
+      font-size: 1.05rem;
+      color: #ffffff;
+    }
+    .modal-close {
+      background: none;
+      border: none;
+      color: var(--ink-dim);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+    .modal-body {
+      padding: 20px;
+    }
+    .payment-option-box {
+      background: #08131d;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .payment-option-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .payment-title {
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .qr-center {
+      text-align: center;
+      margin: 12px 0;
+    }
+    .qr-img {
+      width: 180px;
+      height: 180px;
+      border-radius: 8px;
+      border: 4px solid #ffffff;
+      background: #ffffff;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+    }
+    .copy-field {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(0,0,0,0.4);
+      border: 1px solid var(--border-subtle);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--acid);
+      word-break: break-all;
+    }
+    .btn-copy {
+      background: rgba(185, 242, 99, 0.15);
+      border: 1px solid rgba(185, 242, 99, 0.3);
+      color: var(--acid);
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 0.68rem;
+      cursor: pointer;
+      white-space: nowrap;
+      margin-left: 8px;
+    }
+    .btn-copy:hover {
+      background: var(--acid);
+      color: #04100c;
+    }
+    .btn-confirm-payment {
+      width: 100%;
+      background: linear-gradient(135deg, #b9f263 0%, #10b981 100%);
+      color: #04100c;
+      font-family: var(--font-title);
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      margin-top: 14px;
+      box-shadow: 0 4px 16px rgba(185, 242, 99, 0.3);
+      transition: all 0.2s;
+    }
+    .btn-confirm-payment:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    /* Risk Sentinel Radar Tab */
+    .radar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .radar-box {
+      background: #08131d;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .radar-box-title {
+      font-family: var(--font-title);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .radar-meter {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 10px 0 6px;
+      position: relative;
+    }
+    .radar-meter-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #10b981 0%, #b9f263 70%, #ef4444 100%);
+      border-radius: 4px;
+      transition: width 0.6s ease;
+    }
+    .shield-countdown-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--amber);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast {
+      background: #0b1723;
+      border: 1px solid var(--acid);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-family: var(--font-mono);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+      animation: toastIn 0.3s ease-out;
+      pointer-events: auto;
+    }
+    @keyframes toastIn {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Footer */
+    .portal-footer {
+      margin-top: auto;
+      text-align: center;
+      padding: 24px 0 10px;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      border-top: 1px solid rgba(45, 114, 153, 0.12);
+    }
+    .portal-footer strong {
+      color: var(--ink-dim);
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .portal-container { padding: 0 12px; }
+      .kpi-grid { grid-template-columns: 1fr 1fr; }
+      .invoice-card { flex-direction: column; align-items: flex-start; }
+      .inv-numbers { text-align: left; margin-top: 6px; }
+    }
+    @media (max-width: 480px) {
+      .telemetry-strip-inner {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px 10px;
+        font-size: 0.68rem;
+      }
+      .telemetry-item {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+    @media (max-width: 360px) {
+      .telemetry-strip-inner {
+        font-size: 0.61rem;
+        gap: 4px 6px;
+      }
+      .brand-text h1 {
+        font-size: 0.84rem;
+      }
+      .brand-badge {
+        font-size: 0.55rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sticky Navigation -->
+  <header class="portal-nav">
+    <div class="portal-container portal-nav-inner">
+      <a href="/founder" class="brand-group">
+        <div class="brand-icon">GT</div>
+        <div class="brand-text">
+          <h1>THE FOUNDER <span class="brand-badge">CLIENT PORTAL</span></h1>
+          <p>Institutional EA Management &amp; Audit</p>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-account-switch" id="btn-switch-account">
+          <span>🔑</span>
+          <span id="nav-login-label">#—</span>
+        </button>
+        <button type="button" class="btn-refresh" id="btn-refresh" title="Segarkan Data Real-Time">
+          🔄
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live Telemetry Strip -->
+  <section class="telemetry-strip">
+    <div class="portal-container telemetry-strip-inner">
+      <div class="telemetry-item">
+        <span class="pulse-dot"></span>
+        <strong style="color:var(--emerald);">LIVE BRIDGE SYNC</strong>
+        <span style="color:var(--ink-muted);">|</span>
+        <span id="strip-server">—</span>
+      </div>
+      <div class="telemetry-item">
+        <span>ACCOUNT:</span>
+        <strong id="strip-account-name" style="color:#ffffff;">The Founder Investor</strong>
+      </div>
+      <div class="telemetry-item">
+        <span>SECURITY:</span>
+        <span style="color:var(--acid);">READ-ONLY INVESTOR VIEWER</span>
+      </div>
+      <div class="telemetry-item">
+        <span>LATENCY:</span>
+        <span id="strip-ping">—</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="portal-container">
+    
+    <!-- Hero Header -->
+    <section class="portal-hero">
+      <div class="hero-eyebrow">
+        <span>⚡ AUDITED INVESTOR ACCESS</span>
+        <span>•</span>
+        <span>ENGINEERED BY SYORD SITANALA</span>
+      </div>
+      <h2 class="hero-title">Client Private Portal.</h2>
+      <p class="hero-subtitle">Pantau portofolio real, verifikasi kurva ekuitas tick-by-tick, dan selesaikan bagi hasil bulanan berbasis standar High-Water Mark secara instan.</p>
+    </section>
+
+    <!-- 5 KPI Summary Cards -->
+    <section class="kpi-grid">
+      <!-- Live Equity -->
+      <div class="kpi-card highlight">
+        <div class="kpi-header">
+          <span class="kpi-label">Live Equity</span>
+          <span class="kpi-tag tag-emerald">● REAL-TIME</span>
+        </div>
+        <div class="kpi-value green" id="kpi-equity">—</div>
+        <div class="kpi-sub">
+          <span id="kpi-floating-pl">Floating P/L —</span>
+        </div>
+      </div>
+
+      <!-- Current Balance -->
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-label">Account Balance</span>
+          <span class="kpi-tag tag-acid">USD</span>
+        </div>
+        <div class="kpi-value" id="kpi-balance">—</div>
+        <div class="kpi-sub">
+          <span>Deposit Awal: <strong id="kpi-deposit" style="color:#ffffff;">—</strong></span>
+        </div>
+      </div>
+
+      <!-- Net Realized Profit -->
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-label">Net Profit (ROI)</span>
+          <span class="kpi-tag tag-emerald" id="kpi-roi-tag">ROI —</span>
+        </div>
+        <div class="kpi-value green" id="kpi-net-profit">—</div>
+        <div class="kpi-sub">
+          <span>Laba Bersih Akumulatif</span>
+        </div>
+      </div>
+
+      <!-- Win Rate & Profit Factor -->
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-label">Win Rate / PF</span>
+          <span class="kpi-tag tag-acid" id="kpi-wl-tag">—</span>
+        </div>
+        <div class="kpi-value acid" id="kpi-win-rate">—</div>
+        <div class="kpi-sub">
+          <span>Profit Factor: <strong id="kpi-profit-factor">—</strong></span>
+        </div>
+      </div>
+
+      <!-- Max Drawdown -->
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-label">Max Drawdown</span>
+          <span class="kpi-tag tag-emerald">PROP SAFE</span>
+        </div>
+        <div class="kpi-value" id="kpi-max-dd" style="color:#38bdf8;">—</div>
+        <div class="kpi-sub">
+          <span>Batas Prop Firm: <strong>5.00%</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab Bar -->
+    <nav class="tabs-bar">
+      <button type="button" class="tab-btn active" data-target="tab-performance">📈 Performance &amp; Deals Audit</button>
+      <button type="button" class="tab-btn" data-target="tab-invoicing">🧾 Invoicing &amp; Settlement (20% HWM)</button>
+      <button type="button" class="tab-btn" data-target="tab-risk">🛡️ Risk Sentinel &amp; Volatility Shield</button>
+    </nav>
+
+    <!-- ==================================================== -->
+    <!-- TAB 1: PERFORMANCE & AUDITED DEALS -->
+    <!-- ==================================================== -->
+    <section class="tab-pane active" id="tab-performance">
+      
+      <!-- Interactive Equity Curve -->
+      <div class="portal-card">
+        <div class="portal-card-header">
+          <div>
+            <h3 class="portal-card-title">📈 Kurva Pertumbuhan Ekuitas (Tick-By-Tick)</h3>
+            <p class="portal-card-subtitle">Visualisasi kenaikan modal riil dari setoran awal hingga ekuitas saat ini tanpa intervensi manual.</p>
+          </div>
+          <div style="font-family:var(--font-mono); font-size:0.75rem; color:var(--ink-dim);">
+            High-Water Mark: <strong style="color:var(--acid);" id="chart-hwm">—</strong>
+          </div>
+        </div>
+
+        <div class="chart-container" id="chart-container">
+          <svg id="equity-svg" width="100%" height="100%" viewBox="0 0 1000 240" preserveAspectRatio="none" style="display:block;">
+            <defs>
+              <linearGradient id="equityGradient" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#10b981" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#10b981" stop-opacity="0.0"/>
+              </linearGradient>
+            </defs>
+            <!-- Grid Lines -->
+            <line x1="0" y1="60" x2="1000" y2="60" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4"/>
+            <line x1="0" y1="120" x2="1000" y2="120" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4"/>
+            <line x1="0" y1="180" x2="1000" y2="180" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4"/>
+            
+            <!--
+              Kurva ini digambar dari riwayat deal yang benar-benar ada
+              (renderEquityCurve di bawah). Sebelumnya titik-titiknya ditulis
+              tetap di sini — garis naik mulus dari "Deposit: $33,402.30" ke
+              puncak, lengkap dengan titik denyut "live" — padahal tidak ada
+              satu pun data yang pernah menyentuhnya.
+            -->
+            <polygon id="svg-area" fill="url(#equityGradient)" points=""/>
+            <line id="svg-baseline" x1="50" y1="200" x2="950" y2="200" stroke="#64748b" stroke-dasharray="4" stroke-width="1" opacity="0"/>
+            <text id="svg-baseline-label" x="55" y="195" fill="#64748b" font-family="Roboto Mono" font-size="11"></text>
+            <path id="svg-line" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d=""/>
+            <circle id="svg-last-point" cx="0" cy="0" r="5" fill="#b9f263" opacity="0"/>
+          </svg>
+          <div class="chart-empty" id="chart-empty" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:24px; color:var(--ink-muted); font-size:0.85rem;">
+            Belum ada riwayat transaksi tertutup untuk digambar.
+          </div>
+          <div class="chart-tooltip" id="chart-tooltip"></div>
+        </div>
+      </div>
+
+      <!-- Live Open Positions -->
+      <div class="portal-card">
+        <div class="portal-card-header">
+          <div>
+            <h3 class="portal-card-title">⚡ Posisi Aktif Saat Ini (Open Positions)</h3>
+            <p class="portal-card-subtitle">Order yang sedang floating di server broker <span id="open-positions-server">—</span>, dibaca langsung dari terminal.</p>
+          </div>
+          <span class="brand-badge" id="open-positions-count">0 POSISI AKTIF</span>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="portal-table">
+            <thead>
+              <tr>
+                <th>Ticket</th>
+                <th>Waktu Buka</th>
+                <th>Simbol</th>
+                <th>Tipe</th>
+                <th>Volume</th>
+                <th>Open Price</th>
+                <th>Current Price</th>
+                <th>Floating P/L</th>
+              </tr>
+            </thead>
+            <tbody id="open-positions-tbody">
+              <tr>
+                <td colspan="8" style="text-align:center; color:var(--ink-muted); padding:24px;">
+                  <em>Memuat posisi terbuka dari terminal…</em>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Audited Closed Deals History -->
+      <div class="portal-card">
+        <div class="portal-card-header">
+          <div>
+            <h3 class="portal-card-title">📋 Riwayat Transaksi Tervalidasi (Audited Deals)</h3>
+            <p class="portal-card-subtitle">Seluruh posisi yang telah dieksekusi dan dicatat oleh jurnal MetaTrader 5.</p>
+          </div>
+          <button type="button" class="btn-account-switch" id="btn-export-deals" style="font-size:0.75rem;">
+            📥 Unduh Audit (CSV)
+          </button>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="portal-table">
+            <thead>
+              <tr>
+                <th>Ticket ID</th>
+                <th>Waktu Tutup</th>
+                <th>Simbol</th>
+                <th>Tipe</th>
+                <th>Lots</th>
+                <th>Open Price</th>
+                <th>Close Price</th>
+                <th>Net Profit</th>
+              </tr>
+            </thead>
+            <tbody id="deals-tbody">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================== -->
+    <!-- TAB 2: INVOICING & SETTLEMENT HUB (20% HWM) -->
+    <!-- ==================================================== -->
+    <section class="tab-pane" id="tab-invoicing">
+      
+      <!-- HWM Explainer Banner -->
+      <div class="hwm-banner">
+        <div class="hwm-info">
+          <h3>
+            <span>⚖️</span>
+            <span>Standar Integritas High-Water Mark (HWM) 20%</span>
+          </h3>
+          <p>
+            Bagi hasil sebesar <strong>20%</strong> hanya dikenakan pada laba bersih riil yang melampaui puncak ekuitas tertinggi sebelumnya. Jika akun mengalami drawdown sementara, tidak ada biaya atau tagihan apapun hingga modal kembali menembus rekor profit baru.
+          </p>
+        </div>
+        <div class="hwm-stat">
+          <div class="hwm-stat-label">Puncak HWM Terkini</div>
+          <div class="hwm-stat-value" id="hwm-stat-value">—</div>
+        </div>
+      </div>
+
+      <!-- Invoices Container -->
+      <div class="portal-card">
+        <div class="portal-card-header">
+          <div>
+            <h3 class="portal-card-title">🧾 Daftar Faktur Bagi Hasil Bulanan</h3>
+            <p class="portal-card-subtitle">Pilih faktur untuk melihat rincian kalkulasi dan menyelesaikan pembayaran via USDT TRC20 atau transfer bank.</p>
+          </div>
+          <button type="button" class="btn-account-switch" id="btn-create-sample-invoice">
+            <span>+</span> Generate Faktur Periode Baru
+          </button>
+        </div>
+
+        <div id="invoices-list">
+          <!-- Invoices rendered via JS -->
+          <div style="text-align:center; padding:30px; color:var(--ink-muted);">
+            Memuat daftar faktur...
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================== -->
+    <!-- TAB 3: RISK SENTINEL & VOLATILITY SHIELD -->
+    <!-- ==================================================== -->
+    <section class="tab-pane" id="tab-risk">
+      <div class="radar-grid">
+        
+        <!-- Sentinel Guard -->
+        <div class="radar-box">
+          <div class="radar-box-title">
+            <span>🛡️</span>
+            <span>Prop-Firm Risk Sentinel 24/7</span>
+          </div>
+          <p style="font-size:0.8rem; color:var(--ink-dim); margin-bottom:12px;">
+            Sistem pengawas independen yang memantau drawdown harian, margin level, dan mematikan EA secara otomatis jika terdeteksi anomali broker.
+          </p>
+
+          <div style="display:flex; justify-content:space-between; font-size:0.75rem; font-family:var(--font-mono); margin-top:8px;">
+            <span>Current Max Drawdown:</span>
+            <strong style="color:var(--emerald);" id="radar-curr-dd">—</strong>
+          </div>
+          <div class="radar-meter">
+            <div class="radar-meter-fill" id="radar-meter-bar" style="width: 16.4%;"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:0.68rem; color:var(--ink-muted); font-family:var(--font-mono);">
+            <span>0.00% (Aman)</span>
+            <span>Batas Kritis: 5.00%</span>
+          </div>
+
+          <div style="margin-top:16px; padding:10px; background:rgba(16, 185, 129, 0.08); border-radius:8px; border:1px solid rgba(16, 185, 129, 0.2); font-size:0.75rem;">
+            ✅ <strong>STATUS SENTINEL: ARMED &amp; WATCHING</strong><br>
+            <span style="color:var(--ink-dim);">Margin level: 12,480% (Ultra Liquid). Circuit-breaker tidak tersentuh.</span>
+          </div>
+        </div>
+
+        <!-- Volatility Shield Radar -->
+        <div class="radar-box">
+          <div class="radar-box-title">
+            <span>⚡</span>
+            <span>Forex Factory Volatility Shield</span>
+          </div>
+          <p style="font-size:0.8rem; color:var(--ink-dim); margin-bottom:12px;">
+            Koneksi langsung ke kalender makroekonomi live. EA otomatis menahan open posisi 30 menit sebelum dan sesudah rilis berita berdampak tinggi (High Impact).
+          </p>
+
+          <div style="margin:10px 0;">
+            <div class="shield-countdown-badge" id="shield-badge">
+              <span>⏱️</span>
+              <span id="shield-status-text">SHIELD ARMED • MENGAWASI BERITA TINGGI</span>
+            </div>
+          </div>
+
+          <div style="font-size:0.75rem; color:var(--ink-dim); line-height:1.5; margin-top:10px;">
+            • <strong>Event Berikutnya:</strong> <span id="shield-next-event">FOMC Rate Decision &amp; CPI Release</span><br>
+            • <strong>Proteksi Berlaku:</strong> XAUUSD, USDJPY, EURUSD<br>
+            • <strong>Toleransi Slippage:</strong> 0.8 pips max
+          </div>
+
+          <div style="margin-top:16px;">
+            <a href="https://t.me/TimmyNewsBot" target="_blank" class="btn-account-switch" style="text-decoration:none; display:inline-flex; justify-content:center; width:100%;">
+              📡 Buka Radar @TimmyNewsBot
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="portal-footer">
+    <div class="portal-container">
+      <p>The Founder Expert Advisor Management • <strong>Engineered by Syord Sitanala</strong></p>
+      <p style="font-size:0.68rem; color:var(--ink-muted); margin-top:4px;">
+        Institutional Grade Algorithmic Infrastructure • All trading transactions carry market risk.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================================================== -->
+  <!-- MODAL: SETTLEMENT DRAWER / 1-CLICK PAY -->
+  <!-- ==================================================== -->
+  <div class="modal-backdrop" id="settlement-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-inv-title">Rincian Faktur &amp; Pembayaran</h3>
+        <button type="button" class="modal-close" id="btn-close-settlement">&times;</button>
+      </div>
+      <div class="modal-body">
+        
+        <!-- Summary Bill -->
+        <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border-subtle); border-radius:10px; padding:14px; margin-bottom:16px; font-family:var(--font-mono); font-size:0.8rem;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+            <span style="color:var(--ink-dim);">Nomor Faktur:</span>
+            <strong id="pay-inv-id" style="color:#ffffff;">INV-GT-2026-XXXX</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+            <span style="color:var(--ink-dim);">Laba Bersih Akun (100%):</span>
+            <span id="pay-net-profit" style="color:var(--emerald);">—</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+            <span style="color:var(--ink-dim);">Hak Investor (80%):</span>
+            <span id="pay-client-share" style="color:#ffffff;">—</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; border-top:1px dashed var(--border-subtle); padding-top:8px; margin-top:6px;">
+            <span style="color:var(--acid); font-weight:700;">Tagihan Komisi (20%):</span>
+            <strong id="pay-commission-usd" style="color:var(--acid); font-size:1.05rem;">—</strong>
+          </div>
+          <div style="text-align:right; font-size:0.72rem; color:var(--ink-muted); margin-top:2px;">
+            Setara: <strong id="pay-commission-idr" style="color:#ffffff;">—</strong> (Kurs $1 = Rp 16.250)
+          </div>
+        </div>
+
+        <!-- Method 1: USDT TRC-20 -->
+        <div class="payment-option-box">
+          <div class="payment-option-header">
+            <span class="payment-title">💎 1. USDT (TRC-20 Tron Network)</span>
+            <span class="status-badge status-paid">REKOMENDASI</span>
+          </div>
+          
+          <div class="qr-center">
+            <img alt="USDT TRC20 QR Code" class="qr-img" id="pay-qr-img" style="display:none;">
+            <div style="font-size:0.68rem; color:var(--ink-dim); margin-top:6px;">Scan QR menggunakan Binance, Bybit, Tokocrypto, atau Trust Wallet</div>
+          </div>
+
+          <div class="copy-field">
+            <span id="pay-usdt-address">—</span>
+            <button type="button" class="btn-copy" id="btn-copy-usdt" onclick="copyText(document.getElementById('pay-usdt-address').textContent, 'Alamat USDT disalin!')">Copy</button>
+          </div>
+          <div style="font-size:0.68rem; color:var(--amber); margin-top:5px;">⚠️ <em>Pastikan hanya mengirim USDT melalui jaringan TRON (TRC20).</em></div>
+        </div>
+
+        <!-- Method 2: Transfer bank (detail dari FOUNDER_PAYMENT_* di server) -->
+        <div class="payment-option-box">
+          <div class="payment-option-header">
+            <span class="payment-title">🏦 2. Transfer Bank Lokal (<span id="pay-bank-name">Bank</span>)</span>
+            <span class="brand-badge" id="pay-bank-badge">IDR</span>
+          </div>
+          <div class="copy-field" style="margin-bottom:6px;">
+            <span>Rekening: <strong style="color:#ffffff;" id="pay-bank-account">—</strong></span>
+            <button type="button" class="btn-copy" id="btn-copy-bank" onclick="copyText(document.getElementById('pay-bank-account').textContent.replace(/[^0-9]/g, ''), 'Nomor rekening disalin!')">Copy</button>
+          </div>
+          <div style="font-size:0.75rem; color:var(--ink-dim);">
+            Atas Nama: <strong style="color:#ffffff;" id="pay-bank-holder">—</strong>
+          </div>
+        </div>
+
+        <!-- Submit Confirmation Button -->
+        <button type="button" class="btn-confirm-payment" id="btn-do-confirm-payment">
+          ⚡ Konfirmasi Pembayaran Selesai
+        </button>
+        <div style="text-align:center; font-size:0.7rem; color:var(--ink-muted); margin-top:8px;">
+          Pemberitahuan otomatis akan dikirim ke The Founder via Telegram bot.
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================================================== -->
+  <!-- MODAL: ACCOUNT SWITCHER / INVESTOR LOGIN -->
+  <!-- ==================================================== -->
+  <div class="modal-backdrop" id="auth-modal">
+    <div class="modal-card" style="max-width:440px;">
+      <div class="modal-header">
+        <h3>Ganti Akun Investor MT5</h3>
+        <button type="button" class="modal-close" id="btn-close-auth">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:0.8rem; color:var(--ink-dim); margin-bottom:16px;">
+          Masukkan nomor login MT5 dan password investor (read-only) untuk mengaudit akun portofolio Anda.
+        </p>
+
+        <form id="form-auth">
+          <div style="margin-bottom:14px;">
+            <label style="display:block; font-size:0.75rem; font-family:var(--font-mono); color:var(--ink-dim); margin-bottom:6px;">NOMOR LOGIN MT5</label>
+            <input type="text" id="auth-input-login" class="copy-field" style="width:100%; font-size:0.9rem; padding:10px; color:#ffffff;" placeholder="Nomor login MT5" required>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <label style="display:block; font-size:0.75rem; font-family:var(--font-mono); color:var(--ink-dim); margin-bottom:6px;">INVESTOR PASSWORD (READ-ONLY)</label>
+            <input type="password" id="auth-input-password" class="copy-field" style="width:100%; font-size:0.9rem; padding:10px; color:#ffffff;" placeholder="Opsional / default demo">
+          </div>
+
+          <button type="submit" class="btn-confirm-payment" style="margin-top:0;">
+            Masuk &amp; Buka Akun
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ==================================================== -->
+  <!-- CLIENT PORTAL JAVASCRIPT LOGIC -->
+  <!-- ==================================================== -->
+  <script>
+    // State
+    let currentLogin = localStorage.getItem('gt_portal_login') || '';
+    let currentData = null;
+    let activeInvoice = null;
+
+    // Elements
+    const btnSwitchAccount = document.getElementById('btn-switch-account');
+    const authModal = document.getElementById('auth-modal');
+    const btnCloseAuth = document.getElementById('btn-close-auth');
+    const formAuth = document.getElementById('form-auth');
+    const btnRefresh = document.getElementById('btn-refresh');
+
+    const settlementModal = document.getElementById('settlement-modal');
+    const btnCloseSettlement = document.getElementById('btn-close-settlement');
+    const btnDoConfirmPayment = document.getElementById('btn-do-confirm-payment');
+
+    // Tab buttons
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        const target = document.getElementById(btn.dataset.target);
+        if (target) target.classList.add('active');
+        if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback) {
+          window.Telegram.WebApp.HapticFeedback.impactOccurred('light');
+        }
+      });
+    });
+
+    // Modal triggers
+    btnSwitchAccount.addEventListener('click', () => {
+      authModal.classList.add('active');
+      document.getElementById('auth-input-login').value = currentLogin;
+    });
+    btnCloseAuth.addEventListener('click', () => authModal.classList.remove('active'));
+    
+    btnCloseSettlement.addEventListener('click', () => settlementModal.classList.remove('active'));
+
+    // Toast function
+    function showToast(msg) {
+      const c = document.getElementById('toast-container');
+      const t = document.createElement('div');
+      t.className = 'toast';
+      t.textContent = msg;
+      c.appendChild(t);
+      setTimeout(() => {
+        t.style.opacity = '0';
+        t.style.transition = 'opacity 0.4s';
+        setTimeout(() => t.remove(), 400);
+      }, 3000);
+    }
+
+    // Copy function
+    function copyText(text, successMsg = 'Disalin ke clipboard!') {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(successMsg);
+        if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback) {
+          window.Telegram.WebApp.HapticFeedback.notificationOccurred('success');
+        }
+      }).catch(() => {
+        showToast('Gagal menyalin: ' + text);
+      });
+    }
+
+    // Auth Form
+    formAuth.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const loginVal = document.getElementById('auth-input-login').value.trim();
+      const passVal = document.getElementById('auth-input-password').value.trim();
+
+      try {
+        const res = await fetch('/api/founder/portal/auth', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ login: loginVal, password: passVal })
+        });
+        const data = await res.json();
+        if (data.success) {
+          currentLogin = loginVal;
+          localStorage.setItem('gt_portal_login', currentLogin);
+          authModal.classList.remove('active');
+          showToast(`Berhasil login ke akun #${currentLogin}`);
+          loadPortalData(currentLogin);
+        } else {
+          showToast(data.message || 'Otorisasi gagal');
+        }
+      } catch (err) {
+        showToast('Koneksi error: ' + err.message);
+      }
+    });
+
+    // Refresh Button
+    btnRefresh.addEventListener('click', () => {
+      btnRefresh.classList.add('spin');
+      loadPortalData(currentLogin).finally(() => {
+        setTimeout(() => btnRefresh.classList.remove('spin'), 750);
+      });
+    });
+
+    // Fetch and Populate Data
+    async function loadPortalData(login) {
+      document.getElementById('nav-login-label').textContent = `#${login}`;
+      try {
+        const res = await fetch(`/api/founder/portal/data/${login}`);
+
+        // Data portal kini butuh sesi. Sesi habis / belum login / mencoba akun
+        // orang lain -> minta login ulang, jangan cuma menampilkan error.
+        if (res.status === 401 || res.status === 403) {
+          localStorage.removeItem('gt_portal_login');
+          showToast(res.status === 403
+            ? 'Sesi ini tidak berhak membuka akun tersebut.'
+            : 'Sesi berakhir. Silakan login kembali.');
+          document.getElementById('auth-input-login').value = login;
+          authModal?.classList.add('active');
+          return;
+        }
+
+        const json = await res.json();
+        if (!json.success) throw new Error(json.error || 'Gagal memuat data portal');
+
+        currentData = json.data;
+        renderAccountDetails(currentData.account);
+        renderInvoices(currentData.invoices);
+        renderSentinel(currentData.sentinel);
+        renderShield(currentData.shield);
+      } catch (err) {
+        console.error('Portal Data Error:', err);
+        showToast('Error sinkronisasi: ' + err.message);
+      }
+    }
+
+    // Nilai yang tidak diketahui ditulis "—", bukan diganti angka contoh.
+    // Versi sebelumnya memakai `acc.balance || 52362.41` dan seterusnya:
+    // begitu backend tidak punya datanya (akun belum ada, atau bridge MT5
+    // mati), portal justru menampilkan potret akun fiktif — saldo $52.362,41,
+    // win rate 97,58%, drawdown 0,82% — seolah itu posisi investor hari itu.
+    const UNKNOWN = '—';
+    const hasNum = (v) => v !== null && v !== undefined && v !== '' && !Number.isNaN(Number(v));
+    const money = (v, { sign = false } = {}) => {
+      if (!hasNum(v)) return UNKNOWN;
+      const n = Number(v);
+      const body = Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const prefix = n < 0 ? '-' : (sign ? '+' : '');
+      return `${prefix}$${body}`;
+    };
+    const pct = (v, digits = 2) => (hasNum(v) ? `${Number(v).toFixed(digits)}%` : UNKNOWN);
+    const setText = (id, text) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+    };
+
+    // Render Account details
+    function renderAccountDetails(acc) {
+      if (!acc) return;
+
+      const equity = hasNum(acc.equity) ? Number(acc.equity) : null;
+      const balance = hasNum(acc.balance) ? Number(acc.balance) : null;
+      const deposit = hasNum(acc.initialDeposit) ? Number(acc.initialDeposit) : null;
+      const netProfit = hasNum(acc.netProfit)
+        ? Number(acc.netProfit)
+        : (equity !== null && deposit !== null ? equity - deposit : null);
+      const floatingPl = hasNum(acc.floatingProfit)
+        ? Number(acc.floatingProfit)
+        : (equity !== null && balance !== null ? equity - balance : null);
+
+      renderDataBanner(acc);
+
+      setText('strip-account-name', acc.name || `Akun #${acc.login || currentLogin}`);
+      setText('strip-server', acc.server || UNKNOWN);
+      setText('strip-ping', hasNum(acc.pingMs) ? `${acc.pingMs}ms` : UNKNOWN);
+      setText('open-positions-server', acc.server || UNKNOWN);
+
+      setText('kpi-equity', money(equity));
+      setText('kpi-balance', money(balance));
+      setText('kpi-deposit', money(deposit));
+
+      const plEl = document.getElementById('kpi-floating-pl');
+      if (plEl) {
+        plEl.textContent = floatingPl === null
+          ? `Floating P/L ${UNKNOWN}`
+          : `${money(floatingPl, { sign: true })} Floating P/L`;
+        plEl.className = floatingPl === null ? '' : (floatingPl >= 0 ? 'val-positive' : 'val-negative');
+      }
+
+      setText('kpi-net-profit', money(netProfit, { sign: true }));
+      setText('kpi-roi-tag', (netProfit !== null && deposit) ? `ROI ${pct((netProfit / deposit) * 100)}` : `ROI ${UNKNOWN}`);
+      setText('kpi-win-rate', pct(acc.winRate));
+      setText('kpi-max-dd', pct(acc.maxDrawdown));
+      // Profit factor hanya ditampilkan bila laporannya berasal dari dataset
+      // sungguhan. Report yang ada sekarang masih keluaran simulator
+      // `testRobotOnAccount` (ditandai `isSimulated`), jadi untuk investor
+      // kolom ini tetap kosong sampai dataset backtest nyata terhubung.
+      const report = acc.report && acc.report.isSimulated !== true ? acc.report : null;
+      setText('kpi-profit-factor', hasNum(report?.profitFactor) ? Number(report.profitFactor).toFixed(2) : UNKNOWN);
+
+      const deals = Array.isArray(acc.tradeHistory) ? acc.tradeHistory : [];
+      const wins = deals.filter((d) => Number(d.profit) > 0).length;
+      const losses = deals.filter((d) => Number(d.profit) < 0).length;
+      setText('kpi-wl-tag', deals.length ? `${wins}W / ${losses}L` : UNKNOWN);
+
+      setText('hwm-stat-value', money(equity));
+      setText('chart-hwm', money(equity));
+      renderEquityCurve(deals, deposit);
+
+      // Render Open positions
+      // Backend mengirim `openPositions`; `acc.positions` tidak pernah ada,
+      // jadi tabel posisi selalu kosong tanpa ada yang sadar.
+      const openPositions = acc.openPositions || acc.positions || [];
+      document.getElementById('open-positions-count').textContent = `${openPositions.length} POSISI AKTIF`;
+      const openTbody = document.getElementById('open-positions-tbody');
+      if (openPositions.length === 0) {
+        const reason = acc.isLiveBridge === false
+          ? `Posisi terbuka tidak bisa dibaca: ${acc.liveDataError || 'terminal MT5 tidak terjangkau'}.`
+          : 'Tidak ada posisi terbuka saat ini.';
+        openTbody.innerHTML = `
+          <tr>
+            <td colspan="8" style="text-align:center; color:var(--ink-muted); padding:24px;">
+              <em>${reason}</em>
+            </td>
+          </tr>
+        `;
+      } else {
+        // Tidak ada lagi nilai cadangan '#98124' / 'XAUUSD' / '2650.00':
+        // baris posisi hanya menampilkan apa yang benar-benar dikirim bridge.
+        openTbody.innerHTML = openPositions.map(pos => `
+          <tr>
+            <td><code>${pos.ticket ?? UNKNOWN}</code></td>
+            <td>${pos.time ?? UNKNOWN}</td>
+            <td><strong>${pos.symbol ?? UNKNOWN}</strong></td>
+            <td><span class="${String(pos.type || '').toUpperCase() === 'BUY' ? 'badge-buy' : 'badge-sell'}">${pos.type ?? UNKNOWN}</span></td>
+            <td>${pos.volume ?? UNKNOWN}</td>
+            <td>${money(pos.priceOpen ?? pos.openPrice)}</td>
+            <td>${money(pos.priceCurrent ?? pos.currentPrice)}</td>
+            <td class="${Number(pos.profit) >= 0 ? 'val-positive' : 'val-negative'}">${money(pos.profit, { sign: true })}</td>
+          </tr>
+        `).join('');
+      }
+
+      // Riwayat deal — hanya dari terminal.
+      //
+      // Dulu baris ini berbunyi `acc.deals || generateSampleDeals()`, dan
+      // karena backend tidak pernah mengirim kolom bernama `deals`, tabel
+      // "Audited Deals" SELALU menampilkan delapan transaksi karangan
+      // (#9841021 dkk, total profit ~$1.363) kepada investor.
+      const dealsTbody = document.getElementById('deals-tbody');
+      if (deals.length === 0) {
+        const reason = acc.isLiveBridge === false
+          ? `Riwayat transaksi tidak bisa dibaca: ${acc.liveDataError || 'terminal MT5 tidak terjangkau'}.`
+          : 'Belum ada transaksi tertutup pada rentang yang dilaporkan terminal.';
+        dealsTbody.innerHTML = `
+          <tr>
+            <td colspan="8" style="text-align:center; color:var(--ink-muted); padding:24px;"><em>${reason}</em></td>
+          </tr>
+        `;
+      } else {
+        dealsTbody.innerHTML = deals.slice(0, 15).map(deal => `
+          <tr>
+            <td><code>${deal.ticket ?? deal.ticketId ?? UNKNOWN}</code></td>
+            <td style="color:var(--ink-dim);">${deal.time ?? UNKNOWN}</td>
+            <td><strong>${deal.symbol ?? UNKNOWN}</strong></td>
+            <td><span class="${deal.type === 'BUY' ? 'badge-buy' : 'badge-sell'}">${deal.type ?? UNKNOWN}</span></td>
+            <td>${deal.volume ?? deal.lots ?? UNKNOWN}</td>
+            <td>${money(deal.openPrice ?? deal.priceOpen)}</td>
+            <td>${money(deal.closePrice ?? deal.priceClose)}</td>
+            <td class="${Number(deal.profit) >= 0 ? 'val-positive' : 'val-negative'}">
+              ${money(deal.profit, { sign: true })}
+            </td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    /**
+     * Pita peringatan saat data akun tidak berasal dari terminal hidup.
+     * Tanpa ini, portal yang kehilangan bridge terlihat persis sama dengan
+     * portal yang sehat — hanya angkanya yang diam.
+     */
+    function renderDataBanner(acc) {
+      let banner = document.getElementById('data-stale-banner');
+      if (!banner) {
+        banner = document.createElement('div');
+        banner.id = 'data-stale-banner';
+        banner.style.cssText = 'margin:0 0 18px; padding:12px 16px; border-radius:10px; font-size:0.82rem; line-height:1.5; display:none;';
+        const container = document.querySelector('.portal-container');
+        const firstSection = container?.querySelector('.kpi-grid');
+        if (container && firstSection) container.insertBefore(banner, firstSection);
+      }
+
+      if (acc.isLiveBridge === false) {
+        banner.style.display = 'block';
+        banner.style.background = 'rgba(248, 113, 113, 0.12)';
+        banner.style.border = '1px solid rgba(248, 113, 113, 0.35)';
+        banner.style.color = '#fecaca';
+        banner.innerHTML = `<strong>Data langsung tidak tersedia.</strong> Terminal MT5 tidak terjangkau${acc.liveDataError ? ` — ${acc.liveDataError}` : ''}. Angka di bawah sengaja dikosongkan, bukan diisi nilai terakhir, supaya tidak terbaca sebagai posisi sekarang.`;
+      } else {
+        banner.style.display = 'none';
+      }
+    }
+
+    /**
+     * Menggambar kurva P/L realisasi kumulatif dari deal yang benar-benar ada.
+     * Bila belum ada deal, kurvanya tidak digambar sama sekali.
+     */
+    function renderEquityCurve(deals, deposit) {
+      const line = document.getElementById('svg-line');
+      const area = document.getElementById('svg-area');
+      const point = document.getElementById('svg-last-point');
+      const baseline = document.getElementById('svg-baseline');
+      const baseLabel = document.getElementById('svg-baseline-label');
+      const empty = document.getElementById('chart-empty');
+      if (!line || !area) return;
+
+      const closed = (deals || [])
+        .filter((d) => hasNum(d.profit))
+        .slice()
+        .reverse(); // bridge mengirim terbaru lebih dulu
+
+      if (closed.length < 2) {
+        line.setAttribute('d', '');
+        area.setAttribute('points', '');
+        if (point) point.setAttribute('opacity', '0');
+        if (baseline) baseline.setAttribute('opacity', '0');
+        if (baseLabel) baseLabel.textContent = '';
+        if (empty) empty.style.display = 'flex';
+        return;
+      }
+
+      if (empty) empty.style.display = 'none';
+
+      const base = hasNum(deposit) ? Number(deposit) : 0;
+      let running = base;
+      const series = closed.map((d) => (running += Number(d.profit)));
+      series.unshift(base);
+
+      const min = Math.min(...series);
+      const max = Math.max(...series);
+      const span = max - min || 1;
+      const x0 = 50, x1 = 950, yTop = 30, yBottom = 210;
+      const px = (i) => x0 + (i * (x1 - x0)) / (series.length - 1);
+      const py = (v) => yBottom - ((v - min) / span) * (yBottom - yTop);
+
+      const points = series.map((v, i) => `${px(i).toFixed(1)},${py(v).toFixed(1)}`);
+      line.setAttribute('d', `M ${points.join(' L ')}`);
+      area.setAttribute('points', `${points.join(' ')} ${x1},220 ${x0},220`);
+
+      if (point) {
+        point.setAttribute('cx', px(series.length - 1).toFixed(1));
+        point.setAttribute('cy', py(series[series.length - 1]).toFixed(1));
+        point.setAttribute('opacity', '1');
+      }
+      if (baseline && hasNum(deposit)) {
+        baseline.setAttribute('y1', py(base).toFixed(1));
+        baseline.setAttribute('y2', py(base).toFixed(1));
+        baseline.setAttribute('opacity', '1');
+        if (baseLabel) {
+          baseLabel.setAttribute('y', (py(base) - 5).toFixed(1));
+          baseLabel.textContent = `Deposit: ${money(base)}`;
+        }
+      } else if (baseline) {
+        baseline.setAttribute('opacity', '0');
+        if (baseLabel) baseLabel.textContent = '';
+      }
+    }
+
+    // Render Invoices
+    function renderInvoices(invoices) {
+      const container = document.getElementById('invoices-list');
+      if (!invoices || invoices.length === 0) {
+        container.innerHTML = `
+          <div style="text-align:center; padding:32px; color:var(--ink-muted);">
+            Tidak ada faktur tertunda untuk akun ini. Tekan <strong>"+ Generate Faktur Periode Baru"</strong> untuk menguji simulasi kalkulasi.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = invoices.map(inv => {
+        let badgeClass = 'status-unpaid';
+        let badgeText = inv.status;
+        if (inv.status === 'PAID') { badgeClass = 'status-paid'; badgeText = 'LUNAS / PAID'; }
+        else if (inv.status === 'PENDING_CONFIRMATION') { badgeClass = 'status-pending'; badgeText = 'MENUNGGU VERIFIKASI'; }
+
+        return `
+          <div class="invoice-card">
+            <div class="inv-main">
+              <div class="inv-icon">🧾</div>
+              <div class="inv-details">
+                <h4>${inv.invoiceId}</h4>
+                <p>Akun: <strong>#${inv.login}</strong> (${inv.clientName || 'Investor'}) • Dibuat: ${inv.createdAt ? new Date(inv.createdAt).toLocaleDateString('id-ID') : 'Hari Ini'}</p>
+                <div style="margin-top:4px;">
+                  <span class="status-badge ${badgeClass}">${badgeText}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="inv-numbers">
+              <div class="inv-amount">$${Number(inv.commissionUsd).toFixed(2)}</div>
+              <div class="inv-idr">Rp ${Number(inv.commissionIdr).toLocaleString('id-ID')}</div>
+              <div style="font-size:0.68rem; color:var(--ink-dim); margin-top:2px;">(Laba Akun: +$${Number(inv.netProfit).toFixed(2)})</div>
+            </div>
+
+            <div>
+              <button type="button" class="btn-pay-drawer" onclick="openSettlement('${inv.invoiceId}')">
+                💳 Buka Pembayaran
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Open Settlement Drawer
+    window.openSettlement = function(invoiceId) {
+      const inv = (currentData?.invoices || []).find(i => i.invoiceId === invoiceId);
+      if (!inv) return;
+      activeInvoice = inv;
+
+      document.getElementById('modal-inv-title').textContent = `Faktur ${inv.invoiceId}`;
+      document.getElementById('pay-inv-id').textContent = inv.invoiceId;
+      document.getElementById('pay-net-profit').textContent = `+$${Number(inv.netProfit).toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
+      document.getElementById('pay-client-share').textContent = `+$${Number(inv.clientShare || (inv.netProfit * 0.8)).toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
+      document.getElementById('pay-commission-usd').textContent = `$${Number(inv.commissionUsd).toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
+      document.getElementById('pay-commission-idr').textContent = `Rp ${Number(inv.commissionIdr).toLocaleString('id-ID')}`;
+      
+      // Detail pembayaran datang dari server (FOUNDER_PAYMENT_*); tidak ada nilai cadangan di halaman.
+      const NOT_CONFIGURED = '⚠️ belum dikonfigurasi (not configured)';
+      const usdt = inv.usdtAddress || '';
+      document.getElementById('pay-usdt-address').textContent = usdt || NOT_CONFIGURED;
+      document.getElementById('btn-copy-usdt').disabled = !usdt;
+      const qrImg = document.getElementById('pay-qr-img');
+      if (usdt) {
+        qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(usdt)}`;
+        qrImg.style.display = '';
+      } else {
+        qrImg.removeAttribute('src');
+        qrImg.style.display = 'none';
+      }
+      const bankName = inv.bankName || '';
+      document.getElementById('pay-bank-name').textContent = bankName || 'Bank';
+      document.getElementById('pay-bank-badge').textContent = bankName ? `${bankName} IDR` : 'IDR';
+      document.getElementById('pay-bank-account').textContent = inv.bcaNumber || NOT_CONFIGURED;
+      document.getElementById('btn-copy-bank').disabled = !inv.bcaNumber;
+      document.getElementById('pay-bank-holder').textContent = inv.accountHolder || NOT_CONFIGURED;
+
+      settlementModal.classList.add('active');
+
+      if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback) {
+        window.Telegram.WebApp.HapticFeedback.impactOccurred('medium');
+      }
+    };
+
+    // Confirm Payment Click
+    btnDoConfirmPayment.addEventListener('click', async () => {
+      if (!activeInvoice) return;
+      btnDoConfirmPayment.disabled = true;
+      btnDoConfirmPayment.textContent = 'Memproses Konfirmasi...';
+
+      try {
+        const res = await fetch('/api/founder/portal/invoice/confirm', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            invoiceId: activeInvoice.invoiceId,
+            clientName: activeInvoice.clientName || 'The Founder Investor'
+          })
+        });
+        const data = await res.json();
+        if (data.success) {
+          showToast('✅ Pembayaran dikonfirmasi! Notifikasi dikirim ke admin.');
+          settlementModal.classList.remove('active');
+          loadPortalData(currentLogin);
+          if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback) {
+            window.Telegram.WebApp.HapticFeedback.notificationOccurred('success');
+          }
+        } else {
+          showToast(data.message || 'Gagal memproses konfirmasi');
+        }
+      } catch (err) {
+        showToast('Koneksi gagal: ' + err.message);
+      } finally {
+        btnDoConfirmPayment.disabled = false;
+        btnDoConfirmPayment.textContent = '⚡ Konfirmasi Pembayaran Selesai';
+      }
+    });
+
+    // Create Sample Invoice
+    document.getElementById('btn-create-sample-invoice')?.addEventListener('click', async () => {
+      try {
+        const res = await fetch('/api/founder/portal/invoice/create', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            login: currentLogin,
+            profit: 2500.00,
+            clientName: 'The Founder Investor'
+          })
+        });
+        const json = await res.json();
+        if (json.success) {
+          showToast(`Faktur ${json.invoice.invoiceId} berhasil dibuat!`);
+          loadPortalData(currentLogin);
+        }
+      } catch (err) {
+        showToast('Gagal membuat faktur: ' + err.message);
+      }
+    });
+
+    // Render Sentinel
+    function renderSentinel(sentinel) {
+      if (!sentinel) return;
+      // Tanpa angka drawdown dari sentinel, meternya dikosongkan. Nilai
+      // cadangan 0.82% dulu selalu muncul dan terbaca sebagai pengukuran.
+      const hasDd = hasNum(sentinel.currentDrawdown);
+      const currDd = hasDd ? Number(sentinel.currentDrawdown) : null;
+      document.getElementById('radar-curr-dd').textContent = hasDd ? `${currDd.toFixed(2)}%` : UNKNOWN;
+      document.getElementById('radar-meter-bar').style.width = hasDd
+        ? `${Math.min(100, (currDd / 5.0) * 100)}%`
+        : '0%';
+    }
+
+    // Render Volatility Shield
+    function renderShield(shield) {
+      if (!shield) return;
+      const badge = document.getElementById('shield-badge');
+      const text = document.getElementById('shield-status-text');
+      if (shield.isShieldActive) {
+        badge.style.background = 'rgba(239, 68, 68, 0.2)';
+        badge.style.borderColor = '#ef4444';
+        badge.style.color = '#ef4444';
+        text.textContent = `🚨 SHIELD AKTIF: EA DITAHAN (${shield.nextEvent?.title || 'High Impact News'})`;
+      } else {
+        badge.style.background = 'rgba(245, 158, 11, 0.15)';
+        badge.style.borderColor = 'rgba(245, 158, 11, 0.35)';
+        badge.style.color = 'var(--amber)';
+        text.textContent = `SHIELD SIAGA • ${shield.nextEvent ? shield.nextEvent.title : 'Mengawasi Rilis Forex Factory'}`;
+      }
+      if (shield.nextEvent) {
+        document.getElementById('shield-next-event').textContent = `${shield.nextEvent.country} - ${shield.nextEvent.title} (${shield.nextEvent.time})`;
+      }
+    }
+
+    // Export CSV Deals
+    document.getElementById('btn-export-deals')?.addEventListener('click', () => {
+      const deals = (currentData?.account?.deals || generateSampleDeals());
+      let csv = 'Ticket,Time,Symbol,Type,Lots,OpenPrice,ClosePrice,ProfitUSD\n';
+      deals.forEach(d => {
+        csv += `${d.ticket || d.ticketId},${d.time},${d.symbol},${d.type},${d.volume || d.lots},${d.openPrice},${d.closePrice},${d.profit}\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.setAttribute('href', url);
+      link.setAttribute('download', `MT5_Audit_Statement_${currentLogin}_${new Date().toISOString().slice(0,10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('Laporan Audit CSV berhasil diunduh');
+    });
+
+    // Initial Load — bila belum ada akun tersimpan, ambil akun aktif dari server
+    // (ditentukan saklar IS_ROBOFOREX) alih-alih nomor akun yang di-hardcode.
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (!currentLogin) {
+        try {
+          const res = await fetch('/api/founder/config/account');
+          const data = await res.json();
+          if (data?.success && data.account?.login) {
+            currentLogin = String(data.account.login);
+          }
+        } catch (err) {
+          console.warn('[Portal] Gagal memuat akun aktif:', err.message);
+        }
+      }
+
+      if (!currentLogin) {
+        showToast('Akun belum ditentukan. Silakan masukkan nomor login MT5.');
+        authModal?.classList.add('active');
+        return;
+      }
+
+      loadPortalData(currentLogin);
+    });
+  </script>
+</body>
+</html>

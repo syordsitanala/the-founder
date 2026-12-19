@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="The Founder performance methodology and dataset standards.">
+    <title>Performance | The Founder</title>
+    <link rel="stylesheet" href="/tenants/founder/assets/site.css?v=2">
+</head>
+
+<body>
+    <header class="site-header">
+        <nav class="nav container"><a class="brand" data-route="/" href="/founder"><strong>THE FOUNDER</strong><span>Expert Advisor</span></a><button class="menu-toggle"
+                aria-expanded="false">Menu</button>
+            <div class="nav-links"><a aria-current="page" data-route="/performance"
+                    href="/founder/performance">Performance</a><a data-route="/research"
+                    href="/founder/research">Research</a><a data-route="/terminal" href="/founder/terminal">Terminal MT5</a><a data-route="/about" href="/founder/about">About</a><a
+                    class="nav-cta" data-route="/chat" href="/founder/chat">Talk to Timmy AI</a></div>
+        </nav>
+    </header>
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <div class="eyebrow">Evidence / Dataset first</div>
+                <h1>Performance, with context.</h1>
+                <p>Returns alone do not describe a system. Every published result should identify its source, period,
+                    market, timeframe, capital assumptions, costs, and drawdown behavior.</p>
+            </div>
+        </section>
+        <section class="section">
+            <div class="container">
+                <div class="notice"><strong>Placeholder figures — no backtest has been run.</strong> The numbers below are
+                    illustrative placeholders that show the shape of a report, not measurements. No dataset, test
+                    engine, or broker account produced them. They stay here only until verified backtest datasets are
+                    connected; see <code>docs/performance-dataset-schema.md</code> for what a published figure requires.</div>
+                <article class="dataset">
+                    <header class="dataset-head">
+                        <div>
+                            <div class="eyebrow" style="color:var(--amber, #f59e0b)">Placeholder — not a backtest result
+                            </div>
+                            <h3>Gold Momentum</h3>
+                        </div>
+                        <div class="dataset-meta">SOURCE: none — placeholder<br>MARKET: XAUUSD / M15<br>PERIOD, CAPITAL, COSTS:
+                            to be filled from a real export</div>
+                    </header>
+                    <div class="metrics">
+                        <div class="metric"><span>Net return</span><strong style="color:var(--acid)">+31.2%
+                                (+$3,120)</strong></div>
+                        <div class="metric"><span>Max drawdown</span><strong>7.8%</strong></div>
+                        <div class="metric"><span>Profit factor</span><strong>2.14</strong></div>
+                        <div class="metric"><span>Sharpe ratio</span><strong>2.05</strong></div>
+                        <div class="metric"><span>Trades / Winrate</span><strong>98 (71.4%)</strong></div>
+                    </div>
+                </article>
+                <article class="dataset" style="margin-top:24px">
+                    <header class="dataset-head">
+                        <div>
+                            <div class="eyebrow" style="color:var(--amber, #f59e0b)">Placeholder — not a backtest result
+                            </div>
+                            <h3>Martingale Trailing</h3>
+                        </div>
+                        <div class="dataset-meta">SOURCE: none — placeholder<br>MARKET: XAUUSD / Adaptive<br>PERIOD, CAPITAL, COSTS:
+                            to be filled from a real export</div>
+                    </header>
+                    <div class="metrics">
+                        <div class="metric"><span>Net return</span><strong style="color:var(--acid)">+24.8%
+                                (+$2,480)</strong></div>
+                        <div class="metric"><span>Max drawdown</span><strong>6.4%</strong></div>
+                        <div class="metric"><span>Profit factor</span><strong>1.85</strong></div>
+                        <div class="metric"><span>Sharpe ratio</span><strong>1.92</strong></div>
+                        <div class="metric"><span>Trades / Winrate</span><strong>142 (68.3%)</strong></div>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <section class="section">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <div class="eyebrow">Publication standard</div>
+                        <h2>What belongs beside every number.</h2>
+                    </div>
+                    <p class="section-intro">A credible report states whether results are backtested, forward-tested, or
+                        live and discloses assumptions that materially affect execution.</p>
+                </div>
+                <div class="spec-grid">
+                    <div class="spec"><span>01</span>
+                        <h3>Provenance</h3>
+                        <p>Data source, test engine, model version, and report timestamp.</p>
+                    </div>
+                    <div class="spec"><span>02</span>
+                        <h3>Trading costs</h3>
+                        <p>Spread, commission, slippage, and financing assumptions.</p>
+                    </div>
+                    <div class="spec"><span>03</span>
+                        <h3>Risk behavior</h3>
+                        <p>Drawdown depth, duration, exposure, and loss concentration.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <a class="floating-arsenal-pill" data-route="/robots" href="/founder/robots"
+        title="Explore Robot Arsenal & Import EA"><span class="pulse-live"></span>
+        <div class="f-pill-text"><strong>Robot Arsenal</strong><small>04 Active EAs &bull; Import .mq5</small></div>
+        <span class="f-pill-arrow">&rarr;</span>
+    </a>
+    <footer class="footer">
+        <div class="container footer-inner"><span>The Founder / Performance</span><span>Powered by Syord</span></div>
+    </footer>
+    <script src="/tenants/founder/assets/site.js?v=2"></script>
+</body>
+
+</html>

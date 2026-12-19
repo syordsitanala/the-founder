@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Alur Data Analisa XAUUSD</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+
+  :root {
+    --ink:      #16202e;
+    --muted:    #5b6b80;
+    --accent:   #b8860b;
+    --accent-2: #1f4e79;
+    --rule:     #d8dee7;
+    --surface:  #f6f8fb;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 10.2pt;
+    line-height: 1.62;
+    color: var(--ink);
+    margin: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* ---------------------------------------------------- sampul -- */
+  .cover {
+    height: 253mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    page-break-after: always;
+    text-align: center;
+    padding: 0 10mm;
+  }
+  .cover .eyebrow {
+    font-size: 9pt; letter-spacing: .32em; text-transform: uppercase;
+    color: var(--accent); font-weight: 700; margin-bottom: 14mm;
+  }
+  .cover h1 {
+    font-size: 30pt; line-height: 1.18; margin: 0 0 6mm;
+    color: var(--accent-2); border: none; padding: 0; font-weight: 700;
+  }
+  .cover .sub {
+    font-size: 13pt; color: var(--muted); font-weight: 400; margin-bottom: 16mm;
+  }
+  .cover .rule {
+    width: 52mm; height: 2.5pt; background: var(--accent); margin: 0 auto 16mm;
+  }
+  .cover .principle {
+    background: var(--surface); border-left: 3.5pt solid var(--accent);
+    padding: 7mm 9mm; margin: 0 auto 18mm; max-width: 125mm; text-align: left;
+    font-size: 11.5pt; line-height: 1.55;
+  }
+  .cover .principle strong { color: var(--accent-2); }
+  .cover .meta {
+    font-size: 9.5pt; color: var(--muted); line-height: 1.9;
+  }
+  .cover .meta code {
+    background: none; color: var(--muted); font-size: 9pt;
+  }
+
+  /* --------------------------------------------------- heading -- */
+  h1 {
+    font-size: 17pt; color: var(--accent-2); margin: 0 0 5mm;
+    padding-bottom: 2.5mm; border-bottom: 2pt solid var(--accent);
+    page-break-after: avoid;
+  }
+  h2 {
+    font-size: 14pt; color: var(--accent-2); margin: 10mm 0 4mm;
+    padding-bottom: 2mm; border-bottom: 1pt solid var(--rule);
+    page-break-after: avoid; page-break-before: auto;
+  }
+  h3 {
+    font-size: 11.5pt; color: var(--ink); margin: 7mm 0 3mm;
+    page-break-after: avoid;
+  }
+  h4 {
+    font-size: 10.4pt; color: var(--accent-2); margin: 5mm 0 2.5mm;
+    page-break-after: avoid;
+  }
+  p { margin: 0 0 3.2mm; orphans: 3; widows: 3; }
+
+  /* ----------------------------------------------------- tabel -- */
+  table {
+    width: 100%; border-collapse: collapse; margin: 4mm 0 6mm;
+    font-size: 8.9pt; page-break-inside: auto;
+  }
+  thead { display: table-header-group; }
+  tr { page-break-inside: avoid; }
+  th {
+    background: var(--accent-2); color: #fff; text-align: left;
+    padding: 2.4mm 2.8mm; font-weight: 600; font-size: 8.8pt;
+  }
+  td {
+    padding: 2.2mm 2.8mm; border-bottom: .5pt solid var(--rule);
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) { background: #fafbfd; }
+
+  /* ------------------------------------------------------ kode -- */
+  code {
+    font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+    font-size: 8.6pt; background: #eef2f7; padding: .4mm 1.2mm;
+    border-radius: 2px; color: #0f3d5c;
+  }
+  pre {
+    background: #f4f7fa; border: .5pt solid var(--rule);
+    border-left: 2.5pt solid var(--accent-2);
+    padding: 3.5mm 4mm; margin: 3mm 0 5mm; overflow: visible;
+    page-break-inside: avoid; white-space: pre-wrap; word-wrap: break-word;
+  }
+  pre code {
+    background: none; padding: 0; font-size: 8.3pt;
+    line-height: 1.52; color: #1d2b3a;
+  }
+
+  /* -------------------------------------------------- kutipan -- */
+  blockquote {
+    margin: 4mm 0; padding: 3.5mm 5mm;
+    background: #fffaf0; border-left: 3pt solid var(--accent);
+    page-break-inside: avoid;
+  }
+  blockquote p { margin: 0 0 2mm; }
+  blockquote p:last-child { margin: 0; }
+
+  ul, ol { margin: 0 0 3.5mm; padding-left: 6mm; }
+  li { margin-bottom: 1.3mm; }
+
+  hr {
+    border: none; border-top: .75pt solid var(--rule); margin: 8mm 0;
+  }
+
+  /* --------------------------------------------------- diagram -- */
+  .mermaid-wrap {
+    text-align: center; margin: 5mm 0 7mm;
+    page-break-inside: avoid; page-break-before: avoid;
+  }
+  /* max-height menjamin diagram tidak pernah melebihi tinggi area cetak A4
+     (263mm) sehingga tidak terpotong antar halaman. */
+  .mermaid-wrap svg { max-width: 100%; max-height: 240mm; height: auto; }
+
+  strong { color: #0e1b2b; }
+  em { color: var(--muted); }
+  a { color: var(--accent-2); text-decoration: none; }
+
+  /* Mulai setiap bagian bernomor di halaman baru */
+  h2[id^="1-"], h2[id^="2-"], h2[id^="3-"], h2[id^="4-"] { page-break-before: always; }
+  h2#ringkasan-eksekutif { page-break-before: avoid; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="eyebrow">The Founder Algorithmic Systems</div>
+  <h1>Alur Data Analisa XAUUSD</h1>
+  <div class="sub">Dokumentasi Transparansi Sistem</div>
+  <div class="rule"></div>
+  <div class="principle">
+    <strong>Angka dihitung oleh kode. Narasi ditulis oleh AI.</strong><br>
+    Model bahasa tidak pernah diminta menebak, membaca, atau mengarang harga.
+    Dokumen ini membuktikan klaim tersebut secara runtut — dari tick broker
+    hingga pesan yang Anda baca.
+  </div>
+  <div class="meta">
+    Diterbitkan 5 Oktober 2026<br>
+    Revisi produksi <code>terunaconnectbot-00021-vs5</code><br>
+    Diverifikasi terhadap kode sumber · 122 pengujian deterministik
+  </div>
+</div>
+
+<h2>Ringkasan Eksekutif</h2>
+<p>Sistem ini menghasilkan laporan analisa emas (XAUUSD) secara otomatis setiap jam ke grup Telegram, memadukan tiga sudut pandang: data ekonomi, struktur teknikal, dan korelasi Dollar Index.</p>
+<p>Satu prinsip memayungi seluruh arsitekturnya:</p>
+<blockquote>
+<p><strong>Angka dihitung oleh kode. Narasi ditulis oleh AI.</strong>
+Model bahasa tidak pernah diminta menebak, membaca, atau mengarang harga.</p>
+</blockquote>
+<p>Dokumen ini membuktikan klaim tersebut secara runtut — dari tick broker hingga pesan yang Anda baca di Telegram.</p>
+<hr>
+<h2>1. 🗺️ Arsitektur Tingkat Tinggi &amp; Alur Ujung-ke-Ujung</h2>
+<h3>1.1 Diagram Alur</h3>
+<div class="mermaid-wrap"><div class="mermaid">flowchart TB
+    subgraph SRC["① SUMBER DATA MENTAH"]
+        MT5[("MetaTrader 5 — XAUUSD.GK&lt;br/&gt;+ 5 pair forex broker")]
+        EXT[("Forex Factory&lt;br/&gt;Google Search grounding")]
+    end
+
+    subgraph BRIDGE["② JEMBATAN VM"]
+        PY["FastAPI Bridge :8000&lt;br/&gt;mt5_fastapi_bridge.py"]
+    end
+
+    subgraph MATH["③ MESIN MATEMATIKA DETERMINISTIK"]
+        IND["technicalIndicators.js&lt;br/&gt;900 baris · tanpa I/O · tanpa AI"]
+        CALC["MA 50/100/200 · RSI 8 · ADX 14&lt;br/&gt;ATR · Fibonacci · Order Block · FVG"]
+        SCORE["SKORING 7 KOMPONEN −2…+2&lt;br/&gt;Total → STRONG BUY … STRONG SELL"]
+        CORR["Korelasi Pearson DXY ↔ emas&lt;br/&gt;20D · 50D · 100D + beta"]
+    end
+
+    subgraph AI["④ LAPISAN PENALARAN AI"]
+        INJ["Injeksi JSON angka final&lt;br/&gt;goldAnalysisPrompts.js"]
+        GEM["Gemini 3.1 Pro · Vertex AI&lt;br/&gt;menarasikan, tidak menghitung"]
+    end
+
+    subgraph OUT["⑤ PENGIRIMAN"]
+        SCHED["Penjadwal Sen–Jum 07:00–23:00&lt;br/&gt;17 laporan/hari"]
+        TG["Telegram: kartu angka + narasi"]
+        API["REST API /api/gold/*"]
+    end
+
+    MT5 --&gt; PY
+    PY --&gt;|"400 bar · M15/H1/H4"| IND
+    PY --&gt;|"D1 150 bar"| CORR
+    IND --&gt; CALC
+    CALC --&gt; SCORE
+    SCORE --&gt;|"JSON angka final"| INJ
+    CORR --&gt;|"koefisien terhitung"| INJ
+    EXT -.-&gt;|"konteks makro"| INJ
+    INJ --&gt; GEM
+    SCORE --&gt; SCHED
+    GEM --&gt; SCHED
+    SCHED --&gt; TG
+    SCORE --&gt; API
+    GEM --&gt; API
+
+    classDef src fill:#1b2a41,stroke:#4a90d9,color:#e8f0fa
+    classDef math fill:#14301f,stroke:#2ecc71,color:#e6f7ec
+    classDef ai fill:#2e2140,stroke:#9b59b6,color:#f2e9fa
+    classDef out fill:#3a2a15,stroke:#e8a33d,color:#fbf0dd
+    class MT5,EXT,PY src
+    class IND,CALC,SCORE,CORR math
+    class INJ,GEM ai
+    class SCHED,TG,API out</div></div>
+<h3>1.2 Pemisahan Tugas (Separation of Concerns)</h3>
+<p>Arsitektur ini sengaja memecah tanggung jawab menjadi dua wilayah yang tidak boleh saling mencampuri:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Wilayah</th>
+<th align="left">Tanggung Jawab</th>
+<th align="left">Sifat</th>
+<th align="left">Bisa Salah?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Mesin Matematika</strong> (Lapisan ③)</td>
+<td align="left">Menghasilkan <em>setiap</em> angka: harga, indikator, level, skor, sinyal</td>
+<td align="left">Deterministik — input sama selalu menghasilkan output sama</td>
+<td align="left">Hanya bila rumusnya salah, dan itu teruji 122 assertion</td>
+</tr>
+<tr>
+<td align="left"><strong>Lapisan AI</strong> (Lapisan ④)</td>
+<td align="left">Menjelaskan <em>mengapa</em> angka-angka itu bermakna, menyusun narasi dan skenario</td>
+<td align="left">Probabilistik — bisa bervariasi antar panggilan</td>
+<td align="left">Bisa, tetapi tidak pada angkanya</td>
+</tr>
+</tbody></table>
+<p><strong>Mengapa pemisahan ini penting.</strong> Model bahasa pada dasarnya memprediksi teks yang paling masuk akal, bukan menghitung. Bila diminta membaca grafik atau mengingat harga, ia akan menghasilkan angka yang <em>terlihat</em> wajar — dan itu justru berbahaya karena sulit dibedakan dari angka benar. Dengan memindahkan seluruh perhitungan ke kode, kategori kesalahan itu dihilangkan secara struktural, bukan sekadar dilarang lewat instruksi.</p>
+<hr>
+<h2>2. 🔍 Rincian Alur Data Langkah demi Langkah</h2>
+<h3>Fase 1 — Penarikan Data Mentah (Data Ingestion)</h3>
+<h4>1a. Harga dari Broker</h4>
+<table>
+<thead>
+<tr>
+<th align="left">Parameter</th>
+<th align="left">Nilai</th>
+<th align="left">Alasan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Sumber</td>
+<td align="left">Terminal MT5 fisik di VM Windows GCP</td>
+<td align="left">Tick broker asli, bukan agregator pihak ketiga</td>
+</tr>
+<tr>
+<td align="left">Simbol</td>
+<td align="left"><code>XAUUSD.GK</code> (dari env <code>GOLD_SYMBOL</code>)</td>
+<td align="left">Trive memakai sufiks <code>.GK</code>; nama salah membuat data kosong diam-diam</td>
+</tr>
+<tr>
+<td align="left">Timeframe</td>
+<td align="left">M15, H1, H4</td>
+<td align="left">M15 untuk timing, H1 untuk struktur, H4 untuk arah</td>
+</tr>
+<tr>
+<td align="left"><strong>Jumlah bar</strong></td>
+<td align="left"><strong>400 per timeframe</strong></td>
+<td align="left">MA 200 butuh minimal 200 bar untuk matang. 400 memberi 200 bar tambahan agar slope, swing, dan divergensi punya ruang riwayat yang memadai</td>
+</tr>
+<tr>
+<td align="left">Endpoint</td>
+<td align="left"><code>GET /api/mt5/candles</code></td>
+<td align="left">Ditambahkan khusus untuk analisa ini</td>
+</tr>
+</tbody></table>
+<p>Permintaan mengalir: <code>goldAnalysisService</code> → <code>mt5BridgeService.getCandles()</code> → VPC → <code>mt5_fastapi_bridge.py</code> → <code>copy_rates_from_pos()</code>.</p>
+<blockquote>
+<p><strong>Penanda kejujuran data.</strong> Setiap respons membawa field <code>source</code>. Nilai <code>MT5_LIVE</code> berarti harga broker asli; <code>SYNTHETIC_FALLBACK</code> berarti MT5 sedang mati dan angkanya simulasi. Bila sintetis, laporan menampilkan peringatan 🚨 <strong>DATA TIDAK LIVE</strong> di bagian paling atas dan seluruh tingkat keyakinan otomatis diturunkan ke RENDAH.</p>
+</blockquote>
+<h4>1b. Kalender Ekonomi</h4>
+<p>Ditarik dari feed JSON resmi Forex Factory (<code>ff_calendar_thisweek.json</code>), disaring ke hari berjalan zona Asia/Jakarta, dengan cache 30 menit. Setiap event membawa <code>previous</code>, <code>forecast</code>, dan <code>actual</code> — field terakhir hanya terisi setelah rilis, dan itulah yang memungkinkan analisa <em>surprise</em>.</p>
+<h4>1c. Dollar Index</h4>
+<p>Broker Trive tidak menyediakan simbol DXY. Alih-alih menyerah atau mengambil dari situs pihak ketiga yang rapuh, sistem <strong>menyusun indeksnya sendiri</strong> dari pair forex broker yang sama menggunakan rumus bobot resmi ICE.</p>
+<p>Keunggulannya bersifat metodologis: jam sesi, hari libur, dan stempel waktunya identik dengan emas, sehingga korelasi tidak terdistorsi ketidaksejajaran kalender.</p>
+<hr>
+<h3>Fase 2 — Mesin Perhitungan Deterministik</h3>
+<p>Seluruh fase ini berada di <code>src/utils/technicalIndicators.js</code> — <strong>900 baris fungsi murni tanpa satu pun panggilan jaringan, database, atau AI</strong>. Modul ini bisa diuji sepenuhnya secara offline, dan memang diuji.</p>
+<h4>2a. Moving Average 50 / 100 / 200</h4>
+<pre><code>EMA:  k = 2 / (periode + 1)
+      seed = SMA dari `periode` nilai pertama
+      EMA[i] = harga[i] × k + EMA[i-1] × (1 − k)
+
+SMA:  rata-rata bergerak sederhana `periode` nilai terakhir
+</code></pre>
+<p>Jenis MA dapat dipilih lewat <code>GOLD_MA_TYPE</code> (default EMA). Yang diturunkan dari sini:</p>
+<ul>
+<li><strong>Susunan</strong>: <code>BULLISH_STACK</code> (50&gt;100&gt;200), <code>BEARISH_STACK</code> (50&lt;100&lt;200), atau <code>TANGLED</code></li>
+<li><strong>Slope</strong>: membandingkan nilai sekarang dengan 5 bar lalu; ambang ±0,05%</li>
+<li><strong>Persilangan</strong>: golden/death cross dalam 10 bar terakhir</li>
+</ul>
+<h4>2b. RSI Periode 8 — Smoothing Wilder</h4>
+<pre><code>Inisialisasi: avgGain, avgLoss = rata-rata gain/loss 8 periode pertama
+Berikutnya:   avgGain = (avgGain × 7 + gain) / 8
+              avgLoss = (avgLoss × 7 + loss) / 8
+              RSI     = 100 − 100 / (1 + avgGain/avgLoss)
+</code></pre>
+<p>Memakai smoothing Wilder, bukan rata-rata sederhana — sesuai definisi asli RSI (Welles Wilder, <em>New Concepts in Technical Trading Systems</em>, 1978). Implementasi ini <strong>diuji terhadap deret referensi resmi Wilder</strong> dan menghasilkan 70,46 persis seperti pada buku aslinya.</p>
+<p>Turunan: zona (OB ≥70 / OS ≤30), momentum (bandingkan 3 bar lalu), dan <strong>divergensi reguler</strong> terhadap dua swing terakhir.</p>
+<h4>2c. ADX &amp; Directional Movement</h4>
+<pre><code>TR      = max(high−low, |high−close₋₁|, |low−close₋₁|)
++DM     = (high−high₋₁) bila &gt; (low₋₁−low) dan &gt; 0, selain itu 0
+−DM     = (low₋₁−low)  bila &gt; (high−high₋₁) dan &gt; 0, selain itu 0
+
+Smoothing Wilder: total = total − total/14 + nilai_baru
++DI = 100 × (+DM_smooth / TR_smooth)
+−DI = 100 × (−DM_smooth / TR_smooth)
+DX  = 100 × |+DI − −DI| / (+DI + −DI)
+ADX = rata-rata Wilder dari DX selama 14 periode
+</code></pre>
+<p>Klasifikasi rezim: <code>&lt;20</code> tidak ada tren · <code>20–25</code> tren mulai terbentuk · <code>25–40</code> tren kuat · <code>&gt;40</code> tren sangat kuat.</p>
+<h4>2d. ATR &amp; Penentuan Batas Risiko</h4>
+<p>ATR 14 periode (Wilder) menjadi dasar penempatan Stop Loss dan Take Profit:</p>
+<pre><code>SL struktural = order block / swing terdekat
+SL berbasis ATR = entry ∓ (ATR × 1,5)
+SL final        = yang paling konservatif di antara keduanya
+
+Risiko (R) = |entry − SL|
+TP1 = entry ± 1R   (R:R 1:1)
+TP2 = entry ± 2R   (R:R 1:2)
+TP3 = entry ± 3R   (R:R 1:3)
+</code></pre>
+<p>Mengambil yang paling konservatif adalah keputusan sadar: stop yang terlalu rapat akan tersapu oleh derau pasar normal, sementara stop di luar struktur kehilangan makna teknikalnya.</p>
+<h4>2e. Struktur Pasar &amp; Smart Money</h4>
+<p><strong>Swing High/Low</strong> — metode fractal simetris. Sebuah bar disebut swing high bila <code>high</code>-nya tertinggi di antara <em>n</em> bar kiri dan <em>n</em> bar kanan (n = 4 untuk M15, 5 untuk timeframe lain; M15 lebih rapat karena derainya lebih tinggi).</p>
+<p><strong>Fibonacci Retracement</strong> — ditarik dari leg swing terakhir, arah ditentukan oleh mana yang terbentuk belakangan. Level: 0 · 0,236 · 0,382 · 0,5 · 0,618 · 0,705 · 0,786 · 1, plus extension 1,272 dan 1,618. <em>Golden pocket</em> didefinisikan sebagai 0,618–0,705.</p>
+<blockquote>
+<p><strong>Jalur cadangan.</strong> Pada tren searah yang kuat, titik ekstrem sering berada persis di tepi jendela data sehingga tidak membentuk fractal. Dalam kondisi itu sistem memakai high/low tertinggi dari candle — persis seperti analis manusia yang menarik fib dari puncak yang terlihat di layar.</p>
+</blockquote>
+<p><strong>Order Block</strong> — candle berlawanan arah terakhir sebelum terjadi <em>displacement</em>, yaitu candle impulsif dengan range melebihi <strong>1,2 × ATR</strong> yang menembus badan candle tersebut. Setiap zona dinilai: rentang harga, jarak ke harga sekarang, dan status sudah/belum ter-<em>mitigasi</em>.</p>
+<p><strong>Fair Value Gap</strong> — imbalance tiga candle: bullish bila <code>high[i−1] &lt; low[i+1]</code>, bearish bila sebaliknya.</p>
+<p><strong>Pola Candlestick</strong> — sembilan pola terdeteksi pada 5 bar terakhir: Engulfing, Hammer/Pin Bar, Shooting Star, Doji, Marubozu, Inside Bar, Morning Star, Evening Star, Tweezer. Masing-masing membawa bias dan bobot kekuatan 1–3.</p>
+<h4>2f. Matriks Skoring → Sinyal</h4>
+<p>Tujuh komponen dinilai independen pada skala <strong>−2 hingga +2</strong>:</p>
+<table>
+<thead>
+<tr>
+<th align="left">#</th>
+<th align="left">Komponen</th>
+<th align="left">Dasar Penilaian</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">a</td>
+<td align="left"><code>candlestick</code></td>
+<td align="left">Pola berbias dalam 2 bar terakhir × bobot kekuatannya</td>
+</tr>
+<tr>
+<td align="left">b</td>
+<td align="left"><code>maStack</code></td>
+<td align="left">Susunan MA, diperkuat bila slope MA50 searah</td>
+</tr>
+<tr>
+<td align="left">c</td>
+<td align="left"><code>priceVsMa200</code></td>
+<td align="left">Jarak harga ke MA200, ambang ±0,5%</td>
+</tr>
+<tr>
+<td align="left">d</td>
+<td align="left"><code>rsi</code></td>
+<td align="left">Zona + momentum; divergensi memaksa skor searah divergensi</td>
+</tr>
+<tr>
+<td align="left">e</td>
+<td align="left"><code>adx</code></td>
+<td align="left">Arah +DI/−DI, <strong>hanya dihitung bila ADX ≥ 20</strong></td>
+</tr>
+<tr>
+<td align="left">f</td>
+<td align="left"><code>fibonacci</code></td>
+<td align="left">Posisi retracement; golden pocket bernilai penuh</td>
+</tr>
+<tr>
+<td align="left">g</td>
+<td align="left"><code>orderBlock</code></td>
+<td align="left">Zona belum ter-mitigasi dan berjarak &lt; 1,5% dari harga</td>
+</tr>
+</tbody></table>
+<p>Catatan desain pada komponen (e): ADX di bawah 20 menghasilkan skor <strong>0</strong>, bukan skor kecil. Dalam pasar tanpa tren, arah DI tidak membawa informasi — memberinya bobot apa pun hanya menambah derau.</p>
+<p>Total skor (rentang −14 hingga +14) dipetakan ke sinyal:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Total Skor</th>
+<th align="left">Sinyal</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">≥ +6</td>
+<td align="left"><strong>STRONG BUY</strong></td>
+</tr>
+<tr>
+<td align="left">+3 … +5</td>
+<td align="left"><strong>BUY</strong></td>
+</tr>
+<tr>
+<td align="left">−2 … +2</td>
+<td align="left"><strong>NEUTRAL / WAIT</strong></td>
+</tr>
+<tr>
+<td align="left">−5 … −3</td>
+<td align="left"><strong>SELL</strong></td>
+</tr>
+<tr>
+<td align="left">≤ −6</td>
+<td align="left"><strong>STRONG SELL</strong></td>
+</tr>
+</tbody></table>
+<h4>2g. Korelasi DXY ↔ XAUUSD</h4>
+<pre><code>DXY = 50,14348112
+      × EURUSD^(−0,576) × USDJPY^(+0,136) × GBPUSD^(−0,119)
+      × USDCAD^(+0,091) × USDSEK^(+0,042) × USDCHF^(+0,036)
+</code></pre>
+<p>Bila ada komponen yang tidak tersedia di broker (pada Trive: USDSEK), bobot sisanya dinormalisasi ulang. Level absolut indeks menjadi tidak sebanding dengan DXY resmi — <strong>tetapi koefisien korelasinya tetap sahih</strong>, karena korelasi dihitung dari <em>return harian</em> dan return kebal terhadap konstanta pengali. Properti ini dibuktikan secara eksplisit dalam test suite.</p>
+<pre><code>return[i] = (harga[i] − harga[i−1]) / harga[i−1]
+r         = Pearson(return_emas, return_dxy) untuk jendela 20D, 50D, 100D
+β         = kovarian(return_dxy, return_emas) / varians(return_dxy)
+</code></pre>
+<p>Klasifikasi: <code>≤−0,70</code> negatif kuat · <code>≤−0,40</code> moderat · <code>≤−0,20</code> lemah · <code>−0,19…+0,19</code> tidak ada korelasi (<em>regime shift</em>) · <code>≥+0,20</code> anomali.</p>
+<hr>
+<h3>Fase 3 — Injeksi &amp; Grounding AI</h3>
+<p>Inilah titik di mana angka bertemu bahasa. Seluruh hasil Fase 2 di-serialisasi menjadi JSON dan <strong>disuntikkan utuh ke dalam prompt</strong> sebagai sumber kebenaran:</p>
+<pre><code># HASIL PERHITUNGAN MESIN (JANGAN DIUBAH)
+### H4
+DATA TERHITUNG (JSON, sumber kebenaran):
+{
+  &quot;lastPrice&quot;: 4140.43,
+  &quot;movingAverages&quot;: { &quot;ma50&quot;: ..., &quot;ma200&quot;: 4288.68, &quot;stack&quot;: &quot;BEARISH_STACK&quot; },
+  &quot;rsi&quot;: { &quot;period&quot;: 8, &quot;value&quot;: 42.4, &quot;zone&quot;: &quot;NETRAL&quot; },
+  &quot;adx&quot;: { &quot;value&quot;: 19, &quot;regime&quot;: &quot;TIDAK ADA TREN&quot; },
+  &quot;fibonacci&quot;: { ... }, &quot;orderBlocks&quot;: { ... },
+  &quot;scores&quot;: { ... }, &quot;totalScore&quot;: -8, &quot;signal&quot;: &quot;STRONG SELL&quot;
+}
+</code></pre>
+<p>Instruksi sistem yang menyertainya bersifat mengikat:</p>
+<blockquote>
+<p>Seluruh nilai indikator pada prompt <strong>SUDAH DIHITUNG</strong> oleh mesin kuantitatif dari harga broker asli. Angka-angka itu final — JANGAN mengubah, membulatkan ulang, atau mengarang nilai lain.</p>
+<p>Skor dan label sinyal juga sudah dihitung sistem. Tugasmu <strong>MENJELASKAN</strong> kenapa skor itu masuk akal, bukan menghitung ulang.</p>
+<p>Bila sebuah nilai bertanda <code>null</code> / N/A, tulis &quot;N/A — data tidak cukup&quot; dan jelaskan dampaknya ke keyakinan sinyal. <strong>Jangan menebak.</strong></p>
+</blockquote>
+<p><strong>Mengapa larangan ini mutlak.</strong> Sebuah model bahasa yang diminta &quot;baca grafik ini&quot; akan menghasilkan angka yang plausibel secara statistik namun tidak berhubungan dengan pasar sesungguhnya — dan karena terlihat wajar, kesalahannya nyaris mustahil terdeteksi oleh pembaca. Dengan menyuplai angka final, satu-satunya hal yang bisa keliru adalah <em>interpretasinya</em>, dan interpretasi selalu bisa diperdebatkan pembaca. Angka palsu tidak bisa.</p>
+<p><strong>Grounding web</strong> dipakai hanya pada pilar News dan DXY, dan hanya untuk konteks makro yang memang berada di luar jangkauan broker: level DXY resmi, yield obligasi, ekspektasi Fed, dan tajuk berita. Setiap klaim dari web wajib menyebut sumbernya.</p>
+<hr>
+<h3>Fase 4 — Konfluensi Tiga Pilar</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Pilar</th>
+<th align="left">Masukan</th>
+<th align="left">Keluaran</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">📰 <strong>News</strong></td>
+<td align="left">Kalender Forex Factory + grounding web</td>
+<td align="left">Verdict <em>good/bad for USD</em> per rilis → arah emas</td>
+</tr>
+<tr>
+<td align="left">📊 <strong>Technical</strong></td>
+<td align="left">JSON deterministik M15 / H1 / H4</td>
+<td align="left">Sinyal + rencana entry, SL, TP per timeframe</td>
+</tr>
+<tr>
+<td align="left">💵 <strong>DXY</strong></td>
+<td align="left">Koefisien korelasi terhitung + grounding web</td>
+<td align="left">Bias dolar + keandalan transmisinya ke emas</td>
+</tr>
+</tbody></table>
+<p>Ketiganya dijalankan paralel, lalu digabung oleh prompt konfluensi dengan aturan keputusan yang eksplisit:</p>
+<ul>
+<li><strong>Ketiga pilar searah</strong> → keyakinan TINGGI, ukuran posisi normal (risiko 1–2%)</li>
+<li><strong>Dua searah, satu berlawanan</strong> → keyakinan SEDANG, kurangi ukuran posisi separuh</li>
+<li><strong>Terpecah tiga arah</strong> → <strong>NO TRADE</strong>, tunggu konfirmasi</li>
+<li><strong>Korelasi DXY terputus</strong> → abaikan bobot DXY, putuskan dari News + Technical saja, dan nyatakan bahwa ini dilakukan</li>
+<li><strong>Data teknikal sintetis</strong> → turunkan keyakinan akhir ke RENDAH apa pun hasilnya</li>
+</ul>
+<p>Hierarki timeframe juga ditegaskan: <strong>H4 menentukan arah, H1 menentukan struktur, M15 menentukan timing.</strong></p>
+<blockquote>
+<p><strong>Contoh nyata — 5 Oktober 2026, 11:30 WIB.</strong> Korelasi 20D terukur −0,255 (negatif lemah), jauh di bawah 100D yang −0,578. Karena 20D berada di bawah ambang moderat, sistem secara otomatis menyatakan <strong>&quot;TRANSMISI DXY→EMAS SEDANG TIDAK ANDAL&quot;</strong> dan model menurunkan bobot pilar tersebut dalam keputusan akhirnya. Ini bukan kegagalan sistem — ini rezim <em>decoupling</em> yang memang dirancang untuk dideteksi.</p>
+</blockquote>
+<hr>
+<h3>Fase 5 — Pengiriman Output</h3>
+<h4>Penjadwal Otomatis</h4>
+<table>
+<thead>
+<tr>
+<th align="left">Parameter</th>
+<th align="left">Nilai</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Hari</td>
+<td align="left">Senin – Jumat (pasar forex tutup akhir pekan)</td>
+</tr>
+<tr>
+<td align="left">Jam</td>
+<td align="left">07:00 – 23:00 WIB, setiap jam</td>
+</tr>
+<tr>
+<td align="left">Volume</td>
+<td align="left">17 laporan per hari kerja</td>
+</tr>
+<tr>
+<td align="left">Konfluensi penuh</td>
+<td align="left">07:00 dan 19:00</td>
+</tr>
+<tr>
+<td align="left">Jam lainnya</td>
+<td align="left">Teknikal M15/H1/H4</td>
+</tr>
+<tr>
+<td align="left">Jendela pemicu</td>
+<td align="left">Menit 0–4 setiap jam</td>
+</tr>
+</tbody></table>
+<p>Pembagian hibrida ini disengaja: kalender ekonomi dan korelasi DXY tidak berubah tiap jam, sementara struktur teknikal berubah. Hasilnya ±440 panggilan AI per bulan, bukan ±1.500 bila ketiga pilar dijalankan setiap jam.</p>
+<p>Penjadwal berjalan <strong>in-process</strong> karena layanan dideploy dengan <code>--min-instances 1 --no-cpu-throttling</code>, sehingga selalu ada tepat satu instance hidup. Kunci slot per jam disimpan di Firestore agar restart container tidak memicu kiriman ganda, dan jendela menit 0–4 memastikan deploy yang jatuh tepat di menit 0 tidak membuat satu jam terlewat.</p>
+<h4>Format Pesan</h4>
+<p>Pesan dikirim dalam dua bagian dengan alasan teknis yang jelas:</p>
+<ol>
+<li><strong>Kartu ringkas</strong> — HTML Telegram, berisi murni angka hasil mesin. Aman di-render karena seluruh isinya berada dalam kendali kode.</li>
+<li><strong>Narasi AI</strong> — dikirim sebagai teks polos (<code>parse_mode</code> dimatikan) dan dipecah per ±3.800 karakter. Model menulis Markdown dengan tabel dan <code>**bold**</code>, yang akan ditolak parser HTML Telegram; memaksanya sebagai HTML justru membuat pesan gagal terkirim.</li>
+</ol>
+<p>Setiap pengiriman diperiksa nilai kembaliannya — Telegram melaporkan penolakan lewat <code>{success: false}</code>, bukan dengan melempar error. Tanpa pemeriksaan ini, penjadwal akan mengaku sukses meski tidak ada pesan yang sampai.</p>
+<h4>Antarmuka Lain</h4>
+<pre><code>GET  /api/gold/technical      Analisa teknikal (?narrative=false untuk angka saja)
+GET  /api/gold/news           Pilar fundamental
+GET  /api/gold/dxy            Pilar korelasi dolar
+GET  /api/gold/correlation    Koefisien mentah, tanpa AI — cepat &amp; gratis
+GET  /api/gold/confluence     Keputusan gabungan tiga pilar
+GET  /api/gold/scheduler      Status penjadwal
+POST /api/gold/scheduler/run  Kirim laporan sekarang (uji manual)
+</code></pre>
+<p>Telegram <code>@TimmySignalsBot</code>: <code>/technical</code> · <code>/fundamental</code> · <code>/dxy</code> · <code>/analisa</code></p>
+<hr>
+<h2>3. 📊 Tabel Transparansi: &quot;Dari Mana Asal Angka Ini?&quot;</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Nilai di Laporan</th>
+<th align="left">Dihasilkan Oleh</th>
+<th align="left">Rumus / Sumber Mentah</th>
+<th align="left">Mengapa Dihitung Begini</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Harga live</strong></td>
+<td align="left"><code>mt5_bridge.py</code> → <code>symbol_info_tick()</code></td>
+<td align="left">Tick bid/ask broker, dengan 6× percobaan berjeda 0,25 dtk</td>
+<td align="left">Setelah <code>symbol_select()</code>, MT5 butuh waktu berlangganan; pembacaan pertama lazimnya nol</td>
+</tr>
+<tr>
+<td align="left"><strong>Harga penutupan</strong></td>
+<td align="left"><code>mt5BridgeService.getCandles()</code></td>
+<td align="left"><code>copy_rates_from_pos()</code>, 400 bar</td>
+<td align="left">Bar tertutup lebih stabil daripada tick untuk indikator</td>
+</tr>
+<tr>
+<td align="left"><strong>MA 50/100/200</strong></td>
+<td align="left"><code>technicalIndicators.movingAverage()</code></td>
+<td align="left">EMA: <code>k=2/(n+1)</code>, seed = SMA periode pertama</td>
+<td align="left">Seed SMA menghilangkan bias nilai awal yang mencemari EMA naif</td>
+</tr>
+<tr>
+<td align="left"><strong>Susunan &amp; slope MA</strong></td>
+<td align="left"><code>analyzeTimeframe()</code></td>
+<td align="left">Urutan nilai MA + selisih vs 5 bar lalu, ambang ±0,05%</td>
+<td align="left">Ambang mencegah MA datar terbaca sebagai tren</td>
+</tr>
+<tr>
+<td align="left"><strong>RSI (8)</strong></td>
+<td align="left"><code>technicalIndicators.rsi()</code></td>
+<td align="left">Smoothing Wilder, bukan SMA</td>
+<td align="left">Sesuai definisi asli Wilder 1978; <strong>diuji terhadap deret referensi buku aslinya</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>Divergensi RSI</strong></td>
+<td align="left"><code>detectRsiDivergence()</code></td>
+<td align="left">Bandingkan 2 swing terakhir: harga vs nilai RSI di indeks yang sama</td>
+<td align="left">Divergensi hanya bermakna pada titik swing, bukan sembarang bar</td>
+</tr>
+<tr>
+<td align="left"><strong>ADX &amp; ±DI</strong></td>
+<td align="left"><code>technicalIndicators.adx()</code></td>
+<td align="left">TR/±DM → smoothing Wilder → DX → rata-rata Wilder</td>
+<td align="left">Metode Wilder standar; ADX butuh 2× periode untuk matang</td>
+</tr>
+<tr>
+<td align="left"><strong>ATR</strong></td>
+<td align="left"><code>technicalIndicators.atr()</code></td>
+<td align="left">True Range dengan smoothing Wilder, 14 periode</td>
+<td align="left">Memperhitungkan gap antar bar, tidak sekadar <code>high−low</code></td>
+</tr>
+<tr>
+<td align="left"><strong>Stop Loss</strong></td>
+<td align="left"><code>analyzeTimeframe()</code> → <code>plan</code></td>
+<td align="left">Paling konservatif antara struktur (OB/swing) dan <code>entry ∓ 1,5×ATR</code></td>
+<td align="left">Stop rapat tersapu derau; stop di luar struktur kehilangan makna</td>
+</tr>
+<tr>
+<td align="left"><strong>TP1 / TP2 / TP3</strong></td>
+<td align="left"><code>analyzeTimeframe()</code> → <code>plan</code></td>
+<td align="left"><code>entry ± (1R, 2R, 3R)</code> dengan <code>R = |entry − SL|</code></td>
+<td align="left">R:R eksplisit memungkinkan evaluasi ekspektansi, bukan sekadar target harga</td>
+</tr>
+<tr>
+<td align="left"><strong>Swing High/Low</strong></td>
+<td align="left"><code>findSwings()</code></td>
+<td align="left">Fractal simetris, lookback 4 (M15) / 5 (lainnya)</td>
+<td align="left">M15 lebih rapat karena rasio derai terhadap sinyal lebih tinggi</td>
+</tr>
+<tr>
+<td align="left"><strong>Level Fibonacci</strong></td>
+<td align="left"><code>fibonacciRetracement()</code></td>
+<td align="left">Leg swing terakhir; 0–1 + extension 1,272 &amp; 1,618</td>
+<td align="left">Arah leg ditentukan swing mana yang terbentuk belakangan</td>
+</tr>
+<tr>
+<td align="left"><strong>Golden pocket</strong></td>
+<td align="left"><code>fibonacciRetracement()</code></td>
+<td align="left">Rentang 0,618 – 0,705</td>
+<td align="left">Zona retracement dengan probabilitas pembalikan historis tertinggi</td>
+</tr>
+<tr>
+<td align="left"><strong>Order Block</strong></td>
+<td align="left"><code>detectOrderBlocks()</code></td>
+<td align="left">Candle berlawanan terakhir sebelum displacement &gt; <strong>1,2 × ATR</strong></td>
+<td align="left">Ambang berbasis ATR membuatnya adaptif terhadap volatilitas, bukan nilai pip tetap</td>
+</tr>
+<tr>
+<td align="left"><strong>Fair Value Gap</strong></td>
+<td align="left"><code>detectOrderBlocks()</code></td>
+<td align="left"><code>high[i−1] &lt; low[i+1]</code> (bullish)</td>
+<td align="left">Imbalance tiga candle, definisi standar SMC</td>
+</tr>
+<tr>
+<td align="left"><strong>Pola candlestick</strong></td>
+<td align="left"><code>detectCandlestickPatterns()</code></td>
+<td align="left">Rasio badan &amp; sumbu terhadap <strong>range</strong>, bukan terhadap badan</td>
+<td align="left">Pin bar klasik berbadan sangat kecil — pembanding berbasis badan tidak akan pernah terpenuhi</td>
+</tr>
+<tr>
+<td align="left"><strong>Skor per komponen</strong></td>
+<td align="left"><code>analyzeTimeframe()</code> → <code>scores</code></td>
+<td align="left">Tujuh komponen, masing-masing −2 … +2</td>
+<td align="left">Bobot setara mencegah satu indikator mendominasi keputusan</td>
+</tr>
+<tr>
+<td align="left"><strong>Total skor &amp; sinyal</strong></td>
+<td align="left"><code>scoreToSignal()</code></td>
+<td align="left">Jumlah 7 komponen → ambang tetap</td>
+<td align="left">Ambang tetap membuat sinyal dapat direproduksi dan diaudit</td>
+</tr>
+<tr>
+<td align="left"><strong>Korelasi 20D/50D/100D</strong></td>
+<td align="left"><code>computeDxyGoldCorrelation()</code></td>
+<td align="left">Pearson atas <strong>return harian</strong> D1, tanggal disejajarkan</td>
+<td align="left">Korelasi level harga menghasilkan korelasi semu; return adalah praktik standar</td>
+</tr>
+<tr>
+<td align="left"><strong>Beta sensitivitas</strong></td>
+<td align="left"><code>computeDxyGoldCorrelation()</code></td>
+<td align="left"><code>kovarian(ΔDXY, ΔGold) / varians(ΔDXY)</code></td>
+<td align="left">Slope regresi: berapa % emas bergerak per 1% gerakan dolar</td>
+</tr>
+<tr>
+<td align="left"><strong>Nilai DXY</strong></td>
+<td align="left"><code>buildSyntheticDxyDaily()</code></td>
+<td align="left">Rumus bobot ICE atas 5–6 pair broker</td>
+<td align="left">Sumber feed sama dengan emas → jam sesi dan hari libur otomatis sejajar</td>
+</tr>
+<tr>
+<td align="left"><strong>Kalender ekonomi</strong></td>
+<td align="left"><code>economicNewsService.getTodayNews()</code></td>
+<td align="left">Feed JSON Forex Factory, disaring zona Asia/Jakarta</td>
+<td align="left">Sumber resmi industri, mencakup <code>actual</code> setelah rilis</td>
+</tr>
+<tr>
+<td align="left"><strong>Status Volatility Shield</strong></td>
+<td align="left"><code>getVolatilityShieldStatus()</code></td>
+<td align="left">Jendela ±15 menit sekitar rilis high-impact</td>
+<td align="left">Spread melebar ekstrem saat rilis; eksekusi perlu dibekukan</td>
+</tr>
+<tr>
+<td align="left"><strong>Level DXY, yield, Fed</strong></td>
+<td align="left">Gemini + Google Search</td>
+<td align="left">Web, wajib menyertakan sumber</td>
+<td align="left">Di luar jangkauan feed broker</td>
+</tr>
+<tr>
+<td align="left"><strong>Narasi &amp; skenario</strong></td>
+<td align="left">Gemini 3.1 Pro</td>
+<td align="left">Menalar atas JSON di atas</td>
+<td align="left">Satu-satunya keluaran yang bersifat interpretatif</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>4. 🔄 Sebelum vs Sesudah Pembaruan</h2>
+<h3>Sebelum</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Aspek</th>
+<th align="left">Kondisi</th>
+<th align="left">Risiko Nyata</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Sumber angka teknikal</strong></td>
+<td align="left">Tidak ada mesin indikator; analisa bergantung pembacaan model atas gambar chart</td>
+<td align="left">Halusinasi angka yang terlihat wajar namun tidak berhubungan dengan pasar</td>
+</tr>
+<tr>
+<td align="left"><strong>Kejujuran data</strong></td>
+<td align="left"><code>generate_candlestick_chart.py</code> diam-diam jatuh ke data sintetis saat MT5 mati, tanpa penanda apa pun</td>
+<td align="left">Caption <code>/chart</code> menyatakan <em>&quot;RoboForex-Pro Real Live Ticks&quot;</em> padahal angkanya gelombang sinus</td>
+</tr>
+<tr>
+<td align="left"><strong>Timeframe</strong></td>
+<td align="left">Bridge tidak punya pemetaan H4</td>
+<td align="left">Permintaan H4 diam-diam dilayani sebagai M15 — analisa timeframe yang salah</td>
+</tr>
+<tr>
+<td align="left"><strong>Kedalaman data</strong></td>
+<td align="left">45 bar per permintaan</td>
+<td align="left">Tidak cukup untuk MA 200; indikator jangka panjang mustahil</td>
+</tr>
+<tr>
+<td align="left"><strong>Kredensial</strong></td>
+<td align="left">Login, password, dan server ter-hardcode di 80+ titik termasuk berkas tes</td>
+<td align="left">Ganti akun berarti menyunting kode; password riil tersebar di repositori</td>
+</tr>
+<tr>
+<td align="left"><strong>Nama simbol</strong></td>
+<td align="left"><code>XAUUSD</code> dikunci di banyak berkas</td>
+<td align="left">Broker bersufiks (<code>XAUUSD.GK</code>) menghasilkan tick kosong tanpa penjelasan</td>
+</tr>
+<tr>
+<td align="left"><strong>Grounding web</strong></td>
+<td align="left">Memakai format tool <code>googleSearchRetrieval</code></td>
+<td align="left">Ditolak model baru dengan HTTP 400 — pilar News dan DXY menghasilkan nol karakter</td>
+</tr>
+<tr>
+<td align="left"><strong>Korelasi DXY</strong></td>
+<td align="left">Tidak ada</td>
+<td align="left">Pilar dolar sepenuhnya bersifat naratif tanpa dasar kuantitatif</td>
+</tr>
+<tr>
+<td align="left"><strong>Pelaporan</strong></td>
+<td align="left">Manual atas permintaan</td>
+<td align="left">Tidak ada pemantauan berkelanjutan</td>
+</tr>
+<tr>
+<td align="left"><strong>Verifikasi</strong></td>
+<td align="left">Tidak ada tes untuk logika analisa</td>
+<td align="left">Kesalahan rumus hanya ketahuan dari hasil yang janggal</td>
+</tr>
+</tbody></table>
+<h3>Sesudah</h3>
+<table>
+<thead>
+<tr>
+<th align="left">Aspek</th>
+<th align="left">Kondisi</th>
+<th align="left">Manfaat Terukur</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Sumber angka teknikal</strong></td>
+<td align="left">Mesin deterministik 900 baris, tanpa I/O</td>
+<td align="left">Kategori kesalahan &quot;AI mengarang harga&quot; <strong>dihilangkan secara struktural</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>Kejujuran data</strong></td>
+<td align="left">Field <code>source</code> mengalir dari Python hingga caption Telegram</td>
+<td align="left">Saat MT5 mati, laporan berkata 🚨 <strong>DATA SIMULASI</strong> — bukan mengaku tick asli</td>
+</tr>
+<tr>
+<td align="left"><strong>Timeframe</strong></td>
+<td align="left">Pemetaan penuh M1–W1</td>
+<td align="left">H4 benar-benar H4</td>
+</tr>
+<tr>
+<td align="left"><strong>Kedalaman data</strong></td>
+<td align="left">400 bar per timeframe</td>
+<td align="left">MA 200 matang, dengan 200 bar riwayat tambahan</td>
+</tr>
+<tr>
+<td align="left"><strong>Kredensial</strong></td>
+<td align="left">Env-only, saklar <code>IS_ROBOFOREX</code></td>
+<td align="left"><strong>Nol password di seluruh repositori</strong>; ganti akun cukup ubah env</td>
+</tr>
+<tr>
+<td align="left"><strong>Nama simbol</strong></td>
+<td align="left">Satu env <code>GOLD_SYMBOL</code>, sufiks terdeteksi otomatis</td>
+<td align="left">Pindah broker tidak menyentuh kode</td>
+</tr>
+<tr>
+<td align="left"><strong>Grounding web</strong></td>
+<td align="left">Satu helper bersama dengan fallback lintas generasi model</td>
+<td align="left">Pilar News 6.299 karakter, DXY 9.019 karakter — keduanya hidup</td>
+</tr>
+<tr>
+<td align="left"><strong>Korelasi DXY</strong></td>
+<td align="left">Pearson atas return harian dari 5 pair broker</td>
+<td align="left">145 hari data, koefisien 20D/50D/100D + beta sensitivitas</td>
+</tr>
+<tr>
+<td align="left"><strong>Pelaporan</strong></td>
+<td align="left">Otomatis 17×/hari kerja, dedup via Firestore</td>
+<td align="left">Pemantauan berkelanjutan tanpa intervensi</td>
+</tr>
+<tr>
+<td align="left"><strong>Verifikasi</strong></td>
+<td align="left"><strong>122 assertion deterministik</strong></td>
+<td align="left">RSI diuji terhadap referensi Wilder 1978; invariansi korelasi dibuktikan matematis</td>
+</tr>
+</tbody></table>
+<h3>Perbaikan yang Ditemukan Justru Oleh Pengujian</h3>
+<p>Tiga cacat berikut tidak dicari — semuanya tersingkap karena ada tes yang memaksa perilakunya dibuktikan:</p>
+<ol>
+<li><strong>Deteksi Hammer tidak akan pernah berhasil.</strong> Sumbu dibandingkan terhadap <em>badan</em> candle, padahal pin bar klasik justru berbadan sangat kecil. Kini dibandingkan terhadap <em>range</em>.</li>
+<li><strong>Fibonacci mengembalikan kosong pada tren kuat.</strong> Saat titik ekstrem berada di tepi jendela data, ia tidak membentuk fractal. Kini ada jalur cadangan ke high/low tertinggi.</li>
+<li><strong>Penjadwal mengaku sukses meski Telegram menolak.</strong> Nilai kembalian pengiriman tidak diperiksa. Kini setiap kiriman diverifikasi.</li>
+</ol>
+<h3>Jalur Degradasi yang Terdefinisi</h3>
+<p>Sistem tidak pernah berpura-pura memiliki data yang tidak dimilikinya:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Kondisi</th>
+<th align="left">Perilaku</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">MT5 mati</td>
+<td align="left"><code>SYNTHETIC_FALLBACK</code> + peringatan mencolok + keyakinan diturunkan ke RENDAH</td>
+</tr>
+<tr>
+<td align="left">Simbol emas salah</td>
+<td align="left"><code>goldSymbolWarning</code> menyebut nama env yang harus diperbaiki</td>
+</tr>
+<tr>
+<td align="left">Tidak ada tick (pasar tutup)</td>
+<td align="left">Memakai penutupan bar M1, ditandai <code>LAST_M1_CLOSE</code></td>
+</tr>
+<tr>
+<td align="left">Komponen DXY tidak lengkap</td>
+<td align="left">Bobot dinormalisasi ulang; catatan menjelaskan level absolut tidak sebanding</td>
+</tr>
+<tr>
+<td align="left">Korelasi tidak tersedia</td>
+<td align="left">Prompt memaksa model melabeli angkanya &quot;ESTIMASI, bukan perhitungan&quot;</td>
+</tr>
+<tr>
+<td align="left">Data &lt; 30 bar</td>
+<td align="left">Timeframe ditolak dengan pesan jelas, bukan menghasilkan angka setengah matang</td>
+</tr>
+<tr>
+<td align="left">Narasi AI gagal</td>
+<td align="left">Kartu angka tetap dikirim — <strong>angka dihitung mesin, tidak bergantung AI</strong></td>
+</tr>
+</tbody></table>
+<p>Baris terakhir itu adalah konsekuensi paling penting dari seluruh arsitektur ini: <strong>bila lapisan AI mati total, nilai teknikal Anda tetap utuh dan akurat.</strong></p>
+<hr>
+<h2>Lampiran — Peta Berkas</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Berkas</th>
+<th align="right">Baris</th>
+<th align="left">Peran</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>src/utils/technicalIndicators.js</code></td>
+<td align="right">900</td>
+<td align="left">Mesin matematika murni — seluruh indikator &amp; skoring</td>
+</tr>
+<tr>
+<td align="left"><code>src/services/goldAnalysisService.js</code></td>
+<td align="right">714</td>
+<td align="left">Orkestrasi, korelasi DXY, formatter</td>
+</tr>
+<tr>
+<td align="left"><code>src/services/goldAnalysisPrompts.js</code></td>
+<td align="right">493</td>
+<td align="left">Empat prompt: News, Technical, DXY, Confluence</td>
+</tr>
+<tr>
+<td align="left"><code>src/services/goldReportScheduler.js</code></td>
+<td align="right">402</td>
+<td align="left">Penjadwal per jam + dedup Firestore</td>
+</tr>
+<tr>
+<td align="left"><code>src/config/mt5Account.js</code></td>
+<td align="right">133</td>
+<td align="left">Sumber kebenaran tunggal identitas akun &amp; simbol</td>
+</tr>
+<tr>
+<td align="left"><code>scripts/mt5_bridge.py</code></td>
+<td align="right">240</td>
+<td align="left">Telemetri akun &amp; tick dari MT5</td>
+</tr>
+<tr>
+<td align="left"><code>scripts/generate_candlestick_chart.py</code></td>
+<td align="right">346</td>
+<td align="left">OHLC + render chart HD</td>
+</tr>
+<tr>
+<td align="left"><code>scripts/mt5_fastapi_bridge.py</code></td>
+<td align="right">84</td>
+<td align="left">Endpoint HTTP di VM</td>
+</tr>
+<tr>
+<td align="left"><code>tests/test_gold_analysis.js</code></td>
+<td align="right">542</td>
+<td align="left">122 assertion deterministik</td>
+</tr>
+</tbody></table>
+<hr>
+<p><em>Dokumen ini menjelaskan sistem sebagaimana benar-benar berjalan di produksi pada tanggal penerbitan. Seluruh rumus, ambang, dan konstanta yang dikutip diverifikasi langsung dari kode sumber.</em></p>
+<p><em>Analisa teknikal &amp; fundamental, bukan nasihat keuangan. Risiko ditanggung masing-masing.</em></p>
+
+
+</body>
+</html>

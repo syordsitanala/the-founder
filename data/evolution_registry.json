@@ -1,0 +1,1324 @@
+{
+  "schemaVersion": "1.0",
+  "strategies": {
+    "strat_regime_adaptive_2026@1.0.0": {
+      "strategyKey": "strat_regime_adaptive_2026@1.0.0",
+      "id": "strat_regime_adaptive_2026",
+      "version": "1.0.0",
+      "parentVersionId": null,
+      "createdBy": "HUMAN_BASELINE",
+      "role": "SHADOW_MIRROR",
+      "isBaselineMirror": true,
+      "stagingFilePath": "C:\\PROJECTS\\JOSH\\google cloud run\\terunaconnectbot\\src\\strategies\\baseline\\regimeAdaptive2026.strategy.js",
+      "sha256": "801dd1e78b79eb53d0c184cef361af6ba91359545832ea44546004716d1ea68d",
+      "sourceBytes": 61471,
+      "hypothesis": "Read-only Shadow Mirror of locked live baseline to measure live-vs-shadow execution & spread parity.",
+      "changedDimensions": [],
+      "mutationSummary": "CONTROL_BASELINE_SHADOW_MIRROR",
+      "state": "SHADOW",
+      "opaqueStatusForLlm": "PROMOTED_TO_SHADOW",
+      "llmFeedbackSummary": "Promoted to Shadow Mode (virtual paper ledger).",
+      "screeningSummary": null,
+      "_sealedAdminOnly": null,
+      "createdAtUtc": "2026-12-02T04:01:21.264Z",
+      "updatedAtUtc": "2026-12-02T04:01:21.265Z",
+      "stateHistory": [
+        {
+          "state": "STAGED",
+          "atUtc": "2026-12-02T04:01:21.264Z",
+          "note": "Registered Baseline Shadow Mirror (read-only control)"
+        },
+        {
+          "state": "SHADOW",
+          "atUtc": "2026-12-02T04:01:21.265Z",
+          "note": "Activated read-only Baseline Shadow Mirror in Slot 1 of 3"
+        }
+      ],
+      "parentStrategyId": null,
+      "parentSha256": null,
+      "generation": 0,
+      "lineagePath": [
+        "strat_regime_adaptive_2026@1.0.0"
+      ]
+    },
+    "strat_mock_selectivity_mx5lmj5h_1@1.1.1": {
+      "strategyKey": "strat_mock_selectivity_mx5lmj5h_1@1.1.1",
+      "id": "strat_mock_selectivity_mx5lmj5h_1",
+      "version": "1.1.1",
+      "parentVersionId": "strat_regime_adaptive_2026@1.0.0",
+      "createdBy": "LLM_MOCK",
+      "role": "CHALLENGER",
+      "isBaselineMirror": false,
+      "stagingFilePath": "C:\\PROJECTS\\JOSH\\google cloud run\\terunaconnectbot\\src\\strategies\\staging\\strat_mock_selectivity_mx5lmj5h_1_v1.1.1.strategy.js",
+      "sha256": "28b8a88d342c27b265b68720cad8ea5b8f59d4cdaef9375fbe8c11d24e36cb12",
+      "sourceBytes": 61275,
+      "hypothesis": "Increase per-pair baseScorePenalty on high-spread JPY crosses and NZDUSD to filter marginal SL bleeds.",
+      "changedDimensions": [
+        "baseScorePenalty",
+        "slAtrMultiplier"
+      ],
+      "mutationSummary": "Raised NZDUSD/GBPJPY/EURJPY baseScorePenalty by +2 and widened EURJPY slAtrMultiplier from 1.8 to 2.2.",
+      "state": "REJECTED",
+      "opaqueStatusForLlm": "REJECTED",
+      "llmFeedbackSummary": "STAGE_1_SCREENING (stride=2) rejected: SECURITY_AND_RISK_INTEGRITY: Integrity breach (valid=true, astPassed=true, sandboxErrors=0, riskViolations=5) | WFA_FOLD_CONSISTENCY: Only 0/4 (0%) OOS folds profitable (requires >= 75%) | RISK_ADJUSTED_OUTPERFORMANCE: Did not outperform baseline on risk-adjusted metrics (PF 0.61 vs req >= 1.15, Sharpe -2.7 vs -2.11, Sortino -3.57 vs -2.96, score delta -0.592) | DRAWDOWN_DISCIPLINE: OOS Max Drawdown exceeds dual hybrid ceiling (chained=35.56%, worstFold=10.34% vs maxAllowedDDPct=4.5%, baseline=34.42%, Tier B cap=4.5%) | STRESS_2X_FRICTION_SURVIVAL: Failed 2.0x spread/slippage stress (NetR -52.27R, PF 0.44, ksFolds=4) | PERTURBATION_STABILITY: Unstable under minor perturbation (0/3 = 0%) | ABS_OOS_NET_R_POSITIVE: Combined OOS Net R -55.74R (requires > 0) | ABS_OOS_PROFIT_FACTOR: Combined OOS PF 0.61 (requires >= 1.15) | ABS_STRESS_2X_SURVIVAL: STRESS_2X survived=false, netR=-52.27R, PF=0.44, ksFolds=4 | ABS_PERTURBATION_2_OF_3: Perturbation clean positive=0/3 (requires >= 2 with 0 kill-switch folds) | ABS_DUAL_DRAWDOWN_CAP: chainedDD=35.56%, worstFoldDD=10.34% (requires both <= 4.5%)",
+      "screeningSummary": {
+        "passedGates": 1,
+        "totalGates": 7,
+        "verdict": "REJECTED_STAGE2_ABSOLUTE_FLOOR",
+        "oosTrades": 274,
+        "oosNetR": -55.74,
+        "oosProfitFactor": 0.61,
+        "oosSharpeRatio": -2.7,
+        "chainedMaxDrawdownPct": 35.56,
+        "worstFoldMaxDrawdownPct": 10.34,
+        "profitableFolds": "0/4",
+        "stress2xSurvived": false,
+        "perturbationSurvivalPct": 0
+      },
+      "_sealedAdminOnly": null,
+      "createdAtUtc": "2026-12-02T04:01:21.319Z",
+      "updatedAtUtc": "2026-12-02T04:02:03.460Z",
+      "stateHistory": [
+        {
+          "state": "STAGED",
+          "atUtc": "2026-12-02T04:01:21.319Z",
+          "note": "Registered in isolated staging ledger"
+        },
+        {
+          "state": "SCREENING",
+          "atUtc": "2026-12-02T04:01:21.344Z",
+          "note": "Entering Stage 1 blinded screening (stride=2)"
+        },
+        {
+          "state": "REJECTED",
+          "atUtc": "2026-12-02T04:02:03.460Z",
+          "note": "Failed STAGE_1_SCREENING (1/7)"
+        }
+      ]
+    },
+    "strat_regime_adaptive_2026@1.1.0": {
+      "strategyKey": "strat_regime_adaptive_2026@1.1.0",
+      "id": "strat_regime_adaptive_2026",
+      "version": "1.1.0",
+      "parentVersionId": "strat_regime_adaptive_2026@1.0.0",
+      "createdBy": "LLM_DEEPSEEK",
+      "role": "CHALLENGER",
+      "isBaselineMirror": false,
+      "stagingFilePath": "C:\\PROJECTS\\JOSH\\google cloud run\\terunaconnectbot\\src\\strategies\\staging\\strat_regime_adaptive_2026_v1.1.0.strategy.js",
+      "sha256": "84e5441a621efeb97ed3a0fb8b2f2e03f01b144dd64c0ee4701c7d2461e9f663",
+      "sourceBytes": 61915,
+      "hypothesis": "The baseline bleeds because the entry rubric admits marginal signals across all pairs (348 OOS trades, 39% positive, PF 0.70, 0/4 folds profitable). Prior attempts to widen SLs or add per-pair penalties failed because they changed SL geometry without reducing trade count. A single, uniform +2.0 minScoreOffset raises the effective confluence threshold from 5 to 7 for every pair, cutting the marginal-signal tail (the SL bucket at 44.5% of trades, -164.9R) while preserving the high-conviction TP2/TP3 tail (avg +1.18R and +2.43R). This is a pure selectivity lever: it does not touch SL sizing, TP geometry, or the locked BE/ratchet interaction, so any improvement must come from trade-quality filtering rather than risk-geometry reshuffling.",
+      "changedDimensions": [
+        "minScoreOffset"
+      ],
+      "mutationSummary": "Raise the global minScoreOffset by +2.0 (effective baseMinScore 5 -> 7) uniformly across all symbols. No per-pair penalties, SL multipliers, TP multipliers, or filters are modified. This is a single-dimension selectivity mutation intended to eliminate the marginal-signal SL tail that dominates the loss distribution.",
+      "state": "REJECTED",
+      "opaqueStatusForLlm": "REJECTED",
+      "llmFeedbackSummary": "STAGE_1_SCREENING (stride=2) rejected: SECURITY_AND_RISK_INTEGRITY: Integrity breach (valid=true, astPassed=true, sandboxErrors=0, riskViolations=5) | WFA_FOLD_CONSISTENCY: Only 1/4 (25%) OOS folds profitable (requires >= 75%) | RISK_ADJUSTED_OUTPERFORMANCE: Did not outperform baseline on risk-adjusted metrics (PF 0.71 vs req >= 1.15, Sharpe -1.95 vs -2.11, Sortino -2.74 vs -2.96, score delta 1.934) | DRAWDOWN_DISCIPLINE: OOS Max Drawdown exceeds dual hybrid ceiling (chained=22.36%, worstFold=9.32% vs maxAllowedDDPct=4.5%, baseline=34.42%, Tier B cap=4.5%) | STRESS_2X_FRICTION_SURVIVAL: Failed 2.0x spread/slippage stress (NetR -58.69R, PF 0.53, ksFolds=4) | PERTURBATION_STABILITY: Unstable under minor perturbation (0/3 = 0%) | ABS_OOS_NET_R_POSITIVE: Combined OOS Net R -45.19R (requires > 0) | ABS_OOS_PROFIT_FACTOR: Combined OOS PF 0.71 (requires >= 1.15) | ABS_STRESS_2X_SURVIVAL: STRESS_2X survived=false, netR=-58.69R, PF=0.53, ksFolds=4 | ABS_PERTURBATION_2_OF_3: Perturbation clean positive=0/3 (requires >= 2 with 0 kill-switch folds) | ABS_DUAL_DRAWDOWN_CAP: chainedDD=22.36%, worstFoldDD=9.32% (requires both <= 4.5%)",
+      "screeningSummary": {
+        "passedGates": 1,
+        "totalGates": 7,
+        "verdict": "REJECTED_STAGE2_ABSOLUTE_FLOOR",
+        "oosTrades": 324,
+        "oosNetR": -45.19,
+        "oosProfitFactor": 0.71,
+        "oosSharpeRatio": -1.95,
+        "chainedMaxDrawdownPct": 22.36,
+        "worstFoldMaxDrawdownPct": 9.32,
+        "profitableFolds": "1/4",
+        "stress2xSurvived": false,
+        "perturbationSurvivalPct": 0
+      },
+      "_sealedAdminOnly": null,
+      "createdAtUtc": "2026-12-02T04:03:04.536Z",
+      "updatedAtUtc": "2026-12-02T04:04:04.437Z",
+      "stateHistory": [
+        {
+          "state": "STAGED",
+          "atUtc": "2026-12-02T04:03:04.536Z",
+          "note": "Registered in isolated staging ledger"
+        },
+        {
+          "state": "SCREENING",
+          "atUtc": "2026-12-02T04:03:04.554Z",
+          "note": "Entering Stage 1 blinded screening (stride=2)"
+        },
+        {
+          "state": "REJECTED",
+          "atUtc": "2026-12-02T04:04:04.437Z",
+          "note": "Failed STAGE_1_SCREENING (1/7)"
+        }
+      ]
+    },
+    "strat_regime_adaptive_2026_awqw_c1@1.1.0": {
+      "strategyKey": "strat_regime_adaptive_2026_awqw_c1@1.1.0",
+      "id": "strat_regime_adaptive_2026_awqw_c1",
+      "version": "1.1.0",
+      "parentVersionId": "strat_regime_adaptive_2026@1.0.0",
+      "createdBy": "LLM_DEEPSEEK",
+      "role": "CHALLENGER",
+      "isBaselineMirror": false,
+      "stagingFilePath": "C:\\PROJECTS\\JOSH\\google cloud run\\terunaconnectbot\\src\\strategies\\staging\\strat_regime_adaptive_2026_awqw_c1_v1.1.0.strategy.js",
+      "sha256": "502a9d485f8320272026e865bdcebb038658ae078d56eddbe128a2f0a6e25bb1",
+      "sourceBytes": 62860,
+      "hypothesis": "The baseline bleeds primarily in the CHOP 38-55 transition band (317 trades, -62.05R, PF 0.63) and the ADX 20-25 whipsaw dead-zone (108 trades, -28.39R, PF 0.55), while the CHOP<38 trending bucket is the only profitable regime (49 trades, +2.09R, PF 1.12). The current CHOP ceiling of 61.8 admits the entire transition band. Tightening the CHOP ceiling to 48.0 (and requiring either a trending CHOP base or a VOL_RATIO<0.85 compression base) plus filtering the ADX 20-25 dead-zone will prune the dominant loss cluster while preserving the profitable trending tail, without touching SL/TP geometry or the locked BE/ratchet interaction.",
+      "changedDimensions": [
+        "regimeGate"
+      ],
+      "mutationSummary": "Structural regimeGate patch: (1) tighten the CHOP ceiling from 61.8 to 48.0 inside evaluateConfluenceRules; (2) require either a trending CHOP base (value < 38.2) OR a compressed volatility base (VOL_RATIO < 0.85) to pass the CHOP gate; (3) add an ADX 20-25 whipsaw dead-zone filter for Forex instruments. No SL/TP multipliers, minScoreOffset, or pair penalties are modified.",
+      "state": "REJECTED",
+      "opaqueStatusForLlm": "REJECTED",
+      "llmFeedbackSummary": "STAGE_1_SCREENING (stride=2) rejected: SECURITY_AND_RISK_INTEGRITY: Integrity breach (valid=true, astPassed=true, sandboxErrors=0, riskViolations=1) | WFA_FOLD_CONSISTENCY: Only 1/4 (25%) OOS folds profitable (requires >= 75%) | RISK_ADJUSTED_OUTPERFORMANCE: Did not outperform baseline on risk-adjusted metrics (PF 0.71 vs req >= 1.15, Sharpe -1.52 vs -1.73, Sortino -2.17 vs -2.52, score delta 2.572) | DRAWDOWN_DISCIPLINE: OOS Max Drawdown exceeds dual hybrid ceiling (chained=15.11%, worstFold=7.73% vs maxAllowedDDPct=4.5%, baseline=31.21%, Tier B cap=4.5%) | STRESS_2X_FRICTION_SURVIVAL: Failed 2.0x spread/slippage stress (NetR -52.42R, PF 0.51, ksFolds=0) | PERTURBATION_STABILITY: Unstable under minor perturbation (0/3 = 0%) | ABS_OOS_NET_R_POSITIVE: Combined OOS Net R -28.24R (requires > 0) | ABS_OOS_PROFIT_FACTOR: Combined OOS PF 0.71 (requires >= 1.15) | ABS_STRESS_2X_SURVIVAL: STRESS_2X survived=false, netR=-52.42R, PF=0.51, ksFolds=0 | ABS_PERTURBATION_2_OF_3: Perturbation clean positive=0/3 (requires >= 2 with 0 kill-switch folds) | ABS_DUAL_DRAWDOWN_CAP: chainedDD=15.11%, worstFoldDD=7.73% (requires both <= 4.5%)",
+      "screeningSummary": {
+        "passedGates": 1,
+        "totalGates": 7,
+        "verdict": "REJECTED_STAGE2_ABSOLUTE_FLOOR",
+        "oosTrades": 188,
+        "oosNetR": -28.24,
+        "oosProfitFactor": 0.71,
+        "oosSharpeRatio": -1.52,
+        "chainedMaxDrawdownPct": 15.11,
+        "worstFoldMaxDrawdownPct": 7.73,
+        "profitableFolds": "1/4",
+        "stress2xSurvived": false,
+        "perturbationSurvivalPct": 0
+      },
+      "_sealedAdminOnly": null,
+      "createdAtUtc": "2026-12-02T05:44:17.482Z",
+      "updatedAtUtc": "2026-12-02T05:45:34.493Z",
+      "stateHistory": [
+        {
+          "state": "STAGED",
+          "atUtc": "2026-12-02T05:44:17.482Z",
+          "note": "Registered in isolated staging ledger"
+        },
+        {
+          "state": "SCREENING",
+          "atUtc": "2026-12-02T05:44:17.510Z",
+          "note": "Entering Stage 1 blinded screening (stride=2)"
+        },
+        {
+          "state": "REJECTED",
+          "atUtc": "2026-12-02T05:45:34.493Z",
+          "note": "Failed STAGE_1_SCREENING (1/7)"
+        }
+      ]
+    },
+    "strat_regime_adaptive_2026_cokp_c2@1.1.0": {
+      "strategyKey": "strat_regime_adaptive_2026_cokp_c2@1.1.0",
+      "id": "strat_regime_adaptive_2026_cokp_c2",
+      "version": "1.1.0",
+      "parentVersionId": "strat_regime_adaptive_2026@1.0.0",
+      "createdBy": "LLM_DEEPSEEK",
+      "role": "CHALLENGER",
+      "isBaselineMirror": false,
+      "stagingFilePath": "C:\\PROJECTS\\JOSH\\google cloud run\\terunaconnectbot\\src\\strategies\\staging\\strat_regime_adaptive_2026_cokp_c2_v1.1.0.strategy.js",
+      "sha256": "f1c4fd9fc542e71941cc263bcdc6c5307600fcc452ad022d76cf0ffc665526df",
+      "sourceBytes": 61918,
+      "hypothesis": "The baseline bleeds predominantly in the CHOP 38-55 transition band (317 trades, -62.05R, PF 0.63) and the ADX 20-25 whipsaw dead-zone (108 trades, -28.39R, PF 0.55), while the CHOP<38 trending bucket is the only profitable regime (49 trades, +2.09R, PF 1.12) and the ADX>=35 strong-trend bucket is the least-bad (81 trades, -4.2R, PF 0.88). The current CHOP ceiling of 61.8 admits the entire transition band, and the ADX gate only requires 21 (18 with sweep) which admits the 20-25 whipsaw dead-zone. Tightening the CHOP ceiling to 48.0 and raising the ADX trend requirement to 25 (22 with sweep) will prune the dominant loss clusters while preserving the profitable trending tail, without touching SL/TP geometry or the locked BE/ratchet interaction.",
+      "changedDimensions": [
+        "regimeGate"
+      ],
+      "mutationSummary": "Structural regimeGate patch: (1) tighten the CHOP ceiling from 61.8 to 48.0 inside evaluateConfluenceRules; (2) raise the Forex ADX trend requirement from minCurrAdx 21/18 to 25/22 and minAnchorAdx 22/20 to 25/22 to filter the ADX 20-25 whipsaw dead-zone. No SL/TP multipliers, minScoreOffset, or pair penalties are modified.",
+      "state": "REJECTED",
+      "opaqueStatusForLlm": "REJECTED",
+      "llmFeedbackSummary": "STAGE_1_SCREENING (stride=2) rejected: SECURITY_AND_RISK_INTEGRITY: Integrity breach (valid=true, astPassed=true, sandboxErrors=0, riskViolations=3) | WFA_FOLD_CONSISTENCY: Only 0/4 (0%) OOS folds profitable (requires >= 75%) | RISK_ADJUSTED_OUTPERFORMANCE: Did not outperform baseline on risk-adjusted metrics (PF 0.71 vs req >= 1.15, Sharpe -2.11 vs -1.73, Sortino -3.03 vs -2.52, score delta 0.578) | DRAWDOWN_DISCIPLINE: OOS Max Drawdown exceeds dual hybrid ceiling (chained=25.31%, worstFold=10.49% vs maxAllowedDDPct=4.5%, baseline=31.21%, Tier B cap=4.5%) | STRESS_2X_FRICTION_SURVIVAL: Failed 2.0x spread/slippage stress (NetR -68.97R, PF 0.61, ksFolds=2) | PERTURBATION_STABILITY: Unstable under minor perturbation (0/3 = 0%) | ABS_OOS_NET_R_POSITIVE: Combined OOS Net R -54.3R (requires > 0) | ABS_OOS_PROFIT_FACTOR: Combined OOS PF 0.71 (requires >= 1.15) | ABS_STRESS_2X_SURVIVAL: STRESS_2X survived=false, netR=-68.97R, PF=0.61, ksFolds=2 | ABS_PERTURBATION_2_OF_3: Perturbation clean positive=0/3 (requires >= 2 with 0 kill-switch folds) | ABS_DUAL_DRAWDOWN_CAP: chainedDD=25.31%, worstFoldDD=10.49% (requires both <= 4.5%)",
+      "screeningSummary": {
+        "passedGates": 1,
+        "totalGates": 7,
+        "verdict": "REJECTED_STAGE2_ABSOLUTE_FLOOR",
+        "oosTrades": 353,
+        "oosNetR": -54.3,
+        "oosProfitFactor": 0.71,
+        "oosSharpeRatio": -2.11,
+        "chainedMaxDrawdownPct": 25.31,
+        "worstFoldMaxDrawdownPct": 10.49,
+        "profitableFolds": "0/4",
+        "stress2xSurvived": false,
+        "perturbationSurvivalPct": 0
+      },
+      "_sealedAdminOnly": null,
+      "createdAtUtc": "2026-12-02T05:45:40.202Z",
+      "updatedAtUtc": "2026-12-02T05:46:55.649Z",
+      "stateHistory": [
+        {
+          "state": "STAGED",
+          "atUtc": "2026-12-02T05:45:40.202Z",
+          "note": "Registered in isolated staging ledger"
+        },
+        {
+          "state": "SCREENING",
+          "atUtc": "2026-12-02T05:45:40.229Z",
+          "note": "Entering Stage 1 blinded screening (stride=2)"
+        },
+        {
+          "state": "REJECTED",
+          "atUtc": "2026-12-02T05:46:55.649Z",
+          "note": "Failed STAGE_1_SCREENING (1/7)"
+        }
+      ]
+    },
+    "strat_regime_adaptive_2026_egph_c3@1.1.0": {
+      "strategyKey": "strat_regime_adaptive_2026_egph_c3@1.1.0",
+      "id": "strat_regime_adaptive_2026_egph_c3",
+      "version": "1.1.0",
+      "parentVersionId": "strat_regime_adaptive_2026@1.0.0",
+      "createdBy": "LLM_DEEPSEEK",
+      "role": "CHALLENGER",
+      "isBaselineMirror": false,
+      "stagingFilePath": "C:\\PROJECTS\\JOSH\\google cloud run\\terunaconnectbot\\src\\strategies\\staging\\strat_regime_adaptive_2026_egph_c3_v1.1.0.strategy.js",
+      "sha256": "1dc19b4ee0f73be60bcda9fac1f027948d4eda948e76ec06d916b15757971a95",
+      "sourceBytes": 63561,
+      "hypothesis": "The baseline bleeds because the entry rubric admits marginal signals across all pairs (464 OOS trades, 42% positive, PF 0.77, 0/4 folds profitable, friction share of loss 73.7%). The score/margin monotonicity verdict is FLAT_OR_NOISY (pearsonR 0.061): SCORE_9_PLUS (196 trades, -39.19R, PF 0.64) and MARGIN_3_PLUS (216 trades, -40.93R, PF 0.65) are the WORST buckets, while MARGIN_1..2 (154 trades, ~-3.8R combined, PF ~0.95) is the only near-breakeven zone. This is the classic late-trend exhaustion signature: the rubric rewards extended trend alignment (MA stack, price vs MA200, HTF anchor, ADX strength) which fires precisely when the move is already spent. A single structural antiExhaustionBand patch that (a) penalizes late-trend exhaustion when price is far from EMA20/EMA50 in ATR terms AND (b) prunes the borderline MARGIN_0 noise floor will shift the admitted population toward the MARGIN 1..2 pullback sweet spot without touching SL/TP geometry or the locked BE/ratchet interaction.",
+      "changedDimensions": [
+        "antiExhaustionBand"
+      ],
+      "mutationSummary": "Structural antiExhaustionBand patch inside evaluateConfluenceRules: (1) add a late-trend exhaustion penalty that subtracts 2 from the effective score when the signal direction is aligned with the HTF trend but price is already extended >2.4 ATR from EMA50 (or >1.8 ATR from EMA20) without a liquidity sweep, and subtracts 1 when extended >1.8 ATR from EMA50; (2) add a MARGIN_0 noise-floor prune that rejects signals whose absolute score is within 0.5 of the buy/sell threshold (i.e. borderline MARGIN_0) unless a session archetype (London Judaskiss / NY Cash ORB) or a liquidity sweep is present. No SL/TP multipliers, minScoreOffset, pair penalties, or regime gates are modified.",
+      "state": "REJECTED",
+      "opaqueStatusForLlm": "REJECTED",
+      "llmFeedbackSummary": "STAGE_1_SCREENING (stride=2) rejected: SECURITY_AND_RISK_INTEGRITY: Integrity breach (valid=true, astPassed=true, sandboxErrors=0, riskViolations=3) | WFA_FOLD_CONSISTENCY: Only 0/4 (0%) OOS folds profitable (requires >= 75%) | RISK_ADJUSTED_OUTPERFORMANCE: Did not outperform baseline on risk-adjusted metrics (PF 0.71 vs req >= 1.15, Sharpe -2.22 vs -1.73, Sortino -3.11 vs -2.52, score delta -0.619) | DRAWDOWN_DISCIPLINE: OOS Max Drawdown exceeds dual hybrid ceiling (chained=32.87%, worstFold=9.95% vs maxAllowedDDPct=4.5%, baseline=31.21%, Tier B cap=4.5%) | STRESS_2X_FRICTION_SURVIVAL: Failed 2.0x spread/slippage stress (NetR -80.24R, PF 0.49, ksFolds=4) | PERTURBATION_STABILITY: Unstable under minor perturbation (0/3 = 0%) | ABS_OOS_NET_R_POSITIVE: Combined OOS Net R -64.2R (requires > 0) | ABS_OOS_PROFIT_FACTOR: Combined OOS PF 0.71 (requires >= 1.15) | ABS_STRESS_2X_SURVIVAL: STRESS_2X survived=false, netR=-80.24R, PF=0.49, ksFolds=4 | ABS_PERTURBATION_2_OF_3: Perturbation clean positive=0/3 (requires >= 2 with 0 kill-switch folds) | ABS_DUAL_DRAWDOWN_CAP: chainedDD=32.87%, worstFoldDD=9.95% (requires both <= 4.5%)",
+      "screeningSummary": {
+        "passedGates": 1,
+        "totalGates": 7,
+        "verdict": "REJECTED_STAGE2_ABSOLUTE_FLOOR",
+        "oosTrades": 454,
+        "oosNetR": -64.2,
+        "oosProfitFactor": 0.71,
+        "oosSharpeRatio": -2.22,
+        "chainedMaxDrawdownPct": 32.87,
+        "worstFoldMaxDrawdownPct": 9.95,
+        "profitableFolds": "0/4",
+        "stress2xSurvived": false,
+        "perturbationSurvivalPct": 0
+      },
+      "_sealedAdminOnly": null,
+      "createdAtUtc": "2026-12-02T05:47:03.318Z",
+      "updatedAtUtc": "2026-12-02T05:48:10.776Z",
+      "stateHistory": [
+        {
+          "state": "STAGED",
+          "atUtc": "2026-12-02T05:47:03.318Z",
+          "note": "Registered in isolated staging ledger"
+        },
+        {
+          "state": "SCREENING",
+          "atUtc": "2026-12-02T05:47:03.344Z",
+          "note": "Entering Stage 1 blinded screening (stride=2)"
+        },
+        {
+          "state": "REJECTED",
+          "atUtc": "2026-12-02T05:48:10.776Z",
+          "note": "Failed STAGE_1_SCREENING (1/7)"
+        }
+      ]
+    },
+    "strat_regime_adaptive_2026_spread_sl_htf_gate@1.1.0": {
+      "strategyKey": "strat_regime_adaptive_2026_spread_sl_htf_gate@1.1.0",
+      "id": "strat_regime_adaptive_2026_spread_sl_htf_gate",
+      "version": "1.1.0",
+      "parentVersionId": "strat_regime_adaptive_2026@1.0.0",
+      "createdBy": "LLM_DEEPSEEK",
+      "role": "CHALLENGER",
+      "isBaselineMirror": false,
+      "stagingFilePath": "C:\\PROJECTS\\JOSH\\google cloud run\\terunaconnectbot\\src\\strategies\\staging\\strat_regime_adaptive_2026_spread_sl_htf_gate_v1.1.0.strategy.js",
+      "sha256": "31e5de5daa4cf66e9f78606aab88f9217112fe4ff650edc6225d5b8927e65413",
+      "sourceBytes": 63616,
+      "hypothesis": "The baseline bleeds primarily through friction on tight-SL, counter-HTF setups: USD_MAJORS cluster loses -19.23R with EURUSD -0.69R/trade and NZDUSD -0.48R/trade despite median spreads of only 1.6-2.5 pips, while GOLD (avg SL 112 pips, SL/spread ratio 26) is the only profitable cluster at +0.19R/trade. The forensic digest shows avg SL-to-spread ratios of 10.8-22.9 on the worst pairs versus 26+ on the best, meaning tight-SL majors are structurally unable to absorb Trive spread drag (friction share of loss 152%). A single frictionAndMacroGate patch that (a) enforces a dynamic stopLossPips >= K * typicalSpreadPips floor (K=18) inside buildPlanForInstrument, rejecting setups whose structural SL cannot clear the spread, and (b) tightens dynamic D1/H4 macro trend alignment by requiring htfAnchor.bias and htfAnchor.h4Bias to be non-contradictory (or a liquidity sweep present) for Forex entries, will prune high-friction tight-SL counter-trend setups while preserving the wide-SL gold/JPY tail, improving per-trade expectancy without touching TP geometry or the locked BE/ratchet interaction.",
+      "changedDimensions": [
+        "frictionAndMacroGate"
+      ],
+      "mutationSummary": "Structural frictionAndMacroGate patch: (1) In buildPlanForInstrument, compute typicalSpreadPips from instrumentMeta (spreadPips/typicalSpreadPips/medianSpreadPips fallbacks) and enforce a dynamic minimum stop distance of K=18 * typicalSpreadPips (in addition to existing minSlPips floor); if the resulting structural SL is tighter than this floor, widen the stop to the floor (clamped by maxSlAtrMultiplier) rather than emitting a friction-doomed tight stop. (2) In evaluateConfluenceRules, tighten dynamic D1/H4 macro alignment for Forex: when htfAnchor is available and no liquidity sweep is present, reject entries where htfAnchor.bias and htfAnchor.h4Bias are both non-NEUTRAL and contradictory (previously only outright counter-trend was blocked). No TP multipliers, minScoreOffset, pair penalties, or regime gates are modified.",
+      "state": "REJECTED",
+      "opaqueStatusForLlm": "REJECTED",
+      "llmFeedbackSummary": "STAGE_1_SCREENING (stride=2) rejected: SECURITY_AND_RISK_INTEGRITY: Integrity breach (valid=true, astPassed=true, sandboxErrors=0, riskViolations=5) | WFA_FOLD_CONSISTENCY: Only 2/4 (50%) OOS folds profitable (requires >= 75%) | RISK_ADJUSTED_OUTPERFORMANCE: Did not outperform baseline on risk-adjusted metrics (Exp -0.002R vs -0.013R, PF 1 vs req >= 1.15, Sharpe -0.02 vs -0.15, Sortino -0.04 vs -0.25, score delta 0.105) | DRAWDOWN_DISCIPLINE: OOS Max Drawdown exceeds dual hybrid ceiling (chained=12.26%, worstFold=10.2% vs maxAllowedDDPct=4.5%, baseline=12.85%, Tier B cap=4.5%) | STRESS_2X_FRICTION_SURVIVAL: Failed 2.0x spread/slippage stress (NetR -7.34R, PF 0.94, ksFolds=4) | PERTURBATION_STABILITY: Unstable under minor perturbation (0/3 = 0%) | ABS_OOS_NET_R_POSITIVE: Combined OOS Net R -0.52R (requires > 0) | ABS_OOS_PROFIT_FACTOR: Combined OOS PF 1 (requires >= 1.15) | ABS_STRESS_2X_SURVIVAL: STRESS_2X survived=false, netR=-7.34R, PF=0.94, ksFolds=4 | ABS_PERTURBATION_2_OF_3: Perturbation clean positive=0/3 (requires >= 2 with 0 kill-switch folds) | ABS_DUAL_DRAWDOWN_CAP: chainedDD=12.26%, worstFoldDD=10.2% (requires both <= 4.5%)",
+      "screeningSummary": {
+        "passedGates": 1,
+        "totalGates": 7,
+        "verdict": "REJECTED_STAGE2_ABSOLUTE_FLOOR",
+        "oosTrades": 268,
+        "oosNetR": -0.52,
+        "oosExpectancyR": -0.002,
+        "oosProfitFactor": 1,
+        "oosSharpeRatio": -0.02,
+        "oosRiskAdjustedScore": -0.071,
+        "chainedMaxDrawdownPct": 12.26,
+        "worstFoldMaxDrawdownPct": 10.2,
+        "profitableFolds": "2/4",
+        "stress2xSurvived": false,
+        "perturbationSurvivalPct": 0
+      },
+      "_sealedAdminOnly": null,
+      "createdAtUtc": "2026-12-02T06:13:53.479Z",
+      "updatedAtUtc": "2026-12-02T06:14:19.920Z",
+      "stateHistory": [
+        {
+          "state": "STAGED",
+          "atUtc": "2026-12-02T06:13:53.479Z",
+          "note": "Registered in isolated staging ledger"
+        },
+        {
+          "state": "SCREENING",
+          "atUtc": "2026-12-02T06:13:53.512Z",
+          "note": "Entering Stage 1 blinded screening (stride=2)"
+        },
+        {
+          "state": "REJECTED",
+          "atUtc": "2026-12-02T06:14:19.920Z",
+          "note": "Failed STAGE_1_SCREENING (1/7)"
+        }
+      ]
+    },
+    "strat_regime_adaptive_2026_regime_friction_htf@1.1.0@1.1.0": {
+      "strategyKey": "strat_regime_adaptive_2026_regime_friction_htf@1.1.0@1.1.0",
+      "id": "strat_regime_adaptive_2026_regime_friction_htf@1.1.0",
+      "version": "1.1.0",
+      "parentVersionId": "strat_regime_adaptive_2026@1.0.0",
+      "createdBy": "LLM_DEEPSEEK",
+      "role": "CHALLENGER",
+      "isBaselineMirror": false,
+      "stagingFilePath": "C:\\PROJECTS\\JOSH\\google cloud run\\terunaconnectbot\\src\\strategies\\staging\\strat_regime_adaptive_2026_regime_friction_htf_1_1_0_v1.1.0.strategy.js",
+      "sha256": "c90ad7fdd24f0dc152346986154d6d66499ee3b4d6de00f5a5f8c9e13c4b252d",
+      "sourceBytes": 64052,
+      "hypothesis": "The baseline bleeds in the CHOP 38-55 transition band (231 trades, -14.09R net, PF 0.88) and the ADX 25-35 'trend' bucket (119 trades, -18.5R net, PF 0.70), while the CHOP<38 trending bucket (71 trades, +3.28R, PF 1.10) and ADX<20 bucket (82 trades, +5.49R, PF 1.14) are the only profitable regimes. Simultaneously, friction share of loss is 152% with the USD_MAJORS cluster losing -19.23R at avg SL/spread ratios of 10.8-22.9 versus 26+ on profitable gold. A two-dimension structural patch that (a) tightens the CHOP ceiling to 48.0 and requires either a trending CHOP base (<38.2) or a compressed volatility base (VOL_RATIO<0.85) to pass, and (b) enforces a dynamic stopLossPips >= 18 * typicalSpreadPips floor plus non-contradictory D1/H4 HTF bias for Forex entries, will prune the dominant transition-band and tight-SL counter-HTF loss clusters while preserving the profitable trending and wide-SL tail, improving per-trade expectancy and profit factor without touching TP geometry or the locked BE/ratchet interaction.",
+      "changedDimensions": [
+        "regimeGate",
+        "frictionAndMacroGate"
+      ],
+      "mutationSummary": "Two-dimension structural patch: (1) regimeGate — tighten CHOP ceiling from 61.8 to 48.0 inside evaluateConfluenceRules and require either a trending CHOP base (value < 38.2) OR a compressed volatility base (VOL_RATIO < 0.85) to pass the CHOP gate; (2) frictionAndMacroGate — inside buildPlanForInstrument compute typicalSpreadPips from instrumentMeta (spreadPips/typicalSpreadPips/medianSpreadPips fallbacks) and enforce a dynamic minimum stop distance of K=18 * typicalSpreadPips (in addition to existing minSlPips floor), widening the structural stop to the floor (clamped by maxSlAtrMultiplier) rather than emitting a friction-doomed tight stop; and inside evaluateConfluenceRules tighten dynamic D1/H4 macro alignment for Forex by rejecting entries where htfAnchor.bias and htfAnchor.h4Bias are both non-NEUTRAL and contradictory when no liquidity sweep is present. No TP multipliers, minScoreOffset, pair penalties, or session filters are modified.",
+      "state": "REJECTED",
+      "opaqueStatusForLlm": "REJECTED",
+      "llmFeedbackSummary": "STAGE_1_SCREENING (stride=2) rejected: SECURITY_AND_RISK_INTEGRITY: Integrity breach (valid=true, astPassed=true, sandboxErrors=0, riskViolations=5) | WFA_FOLD_CONSISTENCY: Only 1/4 (25%) OOS folds profitable (requires >= 75%) | RISK_ADJUSTED_OUTPERFORMANCE: Did not outperform baseline on risk-adjusted metrics (Exp -0.057R vs -0.013R, PF 0.89 vs req >= 1.15, Sharpe -0.5 vs -0.15, Sortino -0.82 vs -0.25, score delta -0.338) | DRAWDOWN_DISCIPLINE: OOS Max Drawdown exceeds dual hybrid ceiling (chained=12.96%, worstFold=9.56% vs maxAllowedDDPct=4.5%, baseline=12.85%, Tier B cap=4.5%) | STRESS_2X_FRICTION_SURVIVAL: Failed 2.0x spread/slippage stress (NetR -14.75R, PF 0.84, ksFolds=4) | PERTURBATION_STABILITY: Unstable under minor perturbation (0/3 = 0%) | ABS_OOS_NET_R_POSITIVE: Combined OOS Net R -10.28R (requires > 0) | ABS_OOS_PROFIT_FACTOR: Combined OOS PF 0.89 (requires >= 1.15) | ABS_STRESS_2X_SURVIVAL: STRESS_2X survived=false, netR=-14.75R, PF=0.84, ksFolds=4 | ABS_PERTURBATION_2_OF_3: Perturbation clean positive=0/3 (requires >= 2 with 0 kill-switch folds) | ABS_DUAL_DRAWDOWN_CAP: chainedDD=12.96%, worstFoldDD=9.56% (requires both <= 4.5%)",
+      "screeningSummary": {
+        "passedGates": 1,
+        "totalGates": 7,
+        "verdict": "REJECTED_STAGE2_ABSOLUTE_FLOOR",
+        "oosTrades": 181,
+        "oosNetR": -10.28,
+        "oosExpectancyR": -0.057,
+        "oosProfitFactor": 0.89,
+        "oosSharpeRatio": -0.5,
+        "oosRiskAdjustedScore": -0.514,
+        "chainedMaxDrawdownPct": 12.96,
+        "worstFoldMaxDrawdownPct": 9.56,
+        "profitableFolds": "1/4",
+        "stress2xSurvived": false,
+        "perturbationSurvivalPct": 0
+      },
+      "_sealedAdminOnly": null,
+      "createdAtUtc": "2026-12-02T06:14:30.883Z",
+      "updatedAtUtc": "2026-12-02T06:14:55.111Z",
+      "stateHistory": [
+        {
+          "state": "STAGED",
+          "atUtc": "2026-12-02T06:14:30.883Z",
+          "note": "Registered in isolated staging ledger"
+        },
+        {
+          "state": "SCREENING",
+          "atUtc": "2026-12-02T06:14:30.907Z",
+          "note": "Entering Stage 1 blinded screening (stride=2)"
+        },
+        {
+          "state": "REJECTED",
+          "atUtc": "2026-12-02T06:14:55.111Z",
+          "note": "Failed STAGE_1_SCREENING (1/7)"
+        }
+      ]
+    },
+    "strat_regime_adaptive_2026_spread_sl_tp_wide@1.1.0@1.1.0": {
+      "strategyKey": "strat_regime_adaptive_2026_spread_sl_tp_wide@1.1.0@1.1.0",
+      "id": "strat_regime_adaptive_2026_spread_sl_tp_wide@1.1.0",
+      "version": "1.1.0",
+      "parentVersionId": "strat_regime_adaptive_2026@1.0.0",
+      "createdBy": "LLM_DEEPSEEK",
+      "role": "CHALLENGER",
+      "isBaselineMirror": false,
+      "stagingFilePath": "C:\\PROJECTS\\JOSH\\google cloud run\\terunaconnectbot\\src\\strategies\\staging\\strat_regime_adaptive_2026_spread_sl_tp_wide_1_1_0_v1.1.0.strategy.js",
+      "sha256": "4fe0d92e16ffde399e96c8d71e64d98a15c8ab6adf7caf3ba7d09a61f855aca8",
+      "sourceBytes": 62610,
+      "hypothesis": "The baseline bleeds through friction on tight-SL majors: USD_MAJORS loses -19.23R with EURUSD -0.69R/trade and NZDUSD -0.48R/trade at SL/spread ratios of 10.8-22.9, while GOLD (SL/spread 26, avg SL 112 pips) is the only profitable cluster at +0.19R/trade; friction share of loss is 152% with spread drag -17.15R. The locked 1.00R BE-pad means TP1 at 0.8-0.9R is hit before breakeven protection, so TP1_BEP outcomes net ~0R while SL outcomes cost -1.04R. A two-dimension structural patch that (a) widens structural SL/TP geometry within contract bounds (slAtrMultiplier up, tp1R raised to >=1.0 so TP1 partials bank real R before the BE-pad, tp2/tp3 widened proportionally) and (b) enforces a dynamic stopLossPips >= K*typicalSpreadPips floor so tight-SL majors cannot be admitted with stops that cannot absorb Trive spread drag, will lift per-trade expectancy and profit factor by converting friction-doomed SL hits into either filtered-out entries or wider-stop survivors, without touching regime gates, score offsets, or session filters.",
+      "changedDimensions": [
+        "frictionAndMacroGate",
+        "structuralSlTp"
+      ],
+      "mutationSummary": "Two-dimension structural patch (4 surgical edits): (1) structuralSlTp — widen slAtrMultiplier and tpMultipliers across PAIR_STRATEGY_PARAMS within contract bounds (slAtr 1.8->2.4, 2.1->2.6; tp1 0.8-0.9->1.0-1.1, tp2 1.8-2.2->2.4-2.8, tp3 2.8-3.4->3.6-4.2) so TP1 partials bank real R before the locked 1.00R BE-pad and stops clear spread drag; (2) frictionAndMacroGate — inside buildPlanForInstrument compute typicalSpreadPips from instrumentMeta and enforce a dynamic minimum stop distance of K=20 * typicalSpreadPips (clamped by maxSlAtrMultiplier) in addition to the existing minSlPips floor, so tight-SL majors are widened to a friction-viable stop rather than emitted friction-doomed. No regime gates, minScoreOffset, pair penalties, or session filters are modified.",
+      "state": "REJECTED",
+      "opaqueStatusForLlm": "REJECTED",
+      "llmFeedbackSummary": "STAGE_1_SCREENING (stride=2) rejected: SECURITY_AND_RISK_INTEGRITY: Integrity breach (valid=true, astPassed=true, sandboxErrors=0, riskViolations=5) | WFA_FOLD_CONSISTENCY: Only 1/4 (25%) OOS folds profitable (requires >= 75%) | RISK_ADJUSTED_OUTPERFORMANCE: Did not outperform baseline on risk-adjusted metrics (Exp -0.02R vs -0.013R, PF 0.96 vs req >= 1.15, Sharpe -0.2 vs -0.15, Sortino -0.34 vs -0.25, score delta -0.052) | DRAWDOWN_DISCIPLINE: OOS Max Drawdown exceeds dual hybrid ceiling (chained=13.28%, worstFold=9.77% vs maxAllowedDDPct=4.5%, baseline=12.85%, Tier B cap=4.5%) | STRESS_2X_FRICTION_SURVIVAL: Failed 2.0x spread/slippage stress (NetR -21.27R, PF 0.84, ksFolds=4) | PERTURBATION_STABILITY: Unstable under minor perturbation (0/3 = 0%) | ABS_OOS_NET_R_POSITIVE: Combined OOS Net R -5R (requires > 0) | ABS_OOS_PROFIT_FACTOR: Combined OOS PF 0.96 (requires >= 1.15) | ABS_STRESS_2X_SURVIVAL: STRESS_2X survived=false, netR=-21.27R, PF=0.84, ksFolds=4 | ABS_PERTURBATION_2_OF_3: Perturbation clean positive=0/3 (requires >= 2 with 0 kill-switch folds) | ABS_DUAL_DRAWDOWN_CAP: chainedDD=13.28%, worstFoldDD=9.77% (requires both <= 4.5%)",
+      "screeningSummary": {
+        "passedGates": 1,
+        "totalGates": 7,
+        "verdict": "REJECTED_STAGE2_ABSOLUTE_FLOOR",
+        "oosTrades": 246,
+        "oosNetR": -5,
+        "oosExpectancyR": -0.02,
+        "oosProfitFactor": 0.96,
+        "oosSharpeRatio": -0.2,
+        "oosRiskAdjustedScore": -0.228,
+        "chainedMaxDrawdownPct": 13.28,
+        "worstFoldMaxDrawdownPct": 9.77,
+        "profitableFolds": "1/4",
+        "stress2xSurvived": false,
+        "perturbationSurvivalPct": 0
+      },
+      "_sealedAdminOnly": null,
+      "createdAtUtc": "2026-12-02T06:15:17.713Z",
+      "updatedAtUtc": "2026-12-02T06:15:45.156Z",
+      "stateHistory": [
+        {
+          "state": "STAGED",
+          "atUtc": "2026-12-02T06:15:17.713Z",
+          "note": "Registered in isolated staging ledger"
+        },
+        {
+          "state": "SCREENING",
+          "atUtc": "2026-12-02T06:15:17.750Z",
+          "note": "Entering Stage 1 blinded screening (stride=2)"
+        },
+        {
+          "state": "REJECTED",
+          "atUtc": "2026-12-02T06:15:45.156Z",
+          "note": "Failed STAGE_1_SCREENING (1/7)"
+        }
+      ]
+    },
+    "strat_regime_adaptive_2026_session_regime_combo@1.1.0": {
+      "strategyKey": "strat_regime_adaptive_2026_session_regime_combo@1.1.0",
+      "id": "strat_regime_adaptive_2026_session_regime_combo",
+      "version": "1.1.0",
+      "parentVersionId": "strat_regime_adaptive_2026@1.0.0",
+      "createdBy": "LLM_DEEPSEEK",
+      "role": "CHALLENGER",
+      "isBaselineMirror": false,
+      "stagingFilePath": "C:\\PROJECTS\\JOSH\\google cloud run\\terunaconnectbot\\src\\strategies\\staging\\strat_regime_adaptive_2026_session_regime_combo_v1.1.0.strategy.js",
+      "sha256": "847321dab648979971d142e964633a720a5f484b0606b5dca6e68c9eafcd22cf",
+      "sourceBytes": 63301,
+      "hypothesis": "The baseline bleeds in two orthogonal, forensically-identified dimensions. (1) Session microstructure: ASIA_00_06_UTC (122 trades, -10.38R net, PF 0.84) and LONDON_OPEN_07_11_UTC (113 trades, -8.61R net, PF 0.83) are the two loss-dominant sessions, while LDN_NY_OVERLAP_12_16_UTC is the only near-breakeven session (107 trades, -1.99R, PF 0.96) and carries the best gross R (+5.77R). (2) Regime: the CHOP 38-55 transition band (231 trades, -14.09R, PF 0.88) and the ADX 25-35 'trend' bucket (119 trades, -18.5R, PF 0.70) are the loss engines, while CHOP<38 trending (71 trades, +3.28R, PF 1.10) and ADX<20 (82 trades, +5.49R, PF 1.14) are the only profitable regimes. A two-dimension structural patch that (a) gates entries by UTC hour-of-day microstructure — requiring a higher effective confluence score outside the liquid LDN_NY overlap and during the London-open whipsaw window, while never banning any weekday — and (b) tightens the CHOP ceiling to 48.0 and rejects the ADX 20-25 whipsaw dead-zone for Forex, will prune the dominant loss clusters while preserving the profitable trending tail, lifting per-trade expectancy and profit factor without touching SL/TP geometry or the locked BE/ratchet interaction.",
+      "changedDimensions": [
+        "sessionVolatilityGate",
+        "regimeGate"
+      ],
+      "mutationSummary": "Two-dimension structural patch (3 surgical edits): (1) sessionVolatilityGate — inside evaluateSnapshotWithDiagnostics derive a UTC hour-of-day session band from the snapshot clock (utcHour preferred, else wibHour-7) and add a session score surcharge to effectiveMinScore: +1 outside the LDN_NY overlap (12-16 UTC), +2 during the London-open whipsaw window (07-09 UTC) and the Asia thin-liquidity window (00-04 UTC); no weekday bans, no symbol-direction locks. (2) regimeGate — inside evaluateConfluenceRules tighten the CHOP ceiling from 61.8 to 48.0 and add an ADX 20-25 whipsaw dead-zone rejection for Forex instruments (unless a liquidity sweep is present). No SL/TP multipliers, minScoreOffset, pair penalties, or TP geometry are modified.",
+      "state": "REJECTED",
+      "opaqueStatusForLlm": "REJECTED",
+      "llmFeedbackSummary": "STAGE_1_SCREENING (stride=2) rejected: SECURITY_AND_RISK_INTEGRITY: Integrity breach (valid=true, astPassed=true, sandboxErrors=0, riskViolations=4) | WFA_FOLD_CONSISTENCY: Only 2/4 (50%) OOS folds profitable (requires >= 75%) | RISK_ADJUSTED_OUTPERFORMANCE: Did not outperform baseline on risk-adjusted metrics (Exp 0.093R vs -0.013R, PF 1.21 vs req >= 1.15, Sharpe 1.17 vs -0.15, Sortino 2.07 vs -0.25, score delta -0.162) | DRAWDOWN_DISCIPLINE: OOS Max Drawdown exceeds dual hybrid ceiling (chained=12.04%, worstFold=11.69% vs maxAllowedDDPct=4.5%, baseline=12.85%, Tier B cap=4.5%) | STRESS_2X_FRICTION_SURVIVAL: Failed 2.0x spread/slippage stress (NetR 17.3R, PF 1.11, ksFolds=4) | PERTURBATION_STABILITY: Unstable under minor perturbation (0/3 = 0%) | ABS_STRESS_2X_SURVIVAL: STRESS_2X survived=false, netR=17.3R, PF=1.11, ksFolds=4 | ABS_PERTURBATION_2_OF_3: Perturbation clean positive=0/3 (requires >= 2 with 0 kill-switch folds) | ABS_DUAL_DRAWDOWN_CAP: chainedDD=12.04%, worstFoldDD=11.69% (requires both <= 4.5%)",
+      "screeningSummary": {
+        "passedGates": 1,
+        "totalGates": 7,
+        "verdict": "REJECTED_STAGE2_ABSOLUTE_FLOOR",
+        "oosTrades": 361,
+        "oosNetR": 33.74,
+        "oosExpectancyR": 0.093,
+        "oosProfitFactor": 1.21,
+        "oosSharpeRatio": 1.17,
+        "oosRiskAdjustedScore": -0.338,
+        "chainedMaxDrawdownPct": 12.04,
+        "worstFoldMaxDrawdownPct": 11.69,
+        "profitableFolds": "2/4",
+        "stress2xSurvived": false,
+        "perturbationSurvivalPct": 0
+      },
+      "_sealedAdminOnly": null,
+      "createdAtUtc": "2026-12-02T06:15:53.489Z",
+      "updatedAtUtc": "2026-12-02T06:16:43.372Z",
+      "stateHistory": [
+        {
+          "state": "STAGED",
+          "atUtc": "2026-12-02T06:15:53.489Z",
+          "note": "Registered in isolated staging ledger"
+        },
+        {
+          "state": "SCREENING",
+          "atUtc": "2026-12-02T06:15:53.513Z",
+          "note": "Entering Stage 1 blinded screening (stride=2)"
+        },
+        {
+          "state": "REJECTED",
+          "atUtc": "2026-12-02T06:16:43.372Z",
+          "note": "Failed STAGE_1_SCREENING (1/7)"
+        }
+      ],
+      "parentStrategyId": "strat_regime_adaptive_2026@1.0.0",
+      "parentSha256": "801dd1e78b79eb53d0c184cef361af6ba91359545832ea44546004716d1ea68d",
+      "generation": 1,
+      "lineagePath": [
+        "strat_regime_adaptive_2026@1.0.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.1.0"
+      ]
+    },
+    "strat_regime_adaptive_2026_session_regime_combo@1.2.0": {
+      "strategyKey": "strat_regime_adaptive_2026_session_regime_combo@1.2.0",
+      "id": "strat_regime_adaptive_2026_session_regime_combo",
+      "version": "1.2.0",
+      "parentVersionId": "strat_regime_adaptive_2026_session_regime_combo@1.1.0",
+      "parentStrategyId": "strat_regime_adaptive_2026_session_regime_combo@1.1.0",
+      "parentSha256": "847321dab648979971d142e964633a720a5f484b0606b5dca6e68c9eafcd22cf",
+      "generation": 2,
+      "lineagePath": [
+        "strat_regime_adaptive_2026@1.0.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.1.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.2.0"
+      ],
+      "createdBy": "LLM_DEEPSEEK",
+      "role": "CHALLENGER",
+      "isBaselineMirror": false,
+      "stagingFilePath": "C:\\PROJECTS\\JOSH\\google cloud run\\terunaconnectbot\\src\\strategies\\staging\\strat_regime_adaptive_2026_session_regime_combo_v1.2.0.strategy.js",
+      "sha256": "f58b444a9bcc4885f63e3d01f3cbf93a7e284204e83116a04784d2ed340e0f4c",
+      "sourceBytes": 65455,
+      "hypothesis": "The parent's remaining drawdown and fold inconsistency are driven by two forensically-identified, orthogonal leaks. (1) Archetype: NY_CASH_ORB (26 trades, -1.54R net, PF 0.89, expectancy -0.059R) and LONDON_JUDASKISS (5 trades, -3.78R net, PF 0.11, expectancy -0.756R) are both negative-expectancy while REGIME_CONFLUENCE (219 trades, +7.35R net, PF 1.07) carries all the alpha — so the session archetypes must be strictly gated rather than admitted at their own low bar. (2) Min-lot tail risk: 69.2% of trades are forced to the indivisible 0.10 lot at avg actual risk 1.25% (vs 0.6% target), amplifying drawdown 1.96x; NAS100 alone contributes -1285.68 USD of the -1729.16 USD forced-min-lot trough at avg actual risk 1.37% (max 2.44%). A two-dimension structural patch that (a) requires session archetypes to ALSO clear the full confluence score threshold (they can no longer bypass the score gate) and (b) rejects any setup whose implied 0.10-lot USD risk exceeds $95 (0.95% of $10k) will prune the negative-expectancy archetype tail and the min-lot volatility spikes while preserving the parent's winning UTC session surcharge and CHOP<=48 core, lifting per-trade expectancy and compressing worst-fold drawdown without touching SL/TP geometry or the locked BE/ratchet interaction.",
+      "changedDimensions": [
+        "minLotRiskDiscipline",
+        "archetypePruning"
+      ],
+      "mutationSummary": "Two-dimension structural patch (2 surgical edits). (1) archetypePruning — inside evaluateConfluenceRules, session archetypes (LONDON_JUDASKISS / NY_CASH_ORB) are no longer exempt from the score threshold: the CHOP breakout override is retained only when the archetype ALSO clears the effective minScore, and a new gate rejects archetype-tagged signals whose |totalScore| is below the effective threshold (falls through to BELUM_KONFIRM) so negative-expectancy archetypes cannot be admitted at their own low bar; REGIME_CONFLUENCE entries are untouched. (2) minLotRiskDiscipline — inside evaluateSnapshotWithDiagnostics immediately after buildPlanForInstrument, compute slDistance = |plan.entry - plan.stopLoss| and implied 0.10-lot USD risk via the mandated formula (isIndex ? slDistance*2 : isGold ? slDistance*10 : isJpyPair ? (slDistance/pipSize)*(100/lastClosedPrice) : slDistance/pipSize); reject setups exceeding $95 (0.95% of $10k) with reason MIN_LOT_TAIL_RISK, emitting NO volume or riskPercent overrides. No SL/TP multipliers, minScoreOffset, session surcharge, or CHOP ceiling are modified.",
+      "state": "REJECTED",
+      "opaqueStatusForLlm": "REJECTED",
+      "llmFeedbackSummary": "STAGE_1_SCREENING (stride=2) rejected: SECURITY_AND_RISK_INTEGRITY: Integrity breach (valid=true, astPassed=true, sandboxErrors=0, riskViolations=4) | WFA_FOLD_CONSISTENCY: Only 0/4 (0%) OOS folds profitable (requires >= 75%) | RISK_ADJUSTED_OUTPERFORMANCE: Did not outperform baseline on risk-adjusted metrics (Exp -0.102R vs -0.013R, PF 0.79 vs req >= 1.15, Sharpe -1.52 vs -0.15, Sortino -2.26 vs -0.25, score delta -0.756) | DRAWDOWN_DISCIPLINE: OOS Max Drawdown exceeds dual hybrid ceiling (chained=21.81%, worstFold=10.15% vs maxAllowedDDPct=4.5%, baseline=12.85%, Tier B cap=4.5%) | STRESS_2X_FRICTION_SURVIVAL: Failed 2.0x spread/slippage stress (NetR -51.71R, PF 0.68, ksFolds=3) | PERTURBATION_STABILITY: Unstable under minor perturbation (0/3 = 0%) | ABS_OOS_NET_R_POSITIVE: Combined OOS Net R -41.13R (requires > 0) | ABS_OOS_PROFIT_FACTOR: Combined OOS PF 0.79 (requires >= 1.15) | ABS_STRESS_2X_SURVIVAL: STRESS_2X survived=false, netR=-51.71R, PF=0.68, ksFolds=3 | ABS_PERTURBATION_2_OF_3: Perturbation clean positive=0/3 (requires >= 2 with 0 kill-switch folds) | ABS_DUAL_DRAWDOWN_CAP: chainedDD=21.81%, worstFoldDD=10.15% (requires both <= 4.5%)",
+      "screeningSummary": {
+        "passedGates": 1,
+        "totalGates": 7,
+        "verdict": "REJECTED_STAGE2_ABSOLUTE_FLOOR",
+        "oosTrades": 405,
+        "oosNetR": -41.13,
+        "oosExpectancyR": -0.102,
+        "oosProfitFactor": 0.79,
+        "oosSharpeRatio": -1.52,
+        "oosRiskAdjustedScore": -0.932,
+        "chainedMaxDrawdownPct": 21.81,
+        "worstFoldMaxDrawdownPct": 10.15,
+        "profitableFolds": "0/4",
+        "stress2xSurvived": false,
+        "perturbationSurvivalPct": 0
+      },
+      "_sealedAdminOnly": null,
+      "createdAtUtc": "2026-12-02T08:03:36.226Z",
+      "updatedAtUtc": "2026-12-02T08:06:27.289Z",
+      "stateHistory": [
+        {
+          "state": "STAGED",
+          "atUtc": "2026-12-02T08:03:36.226Z",
+          "note": "Registered in isolated staging ledger"
+        },
+        {
+          "state": "SCREENING",
+          "atUtc": "2026-12-02T08:03:36.265Z",
+          "note": "Entering Stage 1 blinded screening (stride=2)"
+        },
+        {
+          "state": "REJECTED",
+          "atUtc": "2026-12-02T08:06:27.289Z",
+          "note": "Failed STAGE_1_SCREENING (1/7)"
+        }
+      ]
+    },
+    "strat_regime_adaptive_2026_session_regime_combo_e1xh_c2@1.2.0": {
+      "strategyKey": "strat_regime_adaptive_2026_session_regime_combo_e1xh_c2@1.2.0",
+      "id": "strat_regime_adaptive_2026_session_regime_combo_e1xh_c2",
+      "version": "1.2.0",
+      "parentVersionId": "strat_regime_adaptive_2026_session_regime_combo@1.1.0",
+      "parentStrategyId": "strat_regime_adaptive_2026_session_regime_combo@1.1.0",
+      "parentSha256": "847321dab648979971d142e964633a720a5f484b0606b5dca6e68c9eafcd22cf",
+      "generation": 2,
+      "lineagePath": [
+        "strat_regime_adaptive_2026@1.0.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.1.0",
+        "strat_regime_adaptive_2026_session_regime_combo_e1xh_c2@1.2.0"
+      ],
+      "createdBy": "LLM_DEEPSEEK",
+      "role": "CHALLENGER",
+      "isBaselineMirror": false,
+      "stagingFilePath": "C:\\PROJECTS\\JOSH\\google cloud run\\terunaconnectbot\\src\\strategies\\staging\\strat_regime_adaptive_2026_session_regime_combo_e1xh_c2_v1.2.0.strategy.js",
+      "sha256": "ada58d130df053f5f4b28ea66156eda09320d7a1516b6a4b0ef5cec52c91b4b8",
+      "sourceBytes": 66344,
+      "hypothesis": "The parent's remaining drawdown and fold inconsistency are driven by two forensically-identified, orthogonal leaks. (1) Friction/macro: the worst clusters are tight-SL, counter-HTF setups — USD_MAJORS loses -19.23R with EURUSD -0.69R/trade and NZDUSD -0.48R/trade at SL/spread ratios of 10.8-22.9 versus 26+ on profitable gold — meaning tight structural stops cannot absorb Trive spread drag, and counter-HTF entries add a directional leak. (2) Min-lot tail risk: 69.2% of trades are forced to the indivisible 0.10 lot at avg actual risk 1.25% (vs 0.6% target), amplifying drawdown 1.96x; NAS100 alone contributes -1285.68 USD of the -1729.16 USD forced-min-lot trough at avg actual risk 1.37% (max 2.44%). A two-dimension structural patch that (a) enforces a dynamic stopLossPips >= 18 * typicalSpreadPips floor inside buildPlanForInstrument plus a strict non-contradictory D1/H4 HTF EMA trend alignment gate inside evaluateConfluenceRules, and (b) rejects any setup whose implied 0.10-lot USD risk exceeds $100 (1.00% of $10k) right after buildPlanForInstrument, will prune friction-doomed tight-SL counter-trend entries and the NAS100/XAUUSD min-lot volatility spikes while preserving the parent's winning UTC session surcharge and CHOP<=48 core, lifting per-trade expectancy and compressing worst-fold drawdown without touching TP geometry or the locked BE/ratchet interaction.",
+      "changedDimensions": [
+        "frictionAndMacroGate",
+        "minLotRiskDiscipline"
+      ],
+      "mutationSummary": "Two-dimension structural patch (3 surgical edits). (1) frictionAndMacroGate — inside buildPlanForInstrument, after the existing stop clamp, compute typicalSpreadPips from instrumentMeta (spreadPips/typicalSpreadPips/medianSpreadPips fallbacks) and enforce a dynamic minimum stop distance of K=18 * typicalSpreadPips (in addition to the existing minSlPips floor), widening the structural stop to the floor (clamped by maxSlAtrMultiplier) rather than emitting a friction-doomed tight stop. (2) frictionAndMacroGate — inside evaluateConfluenceRules, tighten dynamic D1/H4 macro alignment for Forex: when htfAnchor is available and no liquidity sweep is present, reject entries where htfAnchor.bias and htfAnchor.h4Bias are both non-NEUTRAL and contradictory (previously only outright counter-trend was blocked); all filtering is driven by htfAnchor indicators, never static pair-direction locks. (3) minLotRiskDiscipline — inside evaluateSnapshotWithDiagnostics immediately after buildPlanForInstrument, compute slDistance = |plan.entry - plan.stopLoss| and implied 0.10-lot USD risk via the mandated formula (isIndex ? slDistance*2 : isGold ? slDistance*10 : isJpyPair ? (slDistance/pipSize)*(100/lastClosedPrice) : slDistance/pipSize); reject setups exceeding $100 (1.00% of $10k) with reason MIN_LOT_TAIL_RISK, emitting NO volume or riskPercent overrides. No TP multipliers, minScoreOffset, session surcharge, or CHOP ceiling are modified.",
+      "state": "REJECTED",
+      "opaqueStatusForLlm": "REJECTED",
+      "llmFeedbackSummary": "STAGE_1_SCREENING (stride=2) rejected: SECURITY_AND_RISK_INTEGRITY: Integrity breach (valid=true, astPassed=true, sandboxErrors=0, riskViolations=4) | WFA_FOLD_CONSISTENCY: Only 1/4 (25%) OOS folds profitable (requires >= 75%) | RISK_ADJUSTED_OUTPERFORMANCE: Did not outperform baseline on risk-adjusted metrics (Exp -0.067R vs -0.013R, PF 0.86 vs req >= 1.15, Sharpe -1 vs -0.15, Sortino -1.53 vs -0.25, score delta -0.44) | DRAWDOWN_DISCIPLINE: OOS Max Drawdown exceeds dual hybrid ceiling (chained=14.44%, worstFold=10.01% vs maxAllowedDDPct=4.5%, baseline=12.85%, Tier B cap=4.5%) | STRESS_2X_FRICTION_SURVIVAL: Failed 2.0x spread/slippage stress (NetR -38.69R, PF 0.74, ksFolds=3) | PERTURBATION_STABILITY: Unstable under minor perturbation (0/3 = 0%) | ABS_OOS_NET_R_POSITIVE: Combined OOS Net R -29.07R (requires > 0) | ABS_OOS_PROFIT_FACTOR: Combined OOS PF 0.86 (requires >= 1.15) | ABS_STRESS_2X_SURVIVAL: STRESS_2X survived=false, netR=-38.69R, PF=0.74, ksFolds=3 | ABS_PERTURBATION_2_OF_3: Perturbation clean positive=0/3 (requires >= 2 with 0 kill-switch folds) | ABS_DUAL_DRAWDOWN_CAP: chainedDD=14.44%, worstFoldDD=10.01% (requires both <= 4.5%)",
+      "screeningSummary": {
+        "passedGates": 1,
+        "totalGates": 7,
+        "verdict": "REJECTED_STAGE2_ABSOLUTE_FLOOR",
+        "oosTrades": 436,
+        "oosNetR": -29.07,
+        "oosExpectancyR": -0.067,
+        "oosProfitFactor": 0.86,
+        "oosSharpeRatio": -1,
+        "oosRiskAdjustedScore": -0.616,
+        "chainedMaxDrawdownPct": 14.44,
+        "worstFoldMaxDrawdownPct": 10.01,
+        "profitableFolds": "1/4",
+        "stress2xSurvived": false,
+        "perturbationSurvivalPct": 0
+      },
+      "_sealedAdminOnly": null,
+      "createdAtUtc": "2026-12-02T08:06:42.246Z",
+      "updatedAtUtc": "2026-12-02T08:08:39.885Z",
+      "stateHistory": [
+        {
+          "state": "STAGED",
+          "atUtc": "2026-12-02T08:06:42.246Z",
+          "note": "Registered in isolated staging ledger"
+        },
+        {
+          "state": "SCREENING",
+          "atUtc": "2026-12-02T08:06:42.287Z",
+          "note": "Entering Stage 1 blinded screening (stride=2)"
+        },
+        {
+          "state": "REJECTED",
+          "atUtc": "2026-12-02T08:08:39.885Z",
+          "note": "Failed STAGE_1_SCREENING (1/7)"
+        }
+      ]
+    },
+    "strat_regime_adaptive_2026_session_regime_combo@1.2.0@1.2.0": {
+      "strategyKey": "strat_regime_adaptive_2026_session_regime_combo@1.2.0@1.2.0",
+      "id": "strat_regime_adaptive_2026_session_regime_combo@1.2.0",
+      "version": "1.2.0",
+      "parentVersionId": "strat_regime_adaptive_2026_session_regime_combo@1.1.0",
+      "parentStrategyId": "strat_regime_adaptive_2026_session_regime_combo@1.1.0",
+      "parentSha256": "847321dab648979971d142e964633a720a5f484b0606b5dca6e68c9eafcd22cf",
+      "generation": 2,
+      "lineagePath": [
+        "strat_regime_adaptive_2026@1.0.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.1.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.2.0@1.2.0"
+      ],
+      "createdBy": "LLM_DEEPSEEK",
+      "role": "CHALLENGER",
+      "isBaselineMirror": false,
+      "stagingFilePath": "C:\\PROJECTS\\JOSH\\google cloud run\\terunaconnectbot\\src\\strategies\\staging\\strat_regime_adaptive_2026_session_regime_combo_1_2_0_v1.2.0.strategy.js",
+      "sha256": "02fc652d37666cf2a6d939c10a6939a3819377ba2bf8fdc8f08940a974d96467",
+      "sourceBytes": 66697,
+      "hypothesis": "The parent's remaining drawdown and fold inconsistency concentrate in two forensically-identified, orthogonal leaks that survive its session-surcharge core. (1) antiExhaustionBand: the score/margin monotonicity verdict is FLAT_OR_NOISY (pearsonR -0.146) — SCORE_9_PLUS (141 trades, -12.98R net, PF 0.83, expectancy -0.092R) and MARGIN_3_PLUS (107 trades, -7.51R net, PF 0.87) are the WORST buckets while SCORE_6/8 and MARGIN_1..2 are the only positive zones, the classic late-trend exhaustion signature where the rubric rewards extended trend alignment precisely when the move is spent. (2) regimeGate: the CHOP 38-55 transition band (175 trades, -6.43R net, PF 0.93) and the ADX 25-35 (97 trades, -6.25R, PF 0.87) plus ADX>=35 (69 trades, -13.34R, PF 0.63) buckets are the loss engines, while CHOP<38 trending (69 trades, +8.31R, PF 1.30) and ADX 20-25 emerging (43 trades, +24.2R, PF 2.49) carry all the alpha. A two-dimension structural patch that (a) penalizes late-trend exhaustion when price is already stretched from EMA20/EMA50 in ATR terms without a liquidity sweep and prunes borderline MARGIN_0 noise, and (b) requires the CHOP base to be genuinely trending (<38.2) or volatility-compressed (VOL_RATIO<0.85) and rejects the ADX 25-35 mid-trend whipsaw band for Forex, will shift the admitted population toward the MARGIN 1..2 pullback sweet spot and the profitable trending/emerging-ADX regimes, lifting per-trade expectancy and compressing worst-fold drawdown while preserving the parent's winning UTC session surcharge and CHOP<=48 core, without touching SL/TP geometry or the locked BE/ratchet interaction.",
+      "changedDimensions": [
+        "antiExhaustionBand",
+        "regimeGate"
+      ],
+      "mutationSummary": "Two-dimension structural patch (2 surgical edits). (1) antiExhaustionBand — inside evaluateConfluenceRules, immediately after the CHOP guard, add a late-trend exhaustion penalty: when the signal direction is aligned with the HTF trend but price is already extended >2.4 ATR from EMA50 (or >1.8 ATR from EMA20) without a liquidity sweep, subtract 2 from the effective score; subtract 1 when extended >1.8 ATR from EMA50; and add a MARGIN_0 noise-floor prune that rejects signals whose absolute score sits within 0.5 of the buy/sell threshold (borderline MARGIN_0) unless a session archetype or liquidity sweep is present. The adjusted score is used for the threshold comparisons so the penalty is executable, not cosmetic. (2) regimeGate — tighten the CHOP gate from a bare >48.0 ceiling to require either a trending CHOP base (<38.2) OR a compressed volatility base (VOL_RATIO<0.85) when CHOP is in the 38.2-48.0 transition band, and add a Forex ADX 25-35 mid-trend whipsaw rejection (unless a liquidity sweep is present) while leaving the profitable ADX 20-25 emerging and ADX>=35 strong-trend tails untouched. No SL/TP multipliers, minScoreOffset, session surcharge, pair penalties, or TP geometry are modified.",
+      "state": "REJECTED",
+      "opaqueStatusForLlm": "REJECTED",
+      "llmFeedbackSummary": "STAGE_1_SCREENING (stride=2) rejected: SECURITY_AND_RISK_INTEGRITY: Integrity breach (valid=true, astPassed=true, sandboxErrors=0, riskViolations=4) | WFA_FOLD_CONSISTENCY: Only 2/4 (50%) OOS folds profitable (requires >= 75%) | DRAWDOWN_DISCIPLINE: OOS Max Drawdown exceeds dual hybrid ceiling (chained=10.34%, worstFold=9.91% vs maxAllowedDDPct=4.5%, baseline=12.85%, Tier B cap=4.5%) | STRESS_2X_FRICTION_SURVIVAL: Failed 2.0x spread/slippage stress (NetR 26.44R, PF 1.27, ksFolds=3) | PERTURBATION_STABILITY: Unstable under minor perturbation (0/3 = 0%) | ABS_STRESS_2X_SURVIVAL: STRESS_2X survived=false, netR=26.44R, PF=1.27, ksFolds=3 | ABS_PERTURBATION_2_OF_3: Perturbation clean positive=0/3 (requires >= 2 with 0 kill-switch folds) | ABS_DUAL_DRAWDOWN_CAP: chainedDD=10.34%, worstFoldDD=9.91% (requires both <= 4.5%)",
+      "screeningSummary": {
+        "passedGates": 2,
+        "totalGates": 7,
+        "verdict": "REJECTED_STAGE2_ABSOLUTE_FLOOR",
+        "oosTrades": 256,
+        "oosNetR": 37.6,
+        "oosExpectancyR": 0.147,
+        "oosProfitFactor": 1.34,
+        "oosSharpeRatio": 1.52,
+        "oosRiskAdjustedScore": 1.127,
+        "chainedMaxDrawdownPct": 10.34,
+        "worstFoldMaxDrawdownPct": 9.91,
+        "profitableFolds": "2/4",
+        "stress2xSurvived": false,
+        "perturbationSurvivalPct": 0
+      },
+      "_sealedAdminOnly": null,
+      "createdAtUtc": "2026-12-02T08:08:58.416Z",
+      "updatedAtUtc": "2026-12-02T08:10:32.190Z",
+      "stateHistory": [
+        {
+          "state": "STAGED",
+          "atUtc": "2026-12-02T08:08:58.416Z",
+          "note": "Registered in isolated staging ledger"
+        },
+        {
+          "state": "SCREENING",
+          "atUtc": "2026-12-02T08:08:58.460Z",
+          "note": "Entering Stage 1 blinded screening (stride=2)"
+        },
+        {
+          "state": "REJECTED",
+          "atUtc": "2026-12-02T08:10:32.190Z",
+          "note": "Failed STAGE_1_SCREENING (2/7)"
+        }
+      ]
+    },
+    "strat_regime_adaptive_2026_session_regime_combo@1.3.0": {
+      "strategyKey": "strat_regime_adaptive_2026_session_regime_combo@1.3.0",
+      "id": "strat_regime_adaptive_2026_session_regime_combo",
+      "version": "1.3.0",
+      "parentVersionId": "strat_regime_adaptive_2026_session_regime_combo@1.2.0@1.2.0",
+      "parentStrategyId": "strat_regime_adaptive_2026_session_regime_combo@1.2.0@1.2.0",
+      "parentSha256": "02fc652d37666cf2a6d939c10a6939a3819377ba2bf8fdc8f08940a974d96467",
+      "generation": 3,
+      "lineagePath": [
+        "strat_regime_adaptive_2026@1.0.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.1.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.2.0@1.2.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.3.0"
+      ],
+      "createdBy": "LLM_DEEPSEEK",
+      "role": "CHALLENGER",
+      "isBaselineMirror": false,
+      "stagingFilePath": "C:\\PROJECTS\\JOSH\\google cloud run\\terunaconnectbot\\src\\strategies\\staging\\strat_regime_adaptive_2026_session_regime_combo_v1.3.0.strategy.js",
+      "sha256": "26d5840a31d8e148b21bf99989b5c2202d84c7f6f73bed27016c149a0f14d6e3",
+      "sourceBytes": 68279,
+      "hypothesis": "The Gen-2 parent's remaining drawdown and fold inconsistency concentrate in two forensically-identified, orthogonal leaks that survive its session-surcharge core. (1) archetypePruning: NY_CASH_ORB (70 trades, +11.5R net, PF 1.36) and LONDON_JUDASKISS (7 trades, -3.82R net, PF 0.28, expectancy -0.546R) are the two session archetypes that bypass the confluence score gate via the hasSessionArchetypeTrigger CHOP override and the isFreshNyOrb VWAP override; LONDON_JUDASKISS is outright negative-expectancy and NY_CASH_ORB's alpha is a stride-1 phase artifact that does not survive the locked 1.00R BE-pad (its 37% win rate means most entries die at BE+2 ticks after the 1.00R MFE trigger). (2) minLotRiskDiscipline: 81.5% of trades are forced to the indivisible 0.10 lot at avg actual risk 1.25% (vs 0.6% target), amplifying drawdown 2.53x; NAS100 alone contributes -1277 USD of the -1529 USD forced-min-lot trough at avg actual risk 1.30% (max 2.46%), while XAUUSD's -255 USD trough is the price of its +23R alpha core. A two-dimension structural patch that (a) disables both session archetypes completely so ONLY the cross-stride REGIME_CONFLUENCE alpha core executes, and (b) adds a CLASS-AWARE dynamic 0.10-lot implied SL USD risk cap inside evaluateSnapshotWithDiagnostics right after buildPlanForInstrument — capping inst.isIndex at <= $90 (0.90% on $10k) while allowing inst.isGold up to <= $155 (never a flat $95-$100 cap that would amputate Gold alpha) — will prune the negative-expectancy archetype tail and the NAS100 min-lot volatility spikes while preserving the parent's winning UTC session surcharge, CHOP/VOL regime gate, and anti-exhaustion band, lifting per-trade expectancy and compressing worst-fold drawdown without touching SL/TP geometry or the locked BE/ratchet interaction.",
+      "changedDimensions": [
+        "archetypePruning",
+        "minLotRiskDiscipline"
+      ],
+      "mutationSummary": "Two-dimension structural patch (3 surgical edits). (1) archetypePruning — inside evaluateConfluenceRules, force hasSessionArchetypeTrigger to false so the CHOP breakout override can never fire, and force strategyArchetype to always be 'REGIME_CONFLUENCE' (both LONDON_JUDASKISS and NY_CASH_ORB are disabled as entry archetypes; their detectors remain in analyzeInstrument for diagnostics only). (2) archetypePruning — inside buildPlanForInstrument, remove the LONDON_JUDASKISS / NY_CASH_ORB stop-loss override branches so every plan uses the structural ATR stop, and force strategyArchetype to 'REGIME_CONFLUENCE'. (3) minLotRiskDiscipline — inside evaluateSnapshotWithDiagnostics immediately after buildPlanForInstrument, compute slDist = Math.abs(plan.entry - plan.stopLoss) and implied 0.10-lot USD risk via the mandated class-aware formula (isIndex ? slDist*2 : isGold ? slDist*10 : isJpyPair ? (slDist/pipSize)*(100/lastClosedPrice) : slDist/pipSize); reject inst.isIndex setups exceeding $90 (0.90% on $10k) and inst.isGold setups exceeding $155 (1.55% on $10k) with reason MIN_LOT_TAIL_RISK, emitting NO volume or riskPercent overrides. Forex is left ungated by this cap (handled by existing friction/score gates). No SL/TP multipliers, minScoreOffset, session surcharge, CHOP ceiling, or anti-exhaustion band are modified.",
+      "state": "REJECTED",
+      "opaqueStatusForLlm": "REJECTED",
+      "llmFeedbackSummary": "STAGE_1_SCREENING (stride=2) rejected: SECURITY_AND_RISK_INTEGRITY: Integrity breach (valid=true, astPassed=true, sandboxErrors=0, riskViolations=1) | WFA_FOLD_CONSISTENCY: Only 1/4 (25%) OOS folds profitable (requires >= 75%) | RISK_ADJUSTED_OUTPERFORMANCE: Did not outperform baseline on risk-adjusted metrics (Exp 0.028R vs -0.013R, PF 1.06 vs req >= 1.15, Sharpe 0.26 vs -0.15, Sortino 0.45 vs -0.25, score delta 0.397) | DRAWDOWN_DISCIPLINE: OOS Max Drawdown exceeds dual hybrid ceiling (chained=7.54%, worstFold=7.55% vs maxAllowedDDPct=4.5%, baseline=12.85%, Tier B cap=4.5%) | STRESS_2X_FRICTION_SURVIVAL: Failed 2.0x spread/slippage stress (NetR -7.45R, PF 0.92, ksFolds=1) | PERTURBATION_STABILITY: Unstable under minor perturbation (1/3 = 33.33%) | ABS_OOS_PROFIT_FACTOR: Combined OOS PF 1.06 (requires >= 1.15) | ABS_STRESS_2X_SURVIVAL: STRESS_2X survived=false, netR=-7.45R, PF=0.92, ksFolds=1 | ABS_PERTURBATION_2_OF_3: Perturbation clean positive=1/3 (requires >= 2 with 0 kill-switch folds) | ABS_DUAL_DRAWDOWN_CAP: chainedDD=7.54%, worstFoldDD=7.55% (requires both <= 4.5%)",
+      "screeningSummary": {
+        "passedGates": 1,
+        "totalGates": 7,
+        "verdict": "REJECTED_STAGE2_ABSOLUTE_FLOOR",
+        "oosTrades": 198,
+        "oosNetR": 5.46,
+        "oosExpectancyR": 0.028,
+        "oosProfitFactor": 1.06,
+        "oosSharpeRatio": 0.26,
+        "oosRiskAdjustedScore": 0.221,
+        "chainedMaxDrawdownPct": 7.54,
+        "worstFoldMaxDrawdownPct": 7.55,
+        "profitableFolds": "1/4",
+        "stress2xSurvived": false,
+        "perturbationSurvivalPct": 33.33
+      },
+      "_sealedAdminOnly": null,
+      "createdAtUtc": "2026-12-02T09:44:19.995Z",
+      "updatedAtUtc": "2026-12-02T09:47:27.033Z",
+      "stateHistory": [
+        {
+          "state": "STAGED",
+          "atUtc": "2026-12-02T09:44:19.995Z",
+          "note": "Registered in isolated staging ledger"
+        },
+        {
+          "state": "SCREENING",
+          "atUtc": "2026-12-02T09:44:20.033Z",
+          "note": "Entering Stage 1 blinded screening (stride=2)"
+        },
+        {
+          "state": "REJECTED",
+          "atUtc": "2026-12-02T09:47:27.033Z",
+          "note": "Failed STAGE_1_SCREENING (1/7)"
+        }
+      ]
+    },
+    "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.3.0": {
+      "strategyKey": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.3.0",
+      "id": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2",
+      "version": "1.3.0",
+      "parentVersionId": "strat_regime_adaptive_2026_session_regime_combo@1.2.0@1.2.0",
+      "parentStrategyId": "strat_regime_adaptive_2026_session_regime_combo@1.2.0@1.2.0",
+      "parentSha256": "02fc652d37666cf2a6d939c10a6939a3819377ba2bf8fdc8f08940a974d96467",
+      "generation": 3,
+      "lineagePath": [
+        "strat_regime_adaptive_2026@1.0.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.1.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.2.0@1.2.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.3.0"
+      ],
+      "createdBy": "LLM_DEEPSEEK",
+      "role": "CHALLENGER",
+      "isBaselineMirror": false,
+      "stagingFilePath": "C:\\PROJECTS\\JOSH\\google cloud run\\terunaconnectbot\\src\\strategies\\staging\\strat_regime_adaptive_2026_session_regime_combo_20bi_c2_v1.3.0.strategy.js",
+      "sha256": "30e8d91a74e643649c3413632b1c0016cfe55660345bdd5dc6249f52db7e977b",
+      "sourceBytes": 66781,
+      "hypothesis": "The Gen-2 parent's remaining drawdown and fold inconsistency concentrate in two forensically-identified, orthogonal leaks that survive its session-surcharge core. (1) archetypePruning: NY_CASH_ORB (70 trades, +11.5R net, PF 1.36) and LONDON_JUDASKISS (7 trades, -3.82R net, PF 0.28, expectancy -0.546R) are the two session archetypes that bypass the confluence score gate via the hasSessionArchetypeTrigger CHOP override and the isFreshNyOrb VWAP override; LONDON_JUDASKISS is outright negative-expectancy and NY_CASH_ORB's alpha is a stride-1 phase artifact that does not survive the locked 1.00R BE-pad (its 37% win rate means most entries die at BE+2 ticks after the 1.00R MFE trigger). (2) frictionAndMacroGate: the worst clusters are tight-SL, counter-HTF setups — USD_MAJORS loses -19.23R with EURUSD -0.69R/trade and NZDUSD -0.48R/trade at SL/spread ratios of 10.8-22.9 versus 26+ on profitable gold — meaning tight structural stops cannot absorb Trive spread drag. A two-dimension structural patch that (a) disables both session archetypes completely so ONLY the cross-stride REGIME_CONFLUENCE alpha core executes, and (b) enforces a dynamic stopLossPips >= 18 * typicalSpreadPips floor inside buildPlanForInstrument PLUS adds a structural class-level inst.isForex score surcharge (+1 to effectiveMinScore when inst.isForex) so high-PF XAUUSD leads while only wide-SL, high-confluence FX setups execute, will prune the negative-expectancy archetype tail and the friction-doomed tight-SL FX entries while preserving the parent's winning UTC session surcharge, CHOP/VOL regime gate, and anti-exhaustion band, lifting per-trade expectancy and compressing worst-fold drawdown without touching SL/TP geometry or the locked BE/ratchet interaction.",
+      "changedDimensions": [
+        "archetypePruning",
+        "frictionAndMacroGate"
+      ],
+      "mutationSummary": "Two-dimension structural patch (4 surgical edits). (1) archetypePruning — inside evaluateConfluenceRules, force hasSessionArchetypeTrigger to false so the CHOP breakout override can never fire, and force strategyArchetype to always be 'REGIME_CONFLUENCE' (both LONDON_JUDASKISS and NY_CASH_ORB are disabled as entry archetypes; their detectors remain in analyzeInstrument for diagnostics only). (2) archetypePruning — inside buildPlanForInstrument, remove the LONDON_JUDASKISS / NY_CASH_ORB stop-loss override branches so every plan uses the structural ATR stop, and force strategyArchetype to 'REGIME_CONFLUENCE'. (3) frictionAndMacroGate — inside buildPlanForInstrument, after the existing stop clamp, compute typicalSpreadPips from instrumentMeta (spreadPips/typicalSpreadPips/medianSpreadPips fallbacks) and enforce a dynamic minimum stop distance of K=18 * typicalSpreadPips (in addition to the existing minSlPips floor), widening the structural stop to the floor (clamped by maxSlAtrMultiplier) rather than emitting a friction-doomed tight stop. (4) frictionAndMacroGate — inside evaluateSnapshotWithDiagnostics, add a structural class-level inst.isForex score surcharge of +1 to effectiveMinScore so only wide-SL, high-confluence FX setups execute while XAUUSD/NAS100 lead. No TP multipliers, minScoreOffset, session surcharge, CHOP ceiling, or anti-exhaustion band are modified. No hardcoded FX pair blacklists or static symbol-direction locks.",
+      "state": "REJECTED",
+      "opaqueStatusForLlm": "REJECTED",
+      "llmFeedbackSummary": "STAGE_1_SCREENING (stride=2) rejected: SECURITY_AND_RISK_INTEGRITY: Integrity breach (valid=true, astPassed=true, sandboxErrors=0, riskViolations=3) | DRAWDOWN_DISCIPLINE: OOS Max Drawdown exceeds dual hybrid ceiling (chained=10.62%, worstFold=9.95% vs maxAllowedDDPct=4.5%, baseline=12.85%, Tier B cap=4.5%) | STRESS_2X_FRICTION_SURVIVAL: Failed 2.0x spread/slippage stress (NetR 28.19R, PF 1.37, ksFolds=3) | PERTURBATION_STABILITY: Unstable under minor perturbation (0/3 = 0%) | ABS_STRESS_2X_SURVIVAL: STRESS_2X survived=false, netR=28.19R, PF=1.37, ksFolds=3 | ABS_PERTURBATION_2_OF_3: Perturbation clean positive=0/3 (requires >= 2 with 0 kill-switch folds) | ABS_DUAL_DRAWDOWN_CAP: chainedDD=10.62%, worstFoldDD=9.95% (requires both <= 4.5%)",
+      "screeningSummary": {
+        "passedGates": 3,
+        "totalGates": 7,
+        "verdict": "REJECTED_STAGE2_ABSOLUTE_FLOOR",
+        "oosTrades": 235,
+        "oosNetR": 40.54,
+        "oosExpectancyR": 0.173,
+        "oosProfitFactor": 1.45,
+        "oosSharpeRatio": 1.77,
+        "oosRiskAdjustedScore": 1.332,
+        "chainedMaxDrawdownPct": 10.62,
+        "worstFoldMaxDrawdownPct": 9.95,
+        "profitableFolds": "3/4",
+        "stress2xSurvived": false,
+        "perturbationSurvivalPct": 0
+      },
+      "_sealedAdminOnly": null,
+      "createdAtUtc": "2026-12-02T09:49:18.753Z",
+      "updatedAtUtc": "2026-12-02T09:50:57.911Z",
+      "stateHistory": [
+        {
+          "state": "STAGED",
+          "atUtc": "2026-12-02T09:49:18.753Z",
+          "note": "Registered in isolated staging ledger"
+        },
+        {
+          "state": "SCREENING",
+          "atUtc": "2026-12-02T09:49:18.794Z",
+          "note": "Entering Stage 1 blinded screening (stride=2)"
+        },
+        {
+          "state": "REJECTED",
+          "atUtc": "2026-12-02T09:50:57.911Z",
+          "note": "Failed STAGE_1_SCREENING (3/7)"
+        }
+      ]
+    },
+    "strat_regime_adaptive_2026_session_regime_combo_4cik_c3@1.3.0": {
+      "strategyKey": "strat_regime_adaptive_2026_session_regime_combo_4cik_c3@1.3.0",
+      "id": "strat_regime_adaptive_2026_session_regime_combo_4cik_c3",
+      "version": "1.3.0",
+      "parentVersionId": "strat_regime_adaptive_2026_session_regime_combo@1.2.0@1.2.0",
+      "parentStrategyId": "strat_regime_adaptive_2026_session_regime_combo@1.2.0@1.2.0",
+      "parentSha256": "02fc652d37666cf2a6d939c10a6939a3819377ba2bf8fdc8f08940a974d96467",
+      "generation": 3,
+      "lineagePath": [
+        "strat_regime_adaptive_2026@1.0.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.1.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.2.0@1.2.0",
+        "strat_regime_adaptive_2026_session_regime_combo_4cik_c3@1.3.0"
+      ],
+      "createdBy": "LLM_DEEPSEEK",
+      "role": "CHALLENGER",
+      "isBaselineMirror": false,
+      "stagingFilePath": "C:\\PROJECTS\\JOSH\\google cloud run\\terunaconnectbot\\src\\strategies\\staging\\strat_regime_adaptive_2026_session_regime_combo_4cik_c3_v1.3.0.strategy.js",
+      "sha256": "c2ed0c03fdeadd3854a6213676b260365926b1392446bb40d0d6d6edfa149e5f",
+      "sourceBytes": 69154,
+      "hypothesis": "The Gen-2 parent's remaining drawdown and fold inconsistency concentrate in two forensically-identified, orthogonal leaks that survive its session-surcharge core. (1) minLotRiskDiscipline: 81.5% of trades are forced to the indivisible 0.10 lot at avg actual risk 1.25% (vs 0.6% target), amplifying drawdown 2.53x; NAS100 alone contributes -1277 USD of the -1529 USD forced-min-lot trough at avg actual risk 1.30% (max 2.46%) while XAUUSD's -255 USD trough is the price of its +23R alpha core. A class-aware 0.10-lot implied SL USD risk gate that disables inst.isIndex entirely (NAS100 drives 72.5% of trough DD with negative R) while allowing inst.isGold up to <= $155 (never a flat $95-$100 cap that would amputate Gold alpha) will prune the NAS100 min-lot volatility spikes without touching Gold. (2) frictionAndMacroGate: the worst clusters are tight-SL, counter-HTF setups — USD_MAJORS loses -19.23R with EURUSD -0.69R/trade and NZDUSD -0.48R/trade at SL/spread ratios of 10.8-22.9 versus 26+ on profitable gold — meaning tight structural stops cannot absorb Trive spread drag. A dynamic stopLossPips >= 18 * typicalSpreadPips floor inside buildPlanForInstrument PLUS a structural class-level inst.isForex score surcharge (+1 to effectiveMinScore when inst.isForex) so only wide-SL, high-confluence FX setups execute will prune friction-doomed tight-SL FX entries while preserving the parent's winning UTC session surcharge, CHOP/VOL regime gate, and anti-exhaustion band, lifting per-trade expectancy and compressing worst-fold drawdown without touching SL/TP geometry or the locked BE/ratchet interaction.",
+      "changedDimensions": [
+        "minLotRiskDiscipline",
+        "frictionAndMacroGate"
+      ],
+      "mutationSummary": "Two-dimension structural patch (3 surgical edits). (1) minLotRiskDiscipline — inside evaluateSnapshotWithDiagnostics immediately after buildPlanForInstrument, compute slDist = Math.abs(plan.entry - plan.stopLoss) and implied 0.10-lot USD risk via the mandated class-aware formula (isIndex ? slDist*2 : isGold ? slDist*10 : isJpyPair ? (slDist/pipSize)*(100/lastClosedPrice) : slDist/pipSize); reject ALL inst.isIndex setups (class-level min-lot DD risk protection, since NAS100 drives 72.5% of trough DD with negative R) and reject inst.isGold setups exceeding $155 (1.55% on $10k) with reason MIN_LOT_TAIL_RISK, emitting NO volume or riskPercent overrides. Forex is left ungated by this cap (handled by the friction/score gates in edit 2/3). (2) frictionAndMacroGate — inside buildPlanForInstrument, after the existing stop clamp, compute typicalSpreadPips from instrumentMeta (spreadPips/typicalSpreadPips/medianSpreadPips fallbacks) and enforce a dynamic minimum stop distance of K=18 * typicalSpreadPips (in addition to the existing minSlPips floor), widening the structural stop to the floor (clamped by maxSlAtrMultiplier) rather than emitting a friction-doomed tight stop. (3) frictionAndMacroGate — inside evaluateSnapshotWithDiagnostics, add a structural class-level inst.isForex score surcharge of +1 to effectiveMinScore so only wide-SL, high-confluence FX setups execute while XAUUSD leads. No TP multipliers, minScoreOffset, session surcharge, CHOP ceiling, or anti-exhaustion band are modified. No hardcoded FX pair blacklists or static symbol-direction locks.",
+      "state": "REJECTED",
+      "opaqueStatusForLlm": "REJECTED",
+      "llmFeedbackSummary": "STAGE_1_SCREENING (stride=2) rejected: SECURITY_AND_RISK_INTEGRITY: Integrity breach (valid=true, astPassed=true, sandboxErrors=0, riskViolations=2) | WFA_FOLD_CONSISTENCY: Only 1/4 (25%) OOS folds profitable (requires >= 75%) | DRAWDOWN_DISCIPLINE: OOS Max Drawdown exceeds dual hybrid ceiling (chained=9.58%, worstFold=9.75% vs maxAllowedDDPct=4.5%, baseline=12.85%, Tier B cap=4.5%) | STRESS_2X_FRICTION_SURVIVAL: Failed 2.0x spread/slippage stress (NetR 4.96R, PF 1.05, ksFolds=1) | PERTURBATION_STABILITY: Unstable under minor perturbation (0/3 = 0%) | ABS_STRESS_2X_SURVIVAL: STRESS_2X survived=false, netR=4.96R, PF=1.05, ksFolds=1 | ABS_PERTURBATION_2_OF_3: Perturbation clean positive=0/3 (requires >= 2 with 0 kill-switch folds) | ABS_DUAL_DRAWDOWN_CAP: chainedDD=9.58%, worstFoldDD=9.75% (requires both <= 4.5%)",
+      "screeningSummary": {
+        "passedGates": 2,
+        "totalGates": 7,
+        "verdict": "REJECTED_STAGE2_ABSOLUTE_FLOOR",
+        "oosTrades": 204,
+        "oosNetR": 18.15,
+        "oosExpectancyR": 0.089,
+        "oosProfitFactor": 1.21,
+        "oosSharpeRatio": 0.83,
+        "oosRiskAdjustedScore": 0.659,
+        "chainedMaxDrawdownPct": 9.58,
+        "worstFoldMaxDrawdownPct": 9.75,
+        "profitableFolds": "1/4",
+        "stress2xSurvived": false,
+        "perturbationSurvivalPct": 0
+      },
+      "_sealedAdminOnly": null,
+      "createdAtUtc": "2026-12-02T09:51:07.869Z",
+      "updatedAtUtc": "2026-12-02T09:54:11.033Z",
+      "stateHistory": [
+        {
+          "state": "STAGED",
+          "atUtc": "2026-12-02T09:51:07.869Z",
+          "note": "Registered in isolated staging ledger"
+        },
+        {
+          "state": "SCREENING",
+          "atUtc": "2026-12-02T09:51:07.908Z",
+          "note": "Entering Stage 1 blinded screening (stride=2)"
+        },
+        {
+          "state": "REJECTED",
+          "atUtc": "2026-12-02T09:54:11.033Z",
+          "note": "Failed STAGE_1_SCREENING (2/7)"
+        }
+      ]
+    },
+    "strat_regime_adaptive_2026_session_regime_combo_rqt8_c2@1.4.0": {
+      "strategyKey": "strat_regime_adaptive_2026_session_regime_combo_rqt8_c2@1.4.0",
+      "id": "strat_regime_adaptive_2026_session_regime_combo_rqt8_c2",
+      "version": "1.4.0",
+      "parentVersionId": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.3.0",
+      "parentStrategyId": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.3.0",
+      "parentSha256": "30e8d91a74e643649c3413632b1c0016cfe55660345bdd5dc6249f52db7e977b",
+      "generation": 4,
+      "lineagePath": [
+        "strat_regime_adaptive_2026@1.0.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.1.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.2.0@1.2.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.3.0",
+        "strat_regime_adaptive_2026_session_regime_combo_rqt8_c2@1.4.0"
+      ],
+      "createdBy": "LLM_DEEPSEEK",
+      "role": "CHALLENGER",
+      "isBaselineMirror": false,
+      "stagingFilePath": "C:\\PROJECTS\\JOSH\\google cloud run\\terunaconnectbot\\src\\strategies\\staging\\strat_regime_adaptive_2026_session_regime_combo_rqt8_c2_v1.4.0.strategy.js",
+      "sha256": "a28efec8ed3192ab79fd6395e007288524ae13183f686d323aea10111c35a225",
+      "sourceBytes": 68913,
+      "hypothesis": "The Gen-3 parent's residual drawdown and fold inconsistency (worst-fold MaxDD 9.61%, chained 12.74%, 3/4 profitable folds, kill-switch tripped in 3/4 folds, 0/3 perturbation survival) are driven by entries admitted precisely during sudden volatility-expansion shocks: when ATR has just expanded (short 14-bar True Range far above the 100-bar baseline) or a single closed bar prints an outsized range, the structural stop is placed inside an unstable volatility regime, so the locked 1.00R BE-pad and 1.30R mid-ratchet are only reached after an outsized adverse excursion — the classic shock-entry signature that dominates the NAS100/XAUUSD trough contributions. A single strictly STATIONARY relative volatility-shock shield inside evaluateSnapshotWithDiagnostics immediately after buildPlanForInstrument, computing atrVolRatio = mean(TR,14)/mean(TR,100) and barShockRatio = (lastBar.high - lastBar.low)/mean(TR,14) directly from inst.closedCandles, and rejecting setups when atrVolRatio > 1.35 OR barShockRatio > 2.5 OR analysis.shockwave?.active with reason VOLATILITY_SHOCK_EXPANSION_GATE, will prune shock-expanded entries while preserving the parent's proven REGIME_CONFLUENCE entry indicators, UTC session surcharges, FX confluence surcharge, CHOP/VOL regime gate, anti-exhaustion band, friction stop floor, and SL/TP geometry. Only scale-invariant ratios are used (no nominal dollar/pip/point caps), so the gate remains stationary as Gold and indices appreciate.",
+      "changedDimensions": [
+        "volatilityShockCeiling"
+      ],
+      "mutationSummary": "One-dimension structural patch (1 surgical edit). volatilityShockCeiling — inside evaluateSnapshotWithDiagnostics immediately after the `if (!plan) { ... continue; }` block, compute from inst.closedCandles (closed bars only) a short 14-bar mean True Range and a 100-bar baseline mean True Range, derive atrVolRatio = shortTr14 / baseTr100 and barShockRatio = (lastBar.high - lastBar.low) / shortTr14, and reject the setup when atrVolRatio > 1.35 OR barShockRatio > 2.5 OR analysis.shockwave?.active, emitting a diagnostics entry with rejectedReason 'VOLATILITY_SHOCK_EXPANSION_GATE' and continuing with NO intent and NO volume/riskPercent overrides. All entry indicators, session surcharges, FX confluence surcharge, CHOP/VOL regime gate, anti-exhaustion band, friction stop floor, and TP multipliers are untouched. No hardcoded nominal dollar/pip/point ceilings, no weekday bans, no symbol-direction locks.",
+      "deploymentProfile": null,
+      "state": "REJECTED_STAGE2_ABSOLUTE_FLOOR",
+      "opaqueStatusForLlm": "REJECTED_STAGE2_ABSOLUTE_FLOOR",
+      "llmFeedbackSummary": "Phase 4G stride=1 dual-scenario audit: best M2_25K_NATIVE_010 (3/7 gates, DD 11.77%/9.78%)",
+      "screeningSummary": {
+        "bestScenarioId": "M2_25K_NATIVE_010",
+        "passedGates": 3,
+        "totalGates": 7,
+        "verdict": "REJECTED_STAGE2_ABSOLUTE_FLOOR",
+        "oosTrades": 436,
+        "oosNetR": 46.3,
+        "oosExpectancyR": 0.106,
+        "oosProfitFactor": 1.25,
+        "oosSharpeRatio": 1.46,
+        "oosRiskAdjustedScore": 0.921,
+        "chainedMaxDrawdownPct": 11.77,
+        "worstFoldMaxDrawdownPct": 9.78,
+        "profitableFolds": "3/4",
+        "stress2xSurvived": false,
+        "perturbationSurvivalPct": 0
+      },
+      "_sealedAdminOnly": null,
+      "createdAtUtc": "2026-12-02T10:37:19.101Z",
+      "updatedAtUtc": "2026-12-02T11:13:01.567Z",
+      "stateHistory": [
+        {
+          "state": "STAGED",
+          "atUtc": "2026-12-02T10:37:19.101Z",
+          "note": "Registered in isolated staging ledger"
+        },
+        {
+          "state": "REJECTED_STAGE2_ABSOLUTE_FLOOR",
+          "atUtc": "2026-12-02T11:13:01.567Z",
+          "note": "Phase 4G Stage-2 dual-scenario screening (M2_25K_NATIVE_010)"
+        }
+      ]
+    },
+    "strat_regime_adaptive_2026_session_regime_combo_vs4@1.4.0": {
+      "strategyKey": "strat_regime_adaptive_2026_session_regime_combo_vs4@1.4.0",
+      "id": "strat_regime_adaptive_2026_session_regime_combo_vs4",
+      "version": "1.4.0",
+      "parentVersionId": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.3.0",
+      "parentStrategyId": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.3.0",
+      "parentSha256": "30e8d91a74e643649c3413632b1c0016cfe55660345bdd5dc6249f52db7e977b",
+      "generation": 4,
+      "lineagePath": [
+        "strat_regime_adaptive_2026@1.0.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.1.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.2.0@1.2.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.3.0",
+        "strat_regime_adaptive_2026_session_regime_combo_vs4@1.4.0"
+      ],
+      "createdBy": "LLM_DEEPSEEK",
+      "role": "CHALLENGER",
+      "isBaselineMirror": false,
+      "stagingFilePath": "C:\\PROJECTS\\JOSH\\google cloud run\\terunaconnectbot\\src\\strategies\\staging\\strat_regime_adaptive_2026_session_regime_combo_vs4_v1.4.0.strategy.js",
+      "sha256": "138ffbce160531f513330d83d75e61a7c816b89862df1a2aeff6823dfcfad876",
+      "sourceBytes": 69251,
+      "hypothesis": "The Gen-3 parent's residual drawdown and fold inconsistency (worst-fold MaxDD 9.61%, chained 12.74%, 3/4 profitable folds, kill-switch tripped in 3/4 folds, 0/3 perturbation survival) are driven by entries admitted precisely during sudden volatility-expansion shocks: when the structural stop is disproportionately wide relative to price (shock-expanded ATR) or when short-horizon True Range has just expanded far above its 100-bar baseline, the locked 1.00R BE-pad and 1.30R mid-ratchet are only reached after an outsized adverse excursion — the classic shock-entry signature dominating the NAS100/XAUUSD trough contributions. A single strictly STATIONARY combined volatility-shock shield inside evaluateSnapshotWithDiagnostics immediately after buildPlanForInstrument, computing (1) slPctOfPrice = |entry - stopLoss| / max(|entry|, 1e-9) with asset-class relative caps (Gold 0.0072, Index 0.0062, Forex 0.0058) and (2) atrVolRatio = mean(TR,14)/mean(TR,100) from inst.closedCandles with barShockRatio = (lastBar.high - lastBar.low)/shortTr14, rejecting setups when atrVolRatio > 1.38 OR barShockRatio > 2.6 with reason VOLATILITY_SHOCK_REGIME_SHIELD, will prune shock-expanded entries while preserving the parent's proven REGIME_CONFLUENCE entry indicators, UTC session surcharges, FX confluence surcharge, CHOP/VOL regime gate, anti-exhaustion band, friction stop floor, and SL/TP geometry. Only scale-invariant ratios are used (no nominal dollar/pip/point caps), so the gate remains stationary as Gold and indices appreciate.",
+      "changedDimensions": [
+        "volatilityShockCeiling",
+        "regimeGate"
+      ],
+      "mutationSummary": "Two-dimension structural patch (1 surgical edit). volatilityShockCeiling + regimeGate — inside evaluateSnapshotWithDiagnostics immediately after the `if (!plan) { ... continue; }` block, compute from inst.closedCandles (closed bars only) a short 14-bar mean True Range and a 100-bar baseline mean True Range, derive atrVolRatio = shortTr14 / baseTr100 and barShockRatio = (lastBar.high - lastBar.low) / shortTr14, and compute slPctOfPrice = Math.abs(Number(plan.entry) - Number(plan.stopLoss)) / Math.max(Math.abs(Number(plan.entry)), 1e-9) with a scale-invariant asset-class cap (inst.isGold -> 0.0072, inst.isIndex -> 0.0062, inst.isForex -> 0.0058, else 0.0075). Reject the setup when atrVolRatio > 1.38 OR barShockRatio > 2.6 OR slPctOfPrice exceeds the class cap, emitting a diagnostics entry with rejectedReason 'VOLATILITY_SHOCK_REGIME_SHIELD' and continuing with NO intent and NO volume/riskPercent overrides. All entry indicators, session surcharges, FX confluence surcharge, CHOP/VOL regime gate, anti-exhaustion band, friction stop floor, and TP multipliers are untouched. No hardcoded nominal dollar/pip/point ceilings, no weekday bans, no symbol-direction locks.",
+      "deploymentProfile": null,
+      "state": "REJECTED_STAGE2_ABSOLUTE_FLOOR",
+      "opaqueStatusForLlm": "REJECTED_STAGE2_ABSOLUTE_FLOOR",
+      "llmFeedbackSummary": "Phase 4G stride=1 dual-scenario audit: best M2_25K_NATIVE_010 (2/7 gates, DD 11.87%/9.75%)",
+      "screeningSummary": {
+        "bestScenarioId": "M2_25K_NATIVE_010",
+        "passedGates": 2,
+        "totalGates": 7,
+        "verdict": "REJECTED_STAGE2_ABSOLUTE_FLOOR",
+        "oosTrades": 472,
+        "oosNetR": 41.3,
+        "oosExpectancyR": 0.088,
+        "oosProfitFactor": 1.2,
+        "oosSharpeRatio": 1.19,
+        "oosRiskAdjustedScore": 0.747,
+        "chainedMaxDrawdownPct": 11.87,
+        "worstFoldMaxDrawdownPct": 9.75,
+        "profitableFolds": "2/4",
+        "stress2xSurvived": false,
+        "perturbationSurvivalPct": 33.33
+      },
+      "_sealedAdminOnly": null,
+      "createdAtUtc": "2026-12-02T10:37:26.325Z",
+      "updatedAtUtc": "2026-12-02T11:13:01.570Z",
+      "stateHistory": [
+        {
+          "state": "STAGED",
+          "atUtc": "2026-12-02T10:37:26.325Z",
+          "note": "Registered in isolated staging ledger"
+        },
+        {
+          "state": "REJECTED_STAGE2_ABSOLUTE_FLOOR",
+          "atUtc": "2026-12-02T11:13:01.570Z",
+          "note": "Phase 4G Stage-2 dual-scenario screening (M2_25K_NATIVE_010)"
+        }
+      ]
+    },
+    "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.4.0": {
+      "strategyKey": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.4.0",
+      "id": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2",
+      "version": "1.4.0",
+      "parentVersionId": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.3.0",
+      "parentStrategyId": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.3.0",
+      "parentSha256": "30e8d91a74e643649c3413632b1c0016cfe55660345bdd5dc6249f52db7e977b",
+      "generation": 4,
+      "lineagePath": [
+        "strat_regime_adaptive_2026@1.0.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.1.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.2.0@1.2.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.3.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.4.0"
+      ],
+      "createdBy": "LLM_DEEPSEEK",
+      "role": "CHALLENGER",
+      "isBaselineMirror": false,
+      "stagingFilePath": "C:\\PROJECTS\\JOSH\\google cloud run\\terunaconnectbot\\src\\strategies\\staging\\strat_regime_adaptive_2026_session_regime_combo_20bi_c2_v1.4.0.strategy.js",
+      "sha256": "ae75eaa785d5ee8bf26843965da9dade8240fa489c6960aa12ea43acd8eaa0b2",
+      "sourceBytes": 67212,
+      "hypothesis": "The Gen-3 parent's residual drawdown and fold inconsistency (worst-fold MaxDD 9.61%, chained 12.74%, 3/4 profitable folds, kill-switch tripped in 3/4 folds, 0/3 perturbation survival) are driven by entries admitted precisely when the structural stop is disproportionately wide relative to price — the shock-expanded ATR signature where the locked 1.00R BE-pad and 1.30R mid-ratchet are only reached after an outsized adverse excursion, dominating the NAS100/XAUUSD trough contributions. A single strictly STATIONARY relative stop-width shock ceiling inside evaluateSnapshotWithDiagnostics immediately after buildPlanForInstrument, computing slPctOfPrice = |entry - stopLoss| / max(|entry|, 1e-9) and rejecting setups exceeding asset-class relative caps (Gold 0.0068, Index 0.0060, Forex 0.0055) with reason VOLATILITY_SHOCK_SL_PCT_CAP, will prune shock-expanded entries while preserving the parent's proven REGIME_CONFLUENCE entry indicators, UTC session surcharges, FX confluence surcharge, CHOP/VOL regime gate, anti-exhaustion band, friction stop floor, and SL/TP geometry. Only a scale-invariant price ratio is used (no nominal dollar/pip/point caps), so the gate remains stationary as Gold and indices appreciate.",
+      "changedDimensions": [
+        "volatilityShockCeiling"
+      ],
+      "mutationSummary": "One-dimension structural patch (1 surgical edit). volatilityShockCeiling — inside evaluateSnapshotWithDiagnostics immediately after the `if (!plan) { ... continue; }` block, compute slPctOfPrice = Math.abs(Number(plan.entry) - Number(plan.stopLoss)) / Math.max(Math.abs(Number(plan.entry)), 1e-9) and a scale-invariant asset-class cap (inst.isGold -> 0.0068, inst.isIndex -> 0.0060, inst.isForex -> 0.0055, else 0.0075); reject the setup when slPctOfPrice exceeds the class cap, emitting a diagnostics entry with rejectedReason 'VOLATILITY_SHOCK_SL_PCT_CAP' and continuing with NO intent and NO volume/riskPercent overrides. All entry indicators, session surcharges, FX confluence surcharge, CHOP/VOL regime gate, anti-exhaustion band, friction stop floor, and TP multipliers are untouched. No hardcoded nominal dollar/pip/point ceilings, no weekday bans, no symbol-direction locks.",
+      "deploymentProfile": null,
+      "state": "REJECTED_STAGE2_ABSOLUTE_FLOOR",
+      "opaqueStatusForLlm": "REJECTED_STAGE2_ABSOLUTE_FLOOR",
+      "llmFeedbackSummary": "Phase 4G stride=1 dual-scenario audit: best M2_25K_NATIVE_010 (3/7 gates, DD 11.57%/9.92%)",
+      "screeningSummary": {
+        "bestScenarioId": "M2_25K_NATIVE_010",
+        "passedGates": 3,
+        "totalGates": 7,
+        "verdict": "REJECTED_STAGE2_ABSOLUTE_FLOOR",
+        "oosTrades": 498,
+        "oosNetR": 51.08,
+        "oosExpectancyR": 0.103,
+        "oosProfitFactor": 1.24,
+        "oosSharpeRatio": 1.4,
+        "oosRiskAdjustedScore": 0.891,
+        "chainedMaxDrawdownPct": 11.57,
+        "worstFoldMaxDrawdownPct": 9.92,
+        "profitableFolds": "3/4",
+        "stress2xSurvived": false,
+        "perturbationSurvivalPct": 33.33
+      },
+      "_sealedAdminOnly": null,
+      "createdAtUtc": "2026-12-02T10:41:13.270Z",
+      "updatedAtUtc": "2026-12-02T11:13:01.572Z",
+      "stateHistory": [
+        {
+          "state": "STAGED",
+          "atUtc": "2026-12-02T10:41:13.270Z",
+          "note": "Registered in isolated staging ledger"
+        },
+        {
+          "state": "REJECTED_STAGE2_ABSOLUTE_FLOOR",
+          "atUtc": "2026-12-02T11:13:01.572Z",
+          "note": "Phase 4G Stage-2 dual-scenario screening (M2_25K_NATIVE_010)"
+        }
+      ]
+    },
+    "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.5.0": {
+      "strategyKey": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.5.0",
+      "id": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2",
+      "version": "1.5.0",
+      "parentVersionId": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.4.0",
+      "parentStrategyId": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.4.0",
+      "parentSha256": "ae75eaa785d5ee8bf26843965da9dade8240fa489c6960aa12ea43acd8eaa0b2",
+      "generation": 5,
+      "lineagePath": [
+        "strat_regime_adaptive_2026@1.0.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.1.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.2.0@1.2.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.3.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.4.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.5.0"
+      ],
+      "createdBy": "LLM_DEEPSEEK",
+      "role": "CHALLENGER",
+      "isBaselineMirror": false,
+      "stagingFilePath": "C:\\PROJECTS\\JOSH\\google cloud run\\terunaconnectbot\\src\\strategies\\staging\\strat_regime_adaptive_2026_session_regime_combo_20bi_c2_v1.5.0.strategy.js",
+      "sha256": "777241aef38240091642a06859b768e01104c244505ca536fd9597bf3b3bc29a",
+      "sourceBytes": 69131,
+      "hypothesis": "Blinded OOS forensics on the Gen-4 parent prove ALL alpha comes from expanding/trending volatility regimes (CLEAN_TREND: 128 trades, +25.29R, PF 1.50; VOLATILITY_SHOCK: 38 trades, +14.53R, PF 2.17, 1.78% DD), while ALL drawdown (FULL_IS 2024-05-17 HWM killswitch breach AND the Fold-4 5.34% trough cluster) comes from dead-volatility COMPRESSED_BREAKOUT (102 trades, -9.89R, PF 0.81, 7.34% DD, volPercentile 0.5-22.5) and MEAN_REVERT_CHOP (9 trades, -2.08R, PF 0.50). A single stateless micro-adaptive regime gate inside evaluateSnapshotWithDiagnostics immediately after buildPlanForInstrument, calling toolkit.classifyAdaptiveRegime(inst.closedCandles) and rejecting entries when regime === 'MEAN_REVERT_CHOP' OR (regime === 'COMPRESSED_BREAKOUT' AND (volPercentile === null OR volPercentile <= 28 OR volRatio < 0.82)) with reason ADAPTIVE_DEAD_VOL_OR_CHOP_STAND_DOWN, will prune the dead-volatility and chop entry population while preserving the parent's proven REGIME_CONFLUENCE entry indicators, UTC session surcharges, FX confluence surcharge, CHOP/VOL regime gate, anti-exhaustion band, friction stop floor, VOLATILITY_SHOCK_SL_PCT_CAP, and SL/TP geometry. CLEAN_TREND and VOLATILITY_SHOCK are explicitly never blocked, so the alpha core is preserved intact while the negative-expectancy tail is amputated, lifting per-trade expectancy and compressing worst-fold drawdown.",
+      "changedDimensions": [
+        "adaptiveRegimeClassifier"
+      ],
+      "mutationSummary": "One-dimension structural patch (1 surgical edit). adaptiveRegimeClassifier — inside evaluateSnapshotWithDiagnostics immediately after the existing VOLATILITY_SHOCK_SL_PCT_CAP block (after the `if (Number.isFinite(slPctOfPrice) && slPctOfPrice > slPctCap) { ... continue; }` guard), call toolkit.classifyAdaptiveRegime(inst.closedCandles) defensively (try/catch-free null-safe access), read adaptive.regime / adaptive.volPercentile / adaptive.volRatio, and reject the setup when adaptive.regime === 'MEAN_REVERT_CHOP' OR (adaptive.regime === 'COMPRESSED_BREAKOUT' AND (adaptive.volPercentile === null OR adaptive.volPercentile <= 28 OR (adaptive.volRatio !== null AND adaptive.volRatio < 0.82))), emitting a diagnostics entry with rejectedReason 'ADAPTIVE_DEAD_VOL_OR_CHOP_STAND_DOWN' and continuing with NO intent and NO volume/riskPercent overrides. CLEAN_TREND and VOLATILITY_SHOCK regimes are never blocked. All entry indicators, session surcharges, FX confluence surcharge, CHOP/VOL regime gate, anti-exhaustion band, friction stop floor, VOLATILITY_SHOCK_SL_PCT_CAP, and TP multipliers are untouched. No hardcoded nominal dollar/pip/point ceilings, no weekday bans, no symbol-direction locks.",
+      "deploymentProfile": null,
+      "state": "STAGED",
+      "opaqueStatusForLlm": "STAGED",
+      "llmFeedbackSummary": null,
+      "screeningSummary": null,
+      "_sealedAdminOnly": null,
+      "createdAtUtc": "2026-12-02T12:23:01.585Z",
+      "updatedAtUtc": "2026-12-02T12:23:01.585Z",
+      "stateHistory": [
+        {
+          "state": "STAGED",
+          "atUtc": "2026-12-02T12:23:01.585Z",
+          "note": "Registered in isolated staging ledger"
+        }
+      ]
+    },
+    "strat_regime_adaptive_2026_session_regime_combo_20bi_c2_jwwb_c2@1.5.0": {
+      "strategyKey": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2_jwwb_c2@1.5.0",
+      "id": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2_jwwb_c2",
+      "version": "1.5.0",
+      "parentVersionId": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.4.0",
+      "parentStrategyId": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.4.0",
+      "parentSha256": "ae75eaa785d5ee8bf26843965da9dade8240fa489c6960aa12ea43acd8eaa0b2",
+      "generation": 5,
+      "lineagePath": [
+        "strat_regime_adaptive_2026@1.0.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.1.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.2.0@1.2.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.3.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.4.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2_jwwb_c2@1.5.0"
+      ],
+      "createdBy": "LLM_DEEPSEEK",
+      "role": "CHALLENGER",
+      "isBaselineMirror": false,
+      "stagingFilePath": "C:\\PROJECTS\\JOSH\\google cloud run\\terunaconnectbot\\src\\strategies\\staging\\strat_regime_adaptive_2026_session_regime_combo_20bi_c2_jwwb_c2_v1.5.0.strategy.js",
+      "sha256": "34cb43a22af20395c9503f70da5857aafc49d45f82265f88bb2b31f57c370eed",
+      "sourceBytes": 69082,
+      "hypothesis": "Blinded OOS forensics on the Gen-4 parent (ae75eaa7) show the FULL_IS HWM breach (2024-05-17) and the Fold-4 5.34% trough cluster are driven by entries admitted in dead low-volatility compression (volRatio 0.59-0.82, volPercentile 0.5-22.5, e.g. the 2024-05-06 XAUUSD SELL at volRatio 0.653 and the 2026-01-06 XAUUSD BUY at volRatio 0.702) AND by occasional wide-SL spikes (slPctOfPrice 0.0059-0.0062 on Gold, e.g. the 2025-12-23 XAUUSD SELL at 0.0062 and the 2026-01-13 XAUUSD BUY at 0.0060). A single strictly STATIONARY volatility envelope upgrade inside evaluateSnapshotWithDiagnostics immediately after buildPlanForInstrument — (1) tightening the asset-class relative stop ceiling to Gold 0.0060 / Index 0.0055 / Forex 0.0050, and (2) computing a stateless trailing short-14 vs baseline-100 True Range expansion ratio (atrVolRatio) from inst.closedCandles and rejecting dead-volatility compression entries where atrVolRatio < 0.82 with reason VOLATILITY_ENVELOPE_OUT_OF_BAND — will prune the dead-vol compression and wide-SL spike population while preserving the parent's proven REGIME_CONFLUENCE entry indicators, UTC session surcharges, FX confluence surcharge, CHOP/VOL regime gate, anti-exhaustion band, friction stop floor, and SL/TP geometry. Expanding-volatility trend entries (atrVolRatio >= 0.82) are explicitly preserved, so the CLEAN_TREND/VOLATILITY_SHOCK alpha core is untouched. Only scale-invariant ratios are used (no nominal dollar/pip/point caps), so the gate remains stationary as Gold and indices appreciate.",
+      "changedDimensions": [
+        "volatilityShockCeiling"
+      ],
+      "mutationSummary": "One-dimension structural patch (1 surgical edit). volatilityShockCeiling — inside evaluateSnapshotWithDiagnostics immediately after the existing VOLATILITY_SHOCK_SL_PCT_CAP block, tighten the asset-class relative stop ceiling to (inst.isGold ? 0.0060 : (inst.isIndex ? 0.0055 : (inst.isForex ? 0.0050 : 0.0068))), and add a stateless trailing short-14 vs baseline-100 True Range expansion ratio computed directly from inst.closedCandles (closed bars only): atrVolRatio = mean(TR,14) / mean(TR,100); reject the setup when atrVolRatio < 0.82 (dead-volatility compression) OR slPctOfPrice exceeds the tightened class cap, emitting a diagnostics entry with rejectedReason 'VOLATILITY_ENVELOPE_OUT_OF_BAND' and continuing with NO intent and NO volume/riskPercent overrides. Expanding-volatility entries (atrVolRatio >= 0.82) are preserved. All entry indicators, session surcharges, FX confluence surcharge, CHOP/VOL regime gate, anti-exhaustion band, friction stop floor, and TP multipliers are untouched. No hardcoded nominal dollar/pip/point ceilings, no weekday bans, no symbol-direction locks.",
+      "deploymentProfile": null,
+      "state": "STAGED",
+      "opaqueStatusForLlm": "STAGED",
+      "llmFeedbackSummary": null,
+      "screeningSummary": null,
+      "_sealedAdminOnly": null,
+      "createdAtUtc": "2026-12-02T12:23:12.204Z",
+      "updatedAtUtc": "2026-12-02T12:23:12.204Z",
+      "stateHistory": [
+        {
+          "state": "STAGED",
+          "atUtc": "2026-12-02T12:23:12.204Z",
+          "note": "Registered in isolated staging ledger"
+        }
+      ]
+    },
+    "strat_regime_adaptive_2026_session_regime_combo_20bi_c2_k33f_c3@1.5.0": {
+      "strategyKey": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2_k33f_c3@1.5.0",
+      "id": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2_k33f_c3",
+      "version": "1.5.0",
+      "parentVersionId": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.4.0",
+      "parentStrategyId": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.4.0",
+      "parentSha256": "ae75eaa785d5ee8bf26843965da9dade8240fa489c6960aa12ea43acd8eaa0b2",
+      "generation": 5,
+      "lineagePath": [
+        "strat_regime_adaptive_2026@1.0.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.1.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.2.0@1.2.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.3.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.4.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2_k33f_c3@1.5.0"
+      ],
+      "createdBy": "LLM_DEEPSEEK",
+      "role": "CHALLENGER",
+      "isBaselineMirror": false,
+      "stagingFilePath": "C:\\PROJECTS\\JOSH\\google cloud run\\terunaconnectbot\\src\\strategies\\staging\\strat_regime_adaptive_2026_session_regime_combo_20bi_c2_k33f_c3_v1.5.0.strategy.js",
+      "sha256": "fde8d623a03927edf085181c88adf67586dad726a05a4eb2636c9b83ba84c43c",
+      "sourceBytes": 68383,
+      "hypothesis": "Blinded OOS forensics on the Gen-4 parent (ae75eaa7) prove ALL alpha comes from CLEAN_TREND (+25.29R, PF 1.50) and VOLATILITY_SHOCK (+14.53R, PF 2.17), while ALL drawdown (FULL_IS 2024-05-17 HWM killswitch breach AND the Fold-4 5.34% trough cluster) is driven by COMPRESSED_BREAKOUT (102 trades, -9.89R, PF 0.81, 7.34% DD) and MEAN_REVERT_CHOP (9 trades, -2.08R, PF 0.50). A focused 2-dimension stationary closure inside evaluateSnapshotWithDiagnostics immediately after buildPlanForInstrument — (1) tightening the asset-class relative stop ceiling to Gold 0.0061 / Index 0.0056 / Forex 0.0052, and (2) calling toolkit.classifyAdaptiveRegime(inst.closedCandles) and rejecting entries whose regime is MEAN_REVERT_CHOP or COMPRESSED_BREAKOUT with reason ADAPTIVE_REGIME_COMPRESSION_CHOP_BLOCK — will amputate the negative-expectancy regime tail while explicitly preserving CLEAN_TREND and VOLATILITY_SHOCK entries, the parent's REGIME_CONFLUENCE entry indicators, UTC session surcharges, FX confluence surcharge, CHOP/VOL regime gate, anti-exhaustion band, friction stop floor, and SL/TP geometry. Only scale-invariant ratios and stateless regime classification are used (no nominal dollar/pip/point caps, no weekday bans, no symbol-direction locks), so the gate remains stationary as Gold and indices appreciate.",
+      "changedDimensions": [
+        "adaptiveRegimeClassifier",
+        "volatilityShockCeiling"
+      ],
+      "mutationSummary": "Two-dimension structural patch (1 surgical edit). adaptiveRegimeClassifier + volatilityShockCeiling — inside evaluateSnapshotWithDiagnostics, replace the existing VOLATILITY_SHOCK_SL_PCT_CAP block with: (a) tightened asset-class relative stop ceiling slPctCap = (inst.isGold ? 0.0061 : (inst.isIndex ? 0.0056 : (inst.isForex ? 0.0052 : 0.0070))) rejecting with reason VOLATILITY_SHOCK_SL_PCT_CAP; (b) a stateless adaptive regime gate that calls toolkit.classifyAdaptiveRegime(inst.closedCandles) defensively (null-safe, no try/catch), reads adaptive.regime, and rejects when adaptive.regime === 'MEAN_REVERT_CHOP' OR adaptive.regime === 'COMPRESSED_BREAKOUT' with reason ADAPTIVE_REGIME_COMPRESSION_CHOP_BLOCK, emitting NO intent and NO volume/riskPercent overrides. CLEAN_TREND and VOLATILITY_SHOCK regimes are never blocked, preserving the parent alpha core. All entry indicators, session surcharges, FX confluence surcharge, CHOP/VOL regime gate, anti-exhaustion band, friction stop floor, and TP multipliers are untouched. No hardcoded nominal dollar/pip/point ceilings, no weekday bans, no symbol-direction locks.",
+      "deploymentProfile": {
+        "scenarioId": "M2_25K_NATIVE_010_EX_NAS100",
+        "initialEquityUsd": 25000,
+        "minLot": 0.1,
+        "lotStep": 0.1,
+        "excludeSymbols": [
+          "NAS100"
+        ]
+      },
+      "state": "SHADOW",
+      "opaqueStatusForLlm": "PROMOTED_TO_SHADOW",
+      "llmFeedbackSummary": "Promoted to Shadow Mode (virtual paper ledger).",
+      "screeningSummary": {
+        "scenarioId": "M2_25K_NATIVE_010_EX_NAS100",
+        "initialEquityUsd": 25000,
+        "minLot": 0.1,
+        "lotStep": 0.1,
+        "excludeSymbols": [
+          "NAS100"
+        ],
+        "passedGates": 7,
+        "totalGates": 7,
+        "verdict": "PASS_SCREENING",
+        "oosTrades": 165,
+        "oosNetR": 40.69,
+        "oosExpectancyR": 0.247,
+        "oosProfitFactor": 1.69,
+        "oosSharpeRatio": 2.12,
+        "oosRiskAdjustedScore": 2.629,
+        "chainedMaxDrawdownPct": 2.84,
+        "worstFoldMaxDrawdownPct": 2.84,
+        "profitableFolds": "4/4",
+        "stress2xSurvived": true,
+        "perturbationSurvivalPct": 100
+      },
+      "_sealedAdminOnly": {
+        "trades": 67,
+        "netR": 17.36,
+        "profitFactor": 1.69,
+        "maxDrawdownPct": 3.78,
+        "killSwitchTripped": false,
+        "sandboxErrors": 0,
+        "riskViolationsCount": 0,
+        "expectancyR": 0.259,
+        "scenarioId": "M2_25K_NATIVE_010_EX_NAS100",
+        "initialEquityUsd": 25000,
+        "minLot": 0.1,
+        "lotStep": 0.1,
+        "excludeSymbols": [
+          "NAS100"
+        ]
+      },
+      "createdAtUtc": "2026-12-02T12:23:20.236Z",
+      "updatedAtUtc": "2026-12-02T12:55:51.775Z",
+      "stateHistory": [
+        {
+          "state": "STAGED",
+          "atUtc": "2026-12-02T12:23:20.236Z",
+          "note": "Registered in isolated staging ledger"
+        },
+        {
+          "state": "SHADOW",
+          "atUtc": "2026-12-02T12:55:51.775Z",
+          "note": "Phase 4I Stage 3 Sealed Holdout PASS (M2_25K_NATIVE_010_EX_NAS100) -> Promoted strictly to SHADOW (Slot 2 of 3; zero LIVE)"
+        }
+      ]
+    }
+  },
+  "holdoutBudget": {
+    "totalAllTime": 1,
+    "evalLog": [
+      {
+        "atUtc": "2026-12-02T12:54:57.529Z",
+        "strategyKey": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2_k33f_c3@1.5.0",
+        "actor": "phase4iGen5ClosureGate:M2_25K_NATIVE_010_EX_NAS100"
+      }
+    ]
+  }
+}

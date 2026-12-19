@@ -1,0 +1,3476 @@
+{
+  "schema": "PHASE4I_GEN5_CLOSURE_BLINDED_AUDIT",
+  "schemaVersion": "1.0",
+  "blindedScope": {
+    "evaluationStride": 1,
+    "folds": 4,
+    "embargoBars": 160,
+    "warmupBars": 220,
+    "excludeSymbols": [
+      "NAS100"
+    ],
+    "trailingReserveExcluded": true
+  },
+  "baseline": {
+    "strategyKey": "strat_regime_adaptive_2026@1.0.0",
+    "sha256": "801dd1e78b79eb53d0c184cef361af6ba91359545832ea44546004716d1ea68d",
+    "byScenario": {
+      "M2_25K_NATIVE_010_EX_NAS100": {
+        "scenarioId": "M2_25K_NATIVE_010_EX_NAS100",
+        "label": "Scenario M2-exNAS ($25k + 0.10 Native Trive .GK Lot, Ex-NAS100 10-Pair)",
+        "initialEquityUsd": 25000,
+        "minLot": 0.1,
+        "lotStep": 0.1,
+        "excludeSymbols": [
+          "NAS100"
+        ],
+        "activeSymbolsCount": 10,
+        "elapsedSeconds": 31.52,
+        "baselineOos": {
+          "totalTrades": 676,
+          "netR": -51.56,
+          "expectancyR": -0.076,
+          "profitFactor": 0.84,
+          "sharpeRatio": -1.17,
+          "sortinoRatio": -1.71,
+          "netPnlUsd": -6243.18,
+          "netReturnPct": -24.97,
+          "chainedMaxDrawdownPct": 25.61,
+          "worstFoldMaxDrawdownPct": 10.11,
+          "fullIsMaxDrawdownPct": 10.01,
+          "minTradesInFold": 44,
+          "profitableFolds": "0/4",
+          "profitableFoldRatio": 0,
+          "killSwitchFolds": 4,
+          "fullIsViolationsCount": 0,
+          "oosViolationsCount": 5,
+          "riskViolationsCount": 5,
+          "continuousScore": -0.746
+        }
+      },
+      "M1_10K_MICRO_001_EX_NAS100": {
+        "scenarioId": "M1_10K_MICRO_001_EX_NAS100",
+        "label": "Scenario M1-exNAS ($10k + 0.01 Micro-Lot, Ex-NAS100 10-Pair)",
+        "initialEquityUsd": 10000,
+        "minLot": 0.01,
+        "lotStep": 0.01,
+        "excludeSymbols": [
+          "NAS100"
+        ],
+        "activeSymbolsCount": 10,
+        "elapsedSeconds": 22.61,
+        "baselineOos": {
+          "totalTrades": 658,
+          "netR": -55.01,
+          "expectancyR": -0.084,
+          "profitFactor": 0.82,
+          "sharpeRatio": -1.39,
+          "sortinoRatio": -1.89,
+          "netPnlUsd": -3034.85,
+          "netReturnPct": -30.35,
+          "chainedMaxDrawdownPct": 30.84,
+          "worstFoldMaxDrawdownPct": 10.17,
+          "fullIsMaxDrawdownPct": 9.62,
+          "minTradesInFold": 89,
+          "profitableFolds": "0/4",
+          "profitableFoldRatio": 0,
+          "killSwitchFolds": 4,
+          "fullIsViolationsCount": 0,
+          "oosViolationsCount": 5,
+          "riskViolationsCount": 5,
+          "continuousScore": -0.813
+        }
+      }
+    }
+  },
+  "candidates": [
+    {
+      "role": "CONTROL_GEN4_AE75",
+      "slotLabel": "Gen-4 Control (ae75eaa7)",
+      "isControl": true,
+      "strategyKey": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.4.0",
+      "generation": 4,
+      "parentStrategyId": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.3.0",
+      "parentSha256": "30e8d91a74e643649c3413632b1c0016cfe55660345bdd5dc6249f52db7e977b",
+      "sha256": "ae75eaa785d5ee8bf26843965da9dade8240fa489c6960aa12ea43acd8eaa0b2",
+      "lineagePath": [
+        "strat_regime_adaptive_2026@1.0.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.1.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.2.0@1.2.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.3.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.4.0"
+      ],
+      "changedDimensions": [
+        "volatilityShockCeiling"
+      ],
+      "astStats": {
+        "bytes": 67212,
+        "nodeCount": 10457,
+        "maxDepth": 20,
+        "exports": [
+          "manifest",
+          "DEFAULT_TP_MULTIPLIERS",
+          "PAIR_STRATEGY_PARAMS",
+          "getPairStrategyParams",
+          "scoreToSignal",
+          "detectLondonJudaskiss",
+          "detectNyCashOrb",
+          "evaluateRegimePullback",
+          "analyzeInstrument",
+          "evaluateConfluenceRules",
+          "snapTakeProfitToLiquidity",
+          "buildPlanForInstrument",
+          "evaluateRoomToRunForInstrument",
+          "computeCurrencyStrengthMatrix",
+          "evaluateCurrencyBreadthForInstrument",
+          "evaluateSnapshotWithDiagnostics",
+          "evaluateSnapshot"
+        ]
+      }
+    },
+    {
+      "role": "GEN5_SLOT_1",
+      "slotLabel": "Gen-5 Slot #1 (adaptiveRegimeClassifier)",
+      "isControl": false,
+      "strategyKey": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.5.0",
+      "generation": 5,
+      "parentStrategyId": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.4.0",
+      "parentSha256": "ae75eaa785d5ee8bf26843965da9dade8240fa489c6960aa12ea43acd8eaa0b2",
+      "sha256": "777241aef38240091642a06859b768e01104c244505ca536fd9597bf3b3bc29a",
+      "lineagePath": [
+        "strat_regime_adaptive_2026@1.0.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.1.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.2.0@1.2.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.3.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.4.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.5.0"
+      ],
+      "changedDimensions": [
+        "adaptiveRegimeClassifier"
+      ],
+      "astStats": {
+        "bytes": 69131,
+        "nodeCount": 10618,
+        "maxDepth": 20,
+        "exports": [
+          "manifest",
+          "DEFAULT_TP_MULTIPLIERS",
+          "PAIR_STRATEGY_PARAMS",
+          "getPairStrategyParams",
+          "scoreToSignal",
+          "detectLondonJudaskiss",
+          "detectNyCashOrb",
+          "evaluateRegimePullback",
+          "analyzeInstrument",
+          "evaluateConfluenceRules",
+          "snapTakeProfitToLiquidity",
+          "buildPlanForInstrument",
+          "evaluateRoomToRunForInstrument",
+          "computeCurrencyStrengthMatrix",
+          "evaluateCurrencyBreadthForInstrument",
+          "evaluateSnapshotWithDiagnostics",
+          "evaluateSnapshot"
+        ]
+      }
+    },
+    {
+      "role": "GEN5_SLOT_2",
+      "slotLabel": "Gen-5 Slot #2 (volatilityShockCeiling)",
+      "isControl": false,
+      "strategyKey": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2_jwwb_c2@1.5.0",
+      "generation": 5,
+      "parentStrategyId": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.4.0",
+      "parentSha256": "ae75eaa785d5ee8bf26843965da9dade8240fa489c6960aa12ea43acd8eaa0b2",
+      "sha256": "34cb43a22af20395c9503f70da5857aafc49d45f82265f88bb2b31f57c370eed",
+      "lineagePath": [
+        "strat_regime_adaptive_2026@1.0.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.1.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.2.0@1.2.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.3.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.4.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2_jwwb_c2@1.5.0"
+      ],
+      "changedDimensions": [
+        "volatilityShockCeiling"
+      ],
+      "astStats": {
+        "bytes": 69082,
+        "nodeCount": 10742,
+        "maxDepth": 20,
+        "exports": [
+          "manifest",
+          "DEFAULT_TP_MULTIPLIERS",
+          "PAIR_STRATEGY_PARAMS",
+          "getPairStrategyParams",
+          "scoreToSignal",
+          "detectLondonJudaskiss",
+          "detectNyCashOrb",
+          "evaluateRegimePullback",
+          "analyzeInstrument",
+          "evaluateConfluenceRules",
+          "snapTakeProfitToLiquidity",
+          "buildPlanForInstrument",
+          "evaluateRoomToRunForInstrument",
+          "computeCurrencyStrengthMatrix",
+          "evaluateCurrencyBreadthForInstrument",
+          "evaluateSnapshotWithDiagnostics",
+          "evaluateSnapshot"
+        ]
+      }
+    },
+    {
+      "role": "GEN5_SLOT_3",
+      "slotLabel": "Gen-5 Slot #3 (adaptiveRegimeClassifier+volatilityShockCeiling)",
+      "isControl": false,
+      "strategyKey": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2_k33f_c3@1.5.0",
+      "generation": 5,
+      "parentStrategyId": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.4.0",
+      "parentSha256": "ae75eaa785d5ee8bf26843965da9dade8240fa489c6960aa12ea43acd8eaa0b2",
+      "sha256": "fde8d623a03927edf085181c88adf67586dad726a05a4eb2636c9b83ba84c43c",
+      "lineagePath": [
+        "strat_regime_adaptive_2026@1.0.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.1.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.2.0@1.2.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.3.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.4.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2_k33f_c3@1.5.0"
+      ],
+      "changedDimensions": [
+        "adaptiveRegimeClassifier",
+        "volatilityShockCeiling"
+      ],
+      "astStats": {
+        "bytes": 68383,
+        "nodeCount": 10576,
+        "maxDepth": 20,
+        "exports": [
+          "manifest",
+          "DEFAULT_TP_MULTIPLIERS",
+          "PAIR_STRATEGY_PARAMS",
+          "getPairStrategyParams",
+          "scoreToSignal",
+          "detectLondonJudaskiss",
+          "detectNyCashOrb",
+          "evaluateRegimePullback",
+          "analyzeInstrument",
+          "evaluateConfluenceRules",
+          "snapTakeProfitToLiquidity",
+          "buildPlanForInstrument",
+          "evaluateRoomToRunForInstrument",
+          "computeCurrencyStrengthMatrix",
+          "evaluateCurrencyBreadthForInstrument",
+          "evaluateSnapshotWithDiagnostics",
+          "evaluateSnapshot"
+        ]
+      }
+    }
+  ],
+  "matrix": [
+    {
+      "scenarioId": "M2_25K_NATIVE_010_EX_NAS100",
+      "scenarioLabel": "Scenario M2-exNAS ($25k + 0.10 Native Trive .GK Lot, Ex-NAS100 10-Pair)",
+      "scenarioPriority": 1,
+      "initialEquityUsd": 25000,
+      "minLot": 0.1,
+      "lotStep": 0.1,
+      "excludeSymbols": [
+        "NAS100"
+      ],
+      "role": "CONTROL_GEN4_AE75",
+      "slotLabel": "Gen-4 Control (ae75eaa7)",
+      "isControl": true,
+      "strategyKey": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.4.0",
+      "generation": 4,
+      "lineagePath": [
+        "strat_regime_adaptive_2026@1.0.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.1.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.2.0@1.2.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.3.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.4.0"
+      ],
+      "sha256": "ae75eaa785d5ee8bf26843965da9dade8240fa489c6960aa12ea43acd8eaa0b2",
+      "changedDimensions": [
+        "volatilityShockCeiling"
+      ],
+      "elapsedSeconds": 213.48,
+      "candidateOos": {
+        "totalTrades": 277,
+        "netR": 27.85,
+        "expectancyR": 0.101,
+        "profitFactor": 1.23,
+        "sharpeRatio": 1.13,
+        "sortinoRatio": 1.96,
+        "netPnlUsd": 5402.87,
+        "netReturnPct": 21.61,
+        "chainedMaxDrawdownPct": 4.65,
+        "worstFoldMaxDrawdownPct": 5.34,
+        "fullIsMaxDrawdownPct": 9.96,
+        "minTradesInFold": 53,
+        "profitableFolds": "4/4",
+        "profitableFoldRatio": 1,
+        "killSwitchFolds": 0,
+        "fullIsViolationsCount": 0,
+        "oosViolationsCount": 1,
+        "riskViolationsCount": 1,
+        "continuousScore": 1.062
+      },
+      "perFold": [
+        {
+          "fold": 1,
+          "oosStart": "2024-08-21",
+          "oosEnd": "2025-01-20",
+          "trades": 76,
+          "netR": 0.92,
+          "expectancyR": 0.01,
+          "profitFactor": 1.03,
+          "maxDrawdownPct": 3.75,
+          "killSwitchTripped": false
+        },
+        {
+          "fold": 2,
+          "oosStart": "2025-01-20",
+          "oosEnd": "2025-06-18",
+          "trades": 69,
+          "netR": 7.41,
+          "expectancyR": 0.11,
+          "profitFactor": 1.23,
+          "maxDrawdownPct": 4.14,
+          "killSwitchTripped": false
+        },
+        {
+          "fold": 3,
+          "oosStart": "2025-06-18",
+          "oosEnd": "2025-11-14",
+          "trades": 79,
+          "netR": 15.17,
+          "expectancyR": 0.19,
+          "profitFactor": 1.5,
+          "maxDrawdownPct": 2.25,
+          "killSwitchTripped": false
+        },
+        {
+          "fold": 4,
+          "oosStart": "2025-11-14",
+          "oosEnd": "2026-04-15",
+          "trades": 53,
+          "netR": 4.35,
+          "expectancyR": 0.08,
+          "profitFactor": 1.2,
+          "maxDrawdownPct": 5.34,
+          "killSwitchTripped": false
+        }
+      ],
+      "stress2x": {
+        "survived": true,
+        "trades": 276,
+        "netR": 4.31,
+        "expectancyR": 0.02,
+        "profitFactor": 1.03,
+        "chainedMaxDrawdownPct": 5.28,
+        "worstFoldMaxDrawdownPct": 5.62,
+        "killSwitchTrippedFolds": 0
+      },
+      "perturbation": {
+        "survivalCount": 2,
+        "totalRuns": 3,
+        "survivalPct": 66.67,
+        "runs": [
+          {
+            "scenario": "SCORE_MINUS_1",
+            "trades": 350,
+            "netR": -5.26,
+            "expectancyR": -0.02,
+            "profitFactor": 0.97,
+            "chainedMaxDrawdownPct": 10.07,
+            "worstFoldMaxDrawdownPct": 8.22,
+            "killSwitchTrippedFolds": 0,
+            "positive": false
+          },
+          {
+            "scenario": "SCORE_PLUS_1",
+            "trades": 224,
+            "netR": 15.31,
+            "expectancyR": 0.07,
+            "profitFactor": 1.15,
+            "chainedMaxDrawdownPct": 8.72,
+            "worstFoldMaxDrawdownPct": 8.58,
+            "killSwitchTrippedFolds": 0,
+            "positive": true
+          },
+          {
+            "scenario": "BAR_JITTER_NOISE",
+            "trades": 264,
+            "netR": 17.6,
+            "expectancyR": 0.07,
+            "profitFactor": 1.14,
+            "chainedMaxDrawdownPct": 4.92,
+            "worstFoldMaxDrawdownPct": 5.42,
+            "killSwitchTrippedFolds": 0,
+            "positive": true
+          }
+        ]
+      },
+      "dualDrawdown": {
+        "initialEquityUsd": 25000,
+        "actualChainedMaxDdPct": 4.65,
+        "actualChainedMaxDdUsd": 1366.85,
+        "actualWorstFoldMaxDdPct": 5.34,
+        "fixed060ChainedMaxDdPct": 5.11,
+        "fixed060WorstFoldMaxDdPct": 5.11,
+        "minLotDdAmplificationRatio": 0.91,
+        "forcedMinLotTroughUsd": -986.85,
+        "normalLotTroughUsd": -380,
+        "troughContribBySym": {
+          "XAUUSD": -1141.65,
+          "EURJPY": -93.49,
+          "USDCHF": -131.71
+        },
+        "fixed060ByFold": {
+          "fold1": {
+            "actualMaxDdPct": 3.75,
+            "fixed060PctRiskMaxDdPct": 5.11
+          },
+          "fold2": {
+            "actualMaxDdPct": 4.14,
+            "fixed060PctRiskMaxDdPct": 4.85
+          },
+          "fold3": {
+            "actualMaxDdPct": 2.25,
+            "fixed060PctRiskMaxDdPct": 3.67
+          },
+          "fold4": {
+            "actualMaxDdPct": 5.34,
+            "fixed060PctRiskMaxDdPct": 3.9
+          }
+        }
+      },
+      "bySymbol": [
+        {
+          "symbol": "XAUUSD",
+          "trades": 219,
+          "winRatePct": 41.55,
+          "netR": 25.76,
+          "expectancyR": 0.118,
+          "profitFactor": 1.27,
+          "netPnlUsd": 5107.7,
+          "forcedMinLotPct": 36.99,
+          "avgActualRiskPct": 0.58,
+          "maxActualRiskPct": 1.34,
+          "troughContribUsd": -1141.65
+        },
+        {
+          "symbol": "AUDUSD",
+          "trades": 11,
+          "winRatePct": 81.82,
+          "netR": 3.19,
+          "expectancyR": 0.29,
+          "profitFactor": 2.48,
+          "netPnlUsd": 448.35,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.54,
+          "maxActualRiskPct": 0.59,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "USDJPY",
+          "trades": 3,
+          "winRatePct": 100,
+          "netR": 1.81,
+          "expectancyR": 0.603,
+          "profitFactor": 99.99,
+          "netPnlUsd": 206.33,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.5,
+          "maxActualRiskPct": 0.59,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "GBPUSD",
+          "trades": 4,
+          "winRatePct": 75,
+          "netR": 1.59,
+          "expectancyR": 0.398,
+          "profitFactor": 2.45,
+          "netPnlUsd": 222.05,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.52,
+          "maxActualRiskPct": 0.59,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "AUDJPY",
+          "trades": 1,
+          "winRatePct": 100,
+          "netR": 1.36,
+          "expectancyR": 1.36,
+          "profitFactor": 99.99,
+          "netPnlUsd": 175.48,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.48,
+          "maxActualRiskPct": 0.48,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "GBPJPY",
+          "trades": 6,
+          "winRatePct": 66.67,
+          "netR": 0.92,
+          "expectancyR": 0.153,
+          "profitFactor": 1.44,
+          "netPnlUsd": 117.47,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.48,
+          "maxActualRiskPct": 0.52,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "EURUSD",
+          "trades": 8,
+          "winRatePct": 50,
+          "netR": 0.17,
+          "expectancyR": 0.021,
+          "profitFactor": 1.04,
+          "netPnlUsd": 50.55,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.5,
+          "maxActualRiskPct": 0.58,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "EURJPY",
+          "trades": 11,
+          "winRatePct": 54.55,
+          "netR": -1.29,
+          "expectancyR": -0.117,
+          "profitFactor": 0.76,
+          "netPnlUsd": -177.71,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.49,
+          "maxActualRiskPct": 0.6,
+          "troughContribUsd": -93.49
+        },
+        {
+          "symbol": "USDCHF",
+          "trades": 9,
+          "winRatePct": 44.44,
+          "netR": -2.38,
+          "expectancyR": -0.264,
+          "profitFactor": 0.49,
+          "netPnlUsd": -285.1,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.54,
+          "maxActualRiskPct": 0.6,
+          "troughContribUsd": -131.71
+        },
+        {
+          "symbol": "NZDUSD",
+          "trades": 5,
+          "winRatePct": 20,
+          "netR": -3.28,
+          "expectancyR": -0.656,
+          "profitFactor": 0.24,
+          "netPnlUsd": -462.25,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.54,
+          "maxActualRiskPct": 0.59,
+          "troughContribUsd": 0
+        }
+      ],
+      "byArchetype": {
+        "REGIME_CONFLUENCE": {
+          "trades": 277,
+          "winRatePct": 45.49,
+          "netR": 27.85,
+          "expectancyR": 0.101,
+          "profitFactor": 1.23,
+          "netPnlUsd": 5402.87
+        }
+      },
+      "stage2Passed": false,
+      "absoluteFloorsPassed": false,
+      "verdict": "REJECTED_STAGE2_ABSOLUTE_FLOOR",
+      "passedGates": 5,
+      "totalGates": 7,
+      "maxAllowedDDPct": 4.5,
+      "gates": [
+        {
+          "name": "SECURITY_AND_RISK_INTEGRITY",
+          "passed": false,
+          "detail": "Integrity breach (valid=true, astPassed=true, sandboxErrors=0, riskViolations=1)"
+        },
+        {
+          "name": "MIN_OOS_TRADE_COUNT",
+          "passed": true,
+          "detail": "OOS sample sufficient (277 >= 60 trades, minFold=53 >= 10)"
+        },
+        {
+          "name": "WFA_FOLD_CONSISTENCY",
+          "passed": true,
+          "detail": "Consistent positive expectancy across 4/4 OOS folds"
+        },
+        {
+          "name": "RISK_ADJUSTED_OUTPERFORMANCE",
+          "passed": true,
+          "detail": "Outperformed baseline (Exp 0.101R vs -0.076R, PF 1.23 vs 0.84, Sharpe 1.13 vs -1.17, Sortino 1.96 vs -1.71, score delta +1.808)"
+        },
+        {
+          "name": "DRAWDOWN_DISCIPLINE",
+          "passed": false,
+          "detail": "OOS Max Drawdown exceeds dual hybrid ceiling (chained=4.65%, worstFold=5.34% vs maxAllowedDDPct=4.5%, baseline=25.61%, Tier B cap=4.5%)"
+        },
+        {
+          "name": "STRESS_2X_FRICTION_SURVIVAL",
+          "passed": true,
+          "detail": "Survived 2.0x spread/slippage stress across OOS folds (+4.31R, PF 1.03, 0 kill-switch halts)"
+        },
+        {
+          "name": "PERTURBATION_STABILITY",
+          "passed": true,
+          "detail": "Perturbation stable (2/3 4-fold OOS scenarios positive = 66.67%)"
+        }
+      ],
+      "absoluteFloorChecks": [
+        {
+          "code": "ABS_OOS_NET_R_POSITIVE",
+          "passed": true,
+          "detail": "Combined OOS Net R 27.85R (requires > 0)"
+        },
+        {
+          "code": "ABS_OOS_PROFIT_FACTOR",
+          "passed": true,
+          "detail": "Combined OOS PF 1.23 (requires >= 1.15)"
+        },
+        {
+          "code": "ABS_SAMPLE_FLOOR",
+          "passed": true,
+          "detail": "Combined OOS trades=277 (>=60), minFold=53 (>=10)"
+        },
+        {
+          "code": "ABS_STRESS_2X_SURVIVAL",
+          "passed": true,
+          "detail": "STRESS_2X survived=true, netR=4.31R, PF=1.03, ksFolds=0"
+        },
+        {
+          "code": "ABS_PERTURBATION_2_OF_3",
+          "passed": true,
+          "detail": "Perturbation clean positive=2/3 (requires >= 2 with 0 kill-switch folds)"
+        },
+        {
+          "code": "ABS_DUAL_DRAWDOWN_CAP",
+          "passed": false,
+          "detail": "chainedDD=4.65%, worstFoldDD=5.34% (requires both <= 4.5%)"
+        }
+      ],
+      "failureReasons": [
+        "SECURITY_AND_RISK_INTEGRITY: Integrity breach (valid=true, astPassed=true, sandboxErrors=0, riskViolations=1)",
+        "DRAWDOWN_DISCIPLINE: OOS Max Drawdown exceeds dual hybrid ceiling (chained=4.65%, worstFold=5.34% vs maxAllowedDDPct=4.5%, baseline=25.61%, Tier B cap=4.5%)",
+        "ABS_DUAL_DRAWDOWN_CAP: chainedDD=4.65%, worstFoldDD=5.34% (requires both <= 4.5%)"
+      ]
+    },
+    {
+      "scenarioId": "M2_25K_NATIVE_010_EX_NAS100",
+      "scenarioLabel": "Scenario M2-exNAS ($25k + 0.10 Native Trive .GK Lot, Ex-NAS100 10-Pair)",
+      "scenarioPriority": 1,
+      "initialEquityUsd": 25000,
+      "minLot": 0.1,
+      "lotStep": 0.1,
+      "excludeSymbols": [
+        "NAS100"
+      ],
+      "role": "GEN5_SLOT_1",
+      "slotLabel": "Gen-5 Slot #1 (adaptiveRegimeClassifier)",
+      "isControl": false,
+      "strategyKey": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.5.0",
+      "generation": 5,
+      "lineagePath": [
+        "strat_regime_adaptive_2026@1.0.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.1.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.2.0@1.2.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.3.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.4.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.5.0"
+      ],
+      "sha256": "777241aef38240091642a06859b768e01104c244505ca536fd9597bf3b3bc29a",
+      "changedDimensions": [
+        "adaptiveRegimeClassifier"
+      ],
+      "elapsedSeconds": 244.04,
+      "candidateOos": {
+        "totalTrades": 187,
+        "netR": 39.87,
+        "expectancyR": 0.213,
+        "profitFactor": 1.57,
+        "sharpeRatio": 1.95,
+        "sortinoRatio": 3.67,
+        "netPnlUsd": 6952.76,
+        "netReturnPct": 27.81,
+        "chainedMaxDrawdownPct": 4.59,
+        "worstFoldMaxDrawdownPct": 3.46,
+        "fullIsMaxDrawdownPct": 9.74,
+        "minTradesInFold": 30,
+        "profitableFolds": "4/4",
+        "profitableFoldRatio": 1,
+        "killSwitchFolds": 0,
+        "fullIsViolationsCount": 0,
+        "oosViolationsCount": 0,
+        "riskViolationsCount": 0,
+        "continuousScore": 2.085
+      },
+      "perFold": [
+        {
+          "fold": 1,
+          "oosStart": "2024-08-21",
+          "oosEnd": "2025-01-20",
+          "trades": 53,
+          "netR": 3.46,
+          "expectancyR": 0.07,
+          "profitFactor": 1.15,
+          "maxDrawdownPct": 2.24,
+          "killSwitchTripped": false
+        },
+        {
+          "fold": 2,
+          "oosStart": "2025-01-20",
+          "oosEnd": "2025-06-18",
+          "trades": 51,
+          "netR": 15.35,
+          "expectancyR": 0.3,
+          "profitFactor": 1.82,
+          "maxDrawdownPct": 2.96,
+          "killSwitchTripped": false
+        },
+        {
+          "fold": 3,
+          "oosStart": "2025-06-18",
+          "oosEnd": "2025-11-14",
+          "trades": 53,
+          "netR": 11.06,
+          "expectancyR": 0.21,
+          "profitFactor": 1.62,
+          "maxDrawdownPct": 3.46,
+          "killSwitchTripped": false
+        },
+        {
+          "fold": 4,
+          "oosStart": "2025-11-14",
+          "oosEnd": "2026-04-15",
+          "trades": 30,
+          "netR": 10,
+          "expectancyR": 0.33,
+          "profitFactor": 1.97,
+          "maxDrawdownPct": 2.8,
+          "killSwitchTripped": false
+        }
+      ],
+      "stress2x": {
+        "survived": true,
+        "trades": 186,
+        "netR": 23.89,
+        "expectancyR": 0.13,
+        "profitFactor": 1.31,
+        "chainedMaxDrawdownPct": 4.95,
+        "worstFoldMaxDrawdownPct": 3.56,
+        "killSwitchTrippedFolds": 0
+      },
+      "perturbation": {
+        "survivalCount": 3,
+        "totalRuns": 3,
+        "survivalPct": 100,
+        "runs": [
+          {
+            "scenario": "SCORE_MINUS_1",
+            "trades": 226,
+            "netR": 19.39,
+            "expectancyR": 0.09,
+            "profitFactor": 1.2,
+            "chainedMaxDrawdownPct": 5.09,
+            "worstFoldMaxDrawdownPct": 5.25,
+            "killSwitchTrippedFolds": 0,
+            "positive": true
+          },
+          {
+            "scenario": "SCORE_PLUS_1",
+            "trades": 149,
+            "netR": 29.52,
+            "expectancyR": 0.2,
+            "profitFactor": 1.51,
+            "chainedMaxDrawdownPct": 4.35,
+            "worstFoldMaxDrawdownPct": 3.12,
+            "killSwitchTrippedFolds": 0,
+            "positive": true
+          },
+          {
+            "scenario": "BAR_JITTER_NOISE",
+            "trades": 174,
+            "netR": 37.02,
+            "expectancyR": 0.21,
+            "profitFactor": 1.53,
+            "chainedMaxDrawdownPct": 3.75,
+            "worstFoldMaxDrawdownPct": 3.55,
+            "killSwitchTrippedFolds": 0,
+            "positive": true
+          }
+        ]
+      },
+      "dualDrawdown": {
+        "initialEquityUsd": 25000,
+        "actualChainedMaxDdPct": 4.59,
+        "actualChainedMaxDdUsd": 1385.5,
+        "actualWorstFoldMaxDdPct": 3.46,
+        "fixed060ChainedMaxDdPct": 4.19,
+        "fixed060WorstFoldMaxDdPct": 4.19,
+        "minLotDdAmplificationRatio": 1.1,
+        "forcedMinLotTroughUsd": -1220.5,
+        "normalLotTroughUsd": -165,
+        "troughContribBySym": {
+          "XAUUSD": -1220.5,
+          "NZDUSD": -165
+        },
+        "fixed060ByFold": {
+          "fold1": {
+            "actualMaxDdPct": 2.24,
+            "fixed060PctRiskMaxDdPct": 4.19
+          },
+          "fold2": {
+            "actualMaxDdPct": 2.96,
+            "fixed060PctRiskMaxDdPct": 3.1
+          },
+          "fold3": {
+            "actualMaxDdPct": 3.46,
+            "fixed060PctRiskMaxDdPct": 2.29
+          },
+          "fold4": {
+            "actualMaxDdPct": 2.8,
+            "fixed060PctRiskMaxDdPct": 2.15
+          }
+        }
+      },
+      "bySymbol": [
+        {
+          "symbol": "XAUUSD",
+          "trades": 156,
+          "winRatePct": 44.87,
+          "netR": 37.25,
+          "expectancyR": 0.239,
+          "profitFactor": 1.64,
+          "netPnlUsd": 6665.7,
+          "forcedMinLotPct": 41.03,
+          "avgActualRiskPct": 0.58,
+          "maxActualRiskPct": 1.3,
+          "troughContribUsd": -1220.5
+        },
+        {
+          "symbol": "GBPUSD",
+          "trades": 3,
+          "winRatePct": 100,
+          "netR": 2.69,
+          "expectancyR": 0.897,
+          "profitFactor": 99.99,
+          "netPnlUsd": 349.1,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.54,
+          "maxActualRiskPct": 0.59,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "AUDJPY",
+          "trades": 1,
+          "winRatePct": 100,
+          "netR": 1.36,
+          "expectancyR": 1.36,
+          "profitFactor": 99.99,
+          "netPnlUsd": 175.48,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.48,
+          "maxActualRiskPct": 0.48,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "GBPJPY",
+          "trades": 6,
+          "winRatePct": 66.67,
+          "netR": 0.83,
+          "expectancyR": 0.138,
+          "profitFactor": 1.4,
+          "netPnlUsd": 149.41,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.49,
+          "maxActualRiskPct": 0.58,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "USDJPY",
+          "trades": 2,
+          "winRatePct": 100,
+          "netR": 0.65,
+          "expectancyR": 0.325,
+          "profitFactor": 99.99,
+          "netPnlUsd": 83.72,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.5,
+          "maxActualRiskPct": 0.5,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "USDCHF",
+          "trades": 3,
+          "winRatePct": 66.67,
+          "netR": 0.24,
+          "expectancyR": 0.08,
+          "profitFactor": 1.22,
+          "netPnlUsd": 27.44,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.49,
+          "maxActualRiskPct": 0.55,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "EURUSD",
+          "trades": 6,
+          "winRatePct": 50,
+          "netR": -0.02,
+          "expectancyR": -0.003,
+          "profitFactor": 0.99,
+          "netPnlUsd": 2.6,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.49,
+          "maxActualRiskPct": 0.6,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "AUDUSD",
+          "trades": 4,
+          "winRatePct": 75,
+          "netR": -0.29,
+          "expectancyR": -0.073,
+          "profitFactor": 0.73,
+          "netPnlUsd": -36.1,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.53,
+          "maxActualRiskPct": 0.59,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "EURJPY",
+          "trades": 4,
+          "winRatePct": 50,
+          "netR": -0.66,
+          "expectancyR": -0.165,
+          "profitFactor": 0.69,
+          "netPnlUsd": -134.84,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.5,
+          "maxActualRiskPct": 0.58,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "NZDUSD",
+          "trades": 2,
+          "winRatePct": 0,
+          "netR": -2.18,
+          "expectancyR": -1.09,
+          "profitFactor": 0,
+          "netPnlUsd": -329.75,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.58,
+          "maxActualRiskPct": 0.59,
+          "troughContribUsd": -165
+        }
+      ],
+      "byArchetype": {
+        "REGIME_CONFLUENCE": {
+          "trades": 187,
+          "winRatePct": 48.13,
+          "netR": 39.87,
+          "expectancyR": 0.213,
+          "profitFactor": 1.57,
+          "netPnlUsd": 6952.76
+        }
+      },
+      "stage2Passed": false,
+      "absoluteFloorsPassed": false,
+      "verdict": "REJECTED_STAGE2_ABSOLUTE_FLOOR",
+      "passedGates": 6,
+      "totalGates": 7,
+      "maxAllowedDDPct": 4.5,
+      "gates": [
+        {
+          "name": "SECURITY_AND_RISK_INTEGRITY",
+          "passed": true,
+          "detail": "Zero AST, sandbox, contract, and Tier B risk-constitution violations"
+        },
+        {
+          "name": "MIN_OOS_TRADE_COUNT",
+          "passed": true,
+          "detail": "OOS sample sufficient (187 >= 60 trades, minFold=30 >= 10)"
+        },
+        {
+          "name": "WFA_FOLD_CONSISTENCY",
+          "passed": true,
+          "detail": "Consistent positive expectancy across 4/4 OOS folds"
+        },
+        {
+          "name": "RISK_ADJUSTED_OUTPERFORMANCE",
+          "passed": true,
+          "detail": "Outperformed baseline (Exp 0.213R vs -0.076R, PF 1.57 vs 0.84, Sharpe 1.95 vs -1.17, Sortino 3.67 vs -1.71, score delta +2.831)"
+        },
+        {
+          "name": "DRAWDOWN_DISCIPLINE",
+          "passed": false,
+          "detail": "OOS Max Drawdown exceeds dual hybrid ceiling (chained=4.59%, worstFold=3.46% vs maxAllowedDDPct=4.5%, baseline=25.61%, Tier B cap=4.5%)"
+        },
+        {
+          "name": "STRESS_2X_FRICTION_SURVIVAL",
+          "passed": true,
+          "detail": "Survived 2.0x spread/slippage stress across OOS folds (+23.89R, PF 1.31, 0 kill-switch halts)"
+        },
+        {
+          "name": "PERTURBATION_STABILITY",
+          "passed": true,
+          "detail": "Perturbation stable (3/3 4-fold OOS scenarios positive = 100%)"
+        }
+      ],
+      "absoluteFloorChecks": [
+        {
+          "code": "ABS_OOS_NET_R_POSITIVE",
+          "passed": true,
+          "detail": "Combined OOS Net R 39.87R (requires > 0)"
+        },
+        {
+          "code": "ABS_OOS_PROFIT_FACTOR",
+          "passed": true,
+          "detail": "Combined OOS PF 1.57 (requires >= 1.15)"
+        },
+        {
+          "code": "ABS_SAMPLE_FLOOR",
+          "passed": true,
+          "detail": "Combined OOS trades=187 (>=60), minFold=30 (>=10)"
+        },
+        {
+          "code": "ABS_STRESS_2X_SURVIVAL",
+          "passed": true,
+          "detail": "STRESS_2X survived=true, netR=23.89R, PF=1.31, ksFolds=0"
+        },
+        {
+          "code": "ABS_PERTURBATION_2_OF_3",
+          "passed": true,
+          "detail": "Perturbation clean positive=3/3 (requires >= 2 with 0 kill-switch folds)"
+        },
+        {
+          "code": "ABS_DUAL_DRAWDOWN_CAP",
+          "passed": false,
+          "detail": "chainedDD=4.59%, worstFoldDD=3.46% (requires both <= 4.5%)"
+        }
+      ],
+      "failureReasons": [
+        "DRAWDOWN_DISCIPLINE: OOS Max Drawdown exceeds dual hybrid ceiling (chained=4.59%, worstFold=3.46% vs maxAllowedDDPct=4.5%, baseline=25.61%, Tier B cap=4.5%)",
+        "ABS_DUAL_DRAWDOWN_CAP: chainedDD=4.59%, worstFoldDD=3.46% (requires both <= 4.5%)"
+      ]
+    },
+    {
+      "scenarioId": "M2_25K_NATIVE_010_EX_NAS100",
+      "scenarioLabel": "Scenario M2-exNAS ($25k + 0.10 Native Trive .GK Lot, Ex-NAS100 10-Pair)",
+      "scenarioPriority": 1,
+      "initialEquityUsd": 25000,
+      "minLot": 0.1,
+      "lotStep": 0.1,
+      "excludeSymbols": [
+        "NAS100"
+      ],
+      "role": "GEN5_SLOT_2",
+      "slotLabel": "Gen-5 Slot #2 (volatilityShockCeiling)",
+      "isControl": false,
+      "strategyKey": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2_jwwb_c2@1.5.0",
+      "generation": 5,
+      "lineagePath": [
+        "strat_regime_adaptive_2026@1.0.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.1.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.2.0@1.2.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.3.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.4.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2_jwwb_c2@1.5.0"
+      ],
+      "sha256": "34cb43a22af20395c9503f70da5857aafc49d45f82265f88bb2b31f57c370eed",
+      "changedDimensions": [
+        "volatilityShockCeiling"
+      ],
+      "elapsedSeconds": 213.1,
+      "candidateOos": {
+        "totalTrades": 201,
+        "netR": 29.23,
+        "expectancyR": 0.145,
+        "profitFactor": 1.36,
+        "sharpeRatio": 1.4,
+        "sortinoRatio": 2.5,
+        "netPnlUsd": 4841.73,
+        "netReturnPct": 19.37,
+        "chainedMaxDrawdownPct": 6.14,
+        "worstFoldMaxDrawdownPct": 4.59,
+        "fullIsMaxDrawdownPct": 9.75,
+        "minTradesInFold": 33,
+        "profitableFolds": "4/4",
+        "profitableFoldRatio": 1,
+        "killSwitchFolds": 0,
+        "fullIsViolationsCount": 0,
+        "oosViolationsCount": 1,
+        "riskViolationsCount": 1,
+        "continuousScore": 1.305
+      },
+      "perFold": [
+        {
+          "fold": 1,
+          "oosStart": "2024-08-21",
+          "oosEnd": "2025-01-20",
+          "trades": 54,
+          "netR": 0.38,
+          "expectancyR": 0.01,
+          "profitFactor": 1.02,
+          "maxDrawdownPct": 3.13,
+          "killSwitchTripped": false
+        },
+        {
+          "fold": 2,
+          "oosStart": "2025-01-20",
+          "oosEnd": "2025-06-18",
+          "trades": 52,
+          "netR": 11.41,
+          "expectancyR": 0.22,
+          "profitFactor": 1.52,
+          "maxDrawdownPct": 4.59,
+          "killSwitchTripped": false
+        },
+        {
+          "fold": 3,
+          "oosStart": "2025-06-18",
+          "oosEnd": "2025-11-14",
+          "trades": 62,
+          "netR": 14.04,
+          "expectancyR": 0.23,
+          "profitFactor": 1.67,
+          "maxDrawdownPct": 2.76,
+          "killSwitchTripped": false
+        },
+        {
+          "fold": 4,
+          "oosStart": "2025-11-14",
+          "oosEnd": "2026-04-15",
+          "trades": 33,
+          "netR": 3.4,
+          "expectancyR": 0.1,
+          "profitFactor": 1.25,
+          "maxDrawdownPct": 4.26,
+          "killSwitchTripped": false
+        }
+      ],
+      "stress2x": {
+        "survived": true,
+        "trades": 200,
+        "netR": 11.39,
+        "expectancyR": 0.06,
+        "profitFactor": 1.13,
+        "chainedMaxDrawdownPct": 6.81,
+        "worstFoldMaxDrawdownPct": 4.86,
+        "killSwitchTrippedFolds": 0
+      },
+      "perturbation": {
+        "survivalCount": 3,
+        "totalRuns": 3,
+        "survivalPct": 100,
+        "runs": [
+          {
+            "scenario": "SCORE_MINUS_1",
+            "trades": 249,
+            "netR": 8.29,
+            "expectancyR": 0.03,
+            "profitFactor": 1.07,
+            "chainedMaxDrawdownPct": 8.18,
+            "worstFoldMaxDrawdownPct": 7.55,
+            "killSwitchTrippedFolds": 0,
+            "positive": true
+          },
+          {
+            "scenario": "SCORE_PLUS_1",
+            "trades": 159,
+            "netR": 21.33,
+            "expectancyR": 0.13,
+            "profitFactor": 1.32,
+            "chainedMaxDrawdownPct": 7.43,
+            "worstFoldMaxDrawdownPct": 5.23,
+            "killSwitchTrippedFolds": 0,
+            "positive": true
+          },
+          {
+            "scenario": "BAR_JITTER_NOISE",
+            "trades": 184,
+            "netR": 25.55,
+            "expectancyR": 0.14,
+            "profitFactor": 1.33,
+            "chainedMaxDrawdownPct": 6.7,
+            "worstFoldMaxDrawdownPct": 4.84,
+            "killSwitchTrippedFolds": 0,
+            "positive": true
+          }
+        ]
+      },
+      "dualDrawdown": {
+        "initialEquityUsd": 25000,
+        "actualChainedMaxDdPct": 6.14,
+        "actualChainedMaxDdUsd": 1828.66,
+        "actualWorstFoldMaxDdPct": 4.59,
+        "fixed060ChainedMaxDdPct": 5.05,
+        "fixed060WorstFoldMaxDdPct": 5.04,
+        "minLotDdAmplificationRatio": 1.22,
+        "forcedMinLotTroughUsd": -1384,
+        "normalLotTroughUsd": -444.66,
+        "troughContribBySym": {
+          "XAUUSD": -1531.95,
+          "NZDUSD": -165,
+          "USDCHF": -131.71
+        },
+        "fixed060ByFold": {
+          "fold1": {
+            "actualMaxDdPct": 3.13,
+            "fixed060PctRiskMaxDdPct": 5.01
+          },
+          "fold2": {
+            "actualMaxDdPct": 4.59,
+            "fixed060PctRiskMaxDdPct": 5.04
+          },
+          "fold3": {
+            "actualMaxDdPct": 2.76,
+            "fixed060PctRiskMaxDdPct": 2.24
+          },
+          "fold4": {
+            "actualMaxDdPct": 4.26,
+            "fixed060PctRiskMaxDdPct": 3.73
+          }
+        }
+      },
+      "bySymbol": [
+        {
+          "symbol": "XAUUSD",
+          "trades": 161,
+          "winRatePct": 40.99,
+          "netR": 27.66,
+          "expectancyR": 0.172,
+          "profitFactor": 1.43,
+          "netPnlUsd": 4602.5,
+          "forcedMinLotPct": 32.3,
+          "avgActualRiskPct": 0.54,
+          "maxActualRiskPct": 1.16,
+          "troughContribUsd": -1531.95
+        },
+        {
+          "symbol": "AUDUSD",
+          "trades": 9,
+          "winRatePct": 88.89,
+          "netR": 3.01,
+          "expectancyR": 0.334,
+          "profitFactor": 3.79,
+          "netPnlUsd": 421.45,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.54,
+          "maxActualRiskPct": 0.6,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "GBPUSD",
+          "trades": 4,
+          "winRatePct": 75,
+          "netR": 1.59,
+          "expectancyR": 0.398,
+          "profitFactor": 2.45,
+          "netPnlUsd": 222.05,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.52,
+          "maxActualRiskPct": 0.59,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "AUDJPY",
+          "trades": 1,
+          "winRatePct": 100,
+          "netR": 1.52,
+          "expectancyR": 1.52,
+          "profitFactor": 99.99,
+          "netPnlUsd": 244.32,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.59,
+          "maxActualRiskPct": 0.59,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "EURUSD",
+          "trades": 5,
+          "winRatePct": 60,
+          "netR": 1.07,
+          "expectancyR": 0.214,
+          "profitFactor": 1.51,
+          "netPnlUsd": 119.7,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.5,
+          "maxActualRiskPct": 0.53,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "USDJPY",
+          "trades": 2,
+          "winRatePct": 100,
+          "netR": 0.59,
+          "expectancyR": 0.295,
+          "profitFactor": 99.99,
+          "netPnlUsd": 81.83,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.55,
+          "maxActualRiskPct": 0.6,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "USDCHF",
+          "trades": 5,
+          "winRatePct": 60,
+          "netR": 0.04,
+          "expectancyR": 0.008,
+          "profitFactor": 1.02,
+          "netPnlUsd": 64.12,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.54,
+          "maxActualRiskPct": 0.6,
+          "troughContribUsd": -131.71
+        },
+        {
+          "symbol": "GBPJPY",
+          "trades": 4,
+          "winRatePct": 50,
+          "netR": -0.58,
+          "expectancyR": -0.145,
+          "profitFactor": 0.72,
+          "netPnlUsd": -82.42,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.45,
+          "maxActualRiskPct": 0.48,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "EURJPY",
+          "trades": 6,
+          "winRatePct": 50,
+          "netR": -1.33,
+          "expectancyR": -0.222,
+          "profitFactor": 0.58,
+          "netPnlUsd": -183.82,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.47,
+          "maxActualRiskPct": 0.54,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "NZDUSD",
+          "trades": 4,
+          "winRatePct": 0,
+          "netR": -4.34,
+          "expectancyR": -1.085,
+          "profitFactor": 0,
+          "netPnlUsd": -648,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.56,
+          "maxActualRiskPct": 0.6,
+          "troughContribUsd": -165
+        }
+      ],
+      "byArchetype": {
+        "REGIME_CONFLUENCE": {
+          "trades": 201,
+          "winRatePct": 45.27,
+          "netR": 29.23,
+          "expectancyR": 0.145,
+          "profitFactor": 1.36,
+          "netPnlUsd": 4841.73
+        }
+      },
+      "stage2Passed": false,
+      "absoluteFloorsPassed": false,
+      "verdict": "REJECTED_STAGE2_ABSOLUTE_FLOOR",
+      "passedGates": 5,
+      "totalGates": 7,
+      "maxAllowedDDPct": 4.5,
+      "gates": [
+        {
+          "name": "SECURITY_AND_RISK_INTEGRITY",
+          "passed": false,
+          "detail": "Integrity breach (valid=true, astPassed=true, sandboxErrors=0, riskViolations=1)"
+        },
+        {
+          "name": "MIN_OOS_TRADE_COUNT",
+          "passed": true,
+          "detail": "OOS sample sufficient (201 >= 60 trades, minFold=33 >= 10)"
+        },
+        {
+          "name": "WFA_FOLD_CONSISTENCY",
+          "passed": true,
+          "detail": "Consistent positive expectancy across 4/4 OOS folds"
+        },
+        {
+          "name": "RISK_ADJUSTED_OUTPERFORMANCE",
+          "passed": true,
+          "detail": "Outperformed baseline (Exp 0.145R vs -0.076R, PF 1.36 vs 0.84, Sharpe 1.4 vs -1.17, Sortino 2.5 vs -1.71, score delta +2.051)"
+        },
+        {
+          "name": "DRAWDOWN_DISCIPLINE",
+          "passed": false,
+          "detail": "OOS Max Drawdown exceeds dual hybrid ceiling (chained=6.14%, worstFold=4.59% vs maxAllowedDDPct=4.5%, baseline=25.61%, Tier B cap=4.5%)"
+        },
+        {
+          "name": "STRESS_2X_FRICTION_SURVIVAL",
+          "passed": true,
+          "detail": "Survived 2.0x spread/slippage stress across OOS folds (+11.39R, PF 1.13, 0 kill-switch halts)"
+        },
+        {
+          "name": "PERTURBATION_STABILITY",
+          "passed": true,
+          "detail": "Perturbation stable (3/3 4-fold OOS scenarios positive = 100%)"
+        }
+      ],
+      "absoluteFloorChecks": [
+        {
+          "code": "ABS_OOS_NET_R_POSITIVE",
+          "passed": true,
+          "detail": "Combined OOS Net R 29.23R (requires > 0)"
+        },
+        {
+          "code": "ABS_OOS_PROFIT_FACTOR",
+          "passed": true,
+          "detail": "Combined OOS PF 1.36 (requires >= 1.15)"
+        },
+        {
+          "code": "ABS_SAMPLE_FLOOR",
+          "passed": true,
+          "detail": "Combined OOS trades=201 (>=60), minFold=33 (>=10)"
+        },
+        {
+          "code": "ABS_STRESS_2X_SURVIVAL",
+          "passed": true,
+          "detail": "STRESS_2X survived=true, netR=11.39R, PF=1.13, ksFolds=0"
+        },
+        {
+          "code": "ABS_PERTURBATION_2_OF_3",
+          "passed": true,
+          "detail": "Perturbation clean positive=3/3 (requires >= 2 with 0 kill-switch folds)"
+        },
+        {
+          "code": "ABS_DUAL_DRAWDOWN_CAP",
+          "passed": false,
+          "detail": "chainedDD=6.14%, worstFoldDD=4.59% (requires both <= 4.5%)"
+        }
+      ],
+      "failureReasons": [
+        "SECURITY_AND_RISK_INTEGRITY: Integrity breach (valid=true, astPassed=true, sandboxErrors=0, riskViolations=1)",
+        "DRAWDOWN_DISCIPLINE: OOS Max Drawdown exceeds dual hybrid ceiling (chained=6.14%, worstFold=4.59% vs maxAllowedDDPct=4.5%, baseline=25.61%, Tier B cap=4.5%)",
+        "ABS_DUAL_DRAWDOWN_CAP: chainedDD=6.14%, worstFoldDD=4.59% (requires both <= 4.5%)"
+      ]
+    },
+    {
+      "scenarioId": "M2_25K_NATIVE_010_EX_NAS100",
+      "scenarioLabel": "Scenario M2-exNAS ($25k + 0.10 Native Trive .GK Lot, Ex-NAS100 10-Pair)",
+      "scenarioPriority": 1,
+      "initialEquityUsd": 25000,
+      "minLot": 0.1,
+      "lotStep": 0.1,
+      "excludeSymbols": [
+        "NAS100"
+      ],
+      "role": "GEN5_SLOT_3",
+      "slotLabel": "Gen-5 Slot #3 (adaptiveRegimeClassifier+volatilityShockCeiling)",
+      "isControl": false,
+      "strategyKey": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2_k33f_c3@1.5.0",
+      "generation": 5,
+      "lineagePath": [
+        "strat_regime_adaptive_2026@1.0.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.1.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.2.0@1.2.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.3.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.4.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2_k33f_c3@1.5.0"
+      ],
+      "sha256": "fde8d623a03927edf085181c88adf67586dad726a05a4eb2636c9b83ba84c43c",
+      "changedDimensions": [
+        "adaptiveRegimeClassifier",
+        "volatilityShockCeiling"
+      ],
+      "elapsedSeconds": 239.05,
+      "candidateOos": {
+        "totalTrades": 165,
+        "netR": 40.69,
+        "expectancyR": 0.247,
+        "profitFactor": 1.69,
+        "sharpeRatio": 2.12,
+        "sortinoRatio": 4.09,
+        "netPnlUsd": 6395.23,
+        "netReturnPct": 25.58,
+        "chainedMaxDrawdownPct": 2.84,
+        "worstFoldMaxDrawdownPct": 2.84,
+        "fullIsMaxDrawdownPct": 9.83,
+        "minTradesInFold": 21,
+        "profitableFolds": "4/4",
+        "profitableFoldRatio": 1,
+        "killSwitchFolds": 0,
+        "fullIsViolationsCount": 0,
+        "oosViolationsCount": 0,
+        "riskViolationsCount": 0,
+        "continuousScore": 2.629
+      },
+      "perFold": [
+        {
+          "fold": 1,
+          "oosStart": "2024-08-21",
+          "oosEnd": "2025-01-20",
+          "trades": 51,
+          "netR": 2.11,
+          "expectancyR": 0.04,
+          "profitFactor": 1.09,
+          "maxDrawdownPct": 2.84,
+          "killSwitchTripped": false
+        },
+        {
+          "fold": 2,
+          "oosStart": "2025-01-20",
+          "oosEnd": "2025-06-18",
+          "trades": 43,
+          "netR": 20.26,
+          "expectancyR": 0.47,
+          "profitFactor": 2.62,
+          "maxDrawdownPct": 1.94,
+          "killSwitchTripped": false
+        },
+        {
+          "fold": 3,
+          "oosStart": "2025-06-18",
+          "oosEnd": "2025-11-14",
+          "trades": 50,
+          "netR": 13.04,
+          "expectancyR": 0.26,
+          "profitFactor": 1.82,
+          "maxDrawdownPct": 2.24,
+          "killSwitchTripped": false
+        },
+        {
+          "fold": 4,
+          "oosStart": "2025-11-14",
+          "oosEnd": "2026-04-15",
+          "trades": 21,
+          "netR": 5.28,
+          "expectancyR": 0.25,
+          "profitFactor": 1.73,
+          "maxDrawdownPct": 1.73,
+          "killSwitchTripped": false
+        }
+      ],
+      "stress2x": {
+        "survived": true,
+        "trades": 164,
+        "netR": 25,
+        "expectancyR": 0.15,
+        "profitFactor": 1.38,
+        "chainedMaxDrawdownPct": 3.53,
+        "worstFoldMaxDrawdownPct": 3.53,
+        "killSwitchTrippedFolds": 0
+      },
+      "perturbation": {
+        "survivalCount": 3,
+        "totalRuns": 3,
+        "survivalPct": 100,
+        "runs": [
+          {
+            "scenario": "SCORE_MINUS_1",
+            "trades": 203,
+            "netR": 19.05,
+            "expectancyR": 0.09,
+            "profitFactor": 1.23,
+            "chainedMaxDrawdownPct": 4.25,
+            "worstFoldMaxDrawdownPct": 4.21,
+            "killSwitchTrippedFolds": 0,
+            "positive": true
+          },
+          {
+            "scenario": "SCORE_PLUS_1",
+            "trades": 132,
+            "netR": 29.56,
+            "expectancyR": 0.22,
+            "profitFactor": 1.59,
+            "chainedMaxDrawdownPct": 4.37,
+            "worstFoldMaxDrawdownPct": 2.82,
+            "killSwitchTrippedFolds": 0,
+            "positive": true
+          },
+          {
+            "scenario": "BAR_JITTER_NOISE",
+            "trades": 151,
+            "netR": 32.76,
+            "expectancyR": 0.22,
+            "profitFactor": 1.55,
+            "chainedMaxDrawdownPct": 4.37,
+            "worstFoldMaxDrawdownPct": 3.08,
+            "killSwitchTrippedFolds": 0,
+            "positive": true
+          }
+        ]
+      },
+      "dualDrawdown": {
+        "initialEquityUsd": 25000,
+        "actualChainedMaxDdPct": 2.84,
+        "actualChainedMaxDdUsd": 753.38,
+        "actualWorstFoldMaxDdPct": 2.84,
+        "fixed060ChainedMaxDdPct": 4.22,
+        "fixed060WorstFoldMaxDdPct": 4.22,
+        "minLotDdAmplificationRatio": 0.67,
+        "forcedMinLotTroughUsd": 208.8,
+        "normalLotTroughUsd": -962.18,
+        "troughContribBySym": {
+          "XAUUSD": -624.6,
+          "EURJPY": -128.78
+        },
+        "fixed060ByFold": {
+          "fold1": {
+            "actualMaxDdPct": 2.84,
+            "fixed060PctRiskMaxDdPct": 4.22
+          },
+          "fold2": {
+            "actualMaxDdPct": 1.94,
+            "fixed060PctRiskMaxDdPct": 1.96
+          },
+          "fold3": {
+            "actualMaxDdPct": 2.24,
+            "fixed060PctRiskMaxDdPct": 1.95
+          },
+          "fold4": {
+            "actualMaxDdPct": 1.73,
+            "fixed060PctRiskMaxDdPct": 1.8
+          }
+        }
+      },
+      "bySymbol": [
+        {
+          "symbol": "XAUUSD",
+          "trades": 137,
+          "winRatePct": 45.99,
+          "netR": 38.05,
+          "expectancyR": 0.278,
+          "profitFactor": 1.79,
+          "netPnlUsd": 6100.2,
+          "forcedMinLotPct": 34.31,
+          "avgActualRiskPct": 0.54,
+          "maxActualRiskPct": 1.08,
+          "troughContribUsd": -624.6
+        },
+        {
+          "symbol": "GBPUSD",
+          "trades": 2,
+          "winRatePct": 100,
+          "netR": 2.49,
+          "expectancyR": 1.245,
+          "profitFactor": 99.99,
+          "netPnlUsd": 318.4,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.52,
+          "maxActualRiskPct": 0.55,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "AUDJPY",
+          "trades": 1,
+          "winRatePct": 100,
+          "netR": 1.52,
+          "expectancyR": 1.52,
+          "profitFactor": 99.99,
+          "netPnlUsd": 244.32,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.6,
+          "maxActualRiskPct": 0.6,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "EURUSD",
+          "trades": 5,
+          "winRatePct": 60,
+          "netR": 1.07,
+          "expectancyR": 0.214,
+          "profitFactor": 1.51,
+          "netPnlUsd": 119.7,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.5,
+          "maxActualRiskPct": 0.52,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "USDJPY",
+          "trades": 2,
+          "winRatePct": 100,
+          "netR": 0.65,
+          "expectancyR": 0.325,
+          "profitFactor": 99.99,
+          "netPnlUsd": 83.72,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.5,
+          "maxActualRiskPct": 0.5,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "USDCHF",
+          "trades": 3,
+          "winRatePct": 66.67,
+          "netR": 0.24,
+          "expectancyR": 0.08,
+          "profitFactor": 1.22,
+          "netPnlUsd": 27.44,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.5,
+          "maxActualRiskPct": 0.57,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "GBPJPY",
+          "trades": 5,
+          "winRatePct": 60,
+          "netR": -0.2,
+          "expectancyR": -0.04,
+          "profitFactor": 0.9,
+          "netPnlUsd": -31.95,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.46,
+          "maxActualRiskPct": 0.51,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "AUDUSD",
+          "trades": 4,
+          "winRatePct": 75,
+          "netR": -0.29,
+          "expectancyR": -0.073,
+          "profitFactor": 0.73,
+          "netPnlUsd": -36.1,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.53,
+          "maxActualRiskPct": 0.59,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "EURJPY",
+          "trades": 4,
+          "winRatePct": 50,
+          "netR": -0.66,
+          "expectancyR": -0.165,
+          "profitFactor": 0.69,
+          "netPnlUsd": -100.75,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.47,
+          "maxActualRiskPct": 0.52,
+          "troughContribUsd": -128.78
+        },
+        {
+          "symbol": "NZDUSD",
+          "trades": 2,
+          "winRatePct": 0,
+          "netR": -2.18,
+          "expectancyR": -1.09,
+          "profitFactor": 0,
+          "netPnlUsd": -329.75,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.57,
+          "maxActualRiskPct": 0.59,
+          "troughContribUsd": 0
+        }
+      ],
+      "byArchetype": {
+        "REGIME_CONFLUENCE": {
+          "trades": 165,
+          "winRatePct": 49.09,
+          "netR": 40.69,
+          "expectancyR": 0.247,
+          "profitFactor": 1.69,
+          "netPnlUsd": 6395.23
+        }
+      },
+      "stage2Passed": true,
+      "absoluteFloorsPassed": true,
+      "verdict": "PASS_SCREENING",
+      "passedGates": 7,
+      "totalGates": 7,
+      "maxAllowedDDPct": 4.5,
+      "gates": [
+        {
+          "name": "SECURITY_AND_RISK_INTEGRITY",
+          "passed": true,
+          "detail": "Zero AST, sandbox, contract, and Tier B risk-constitution violations"
+        },
+        {
+          "name": "MIN_OOS_TRADE_COUNT",
+          "passed": true,
+          "detail": "OOS sample sufficient (165 >= 60 trades, minFold=21 >= 10)"
+        },
+        {
+          "name": "WFA_FOLD_CONSISTENCY",
+          "passed": true,
+          "detail": "Consistent positive expectancy across 4/4 OOS folds"
+        },
+        {
+          "name": "RISK_ADJUSTED_OUTPERFORMANCE",
+          "passed": true,
+          "detail": "Outperformed baseline (Exp 0.247R vs -0.076R, PF 1.69 vs 0.84, Sharpe 2.12 vs -1.17, Sortino 4.09 vs -1.71, score delta +3.375)"
+        },
+        {
+          "name": "DRAWDOWN_DISCIPLINE",
+          "passed": true,
+          "detail": "OOS Max Drawdown within dual hybrid ceiling (chained=2.84%, worstFold=2.84% <= maxAllowedDDPct=4.5%, baseline=25.61%, Tier B cap=4.5%)"
+        },
+        {
+          "name": "STRESS_2X_FRICTION_SURVIVAL",
+          "passed": true,
+          "detail": "Survived 2.0x spread/slippage stress across OOS folds (+25R, PF 1.38, 0 kill-switch halts)"
+        },
+        {
+          "name": "PERTURBATION_STABILITY",
+          "passed": true,
+          "detail": "Perturbation stable (3/3 4-fold OOS scenarios positive = 100%)"
+        }
+      ],
+      "absoluteFloorChecks": [
+        {
+          "code": "ABS_OOS_NET_R_POSITIVE",
+          "passed": true,
+          "detail": "Combined OOS Net R 40.69R (requires > 0)"
+        },
+        {
+          "code": "ABS_OOS_PROFIT_FACTOR",
+          "passed": true,
+          "detail": "Combined OOS PF 1.69 (requires >= 1.15)"
+        },
+        {
+          "code": "ABS_SAMPLE_FLOOR",
+          "passed": true,
+          "detail": "Combined OOS trades=165 (>=60), minFold=21 (>=10)"
+        },
+        {
+          "code": "ABS_STRESS_2X_SURVIVAL",
+          "passed": true,
+          "detail": "STRESS_2X survived=true, netR=25R, PF=1.38, ksFolds=0"
+        },
+        {
+          "code": "ABS_PERTURBATION_2_OF_3",
+          "passed": true,
+          "detail": "Perturbation clean positive=3/3 (requires >= 2 with 0 kill-switch folds)"
+        },
+        {
+          "code": "ABS_DUAL_DRAWDOWN_CAP",
+          "passed": true,
+          "detail": "chainedDD=2.84%, worstFoldDD=2.84% (requires both <= 4.5%)"
+        }
+      ],
+      "failureReasons": []
+    },
+    {
+      "scenarioId": "M1_10K_MICRO_001_EX_NAS100",
+      "scenarioLabel": "Scenario M1-exNAS ($10k + 0.01 Micro-Lot, Ex-NAS100 10-Pair)",
+      "scenarioPriority": 2,
+      "initialEquityUsd": 10000,
+      "minLot": 0.01,
+      "lotStep": 0.01,
+      "excludeSymbols": [
+        "NAS100"
+      ],
+      "role": "CONTROL_GEN4_AE75",
+      "slotLabel": "Gen-4 Control (ae75eaa7)",
+      "isControl": true,
+      "strategyKey": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.4.0",
+      "generation": 4,
+      "lineagePath": [
+        "strat_regime_adaptive_2026@1.0.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.1.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.2.0@1.2.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.3.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.4.0"
+      ],
+      "sha256": "ae75eaa785d5ee8bf26843965da9dade8240fa489c6960aa12ea43acd8eaa0b2",
+      "changedDimensions": [
+        "volatilityShockCeiling"
+      ],
+      "elapsedSeconds": 178.21,
+      "candidateOos": {
+        "totalTrades": 273,
+        "netR": 18.85,
+        "expectancyR": 0.069,
+        "profitFactor": 1.16,
+        "sharpeRatio": 0.88,
+        "sortinoRatio": 1.34,
+        "netPnlUsd": 978.93,
+        "netReturnPct": 9.79,
+        "chainedMaxDrawdownPct": 5.37,
+        "worstFoldMaxDrawdownPct": 5.21,
+        "fullIsMaxDrawdownPct": 9.92,
+        "minTradesInFold": 51,
+        "profitableFolds": "3/4",
+        "profitableFoldRatio": 0.75,
+        "killSwitchFolds": 0,
+        "fullIsViolationsCount": 0,
+        "oosViolationsCount": 1,
+        "riskViolationsCount": 1,
+        "continuousScore": 0.725
+      },
+      "perFold": [
+        {
+          "fold": 1,
+          "oosStart": "2024-08-21",
+          "oosEnd": "2025-01-20",
+          "trades": 76,
+          "netR": -1.01,
+          "expectancyR": -0.01,
+          "profitFactor": 0.97,
+          "maxDrawdownPct": 4.48,
+          "killSwitchTripped": false
+        },
+        {
+          "fold": 2,
+          "oosStart": "2025-01-20",
+          "oosEnd": "2025-06-18",
+          "trades": 69,
+          "netR": 0.65,
+          "expectancyR": 0.01,
+          "profitFactor": 1.02,
+          "maxDrawdownPct": 5.21,
+          "killSwitchTripped": false
+        },
+        {
+          "fold": 3,
+          "oosStart": "2025-06-18",
+          "oosEnd": "2025-11-14",
+          "trades": 77,
+          "netR": 12.49,
+          "expectancyR": 0.16,
+          "profitFactor": 1.43,
+          "maxDrawdownPct": 2.42,
+          "killSwitchTripped": false
+        },
+        {
+          "fold": 4,
+          "oosStart": "2025-11-14",
+          "oosEnd": "2026-04-15",
+          "trades": 51,
+          "netR": 6.72,
+          "expectancyR": 0.13,
+          "profitFactor": 1.33,
+          "maxDrawdownPct": 2.98,
+          "killSwitchTripped": false
+        }
+      ],
+      "stress2x": {
+        "survived": false,
+        "trades": 272,
+        "netR": -3.29,
+        "expectancyR": -0.01,
+        "profitFactor": 0.97,
+        "chainedMaxDrawdownPct": 9.35,
+        "worstFoldMaxDrawdownPct": 7.26,
+        "killSwitchTrippedFolds": 0
+      },
+      "perturbation": {
+        "survivalCount": 2,
+        "totalRuns": 3,
+        "survivalPct": 66.67,
+        "runs": [
+          {
+            "scenario": "SCORE_MINUS_1",
+            "trades": 335,
+            "netR": -14.95,
+            "expectancyR": -0.04,
+            "profitFactor": 0.9,
+            "chainedMaxDrawdownPct": 14.01,
+            "worstFoldMaxDrawdownPct": 9.74,
+            "killSwitchTrippedFolds": 1,
+            "positive": false
+          },
+          {
+            "scenario": "SCORE_PLUS_1",
+            "trades": 221,
+            "netR": 8.73,
+            "expectancyR": 0.04,
+            "profitFactor": 1.09,
+            "chainedMaxDrawdownPct": 5.57,
+            "worstFoldMaxDrawdownPct": 5.55,
+            "killSwitchTrippedFolds": 0,
+            "positive": true
+          },
+          {
+            "scenario": "BAR_JITTER_NOISE",
+            "trades": 262,
+            "netR": 7.82,
+            "expectancyR": 0.03,
+            "profitFactor": 1.07,
+            "chainedMaxDrawdownPct": 7.33,
+            "worstFoldMaxDrawdownPct": 6.09,
+            "killSwitchTrippedFolds": 0,
+            "positive": true
+          }
+        ]
+      },
+      "dualDrawdown": {
+        "initialEquityUsd": 10000,
+        "actualChainedMaxDdPct": 5.37,
+        "actualChainedMaxDdUsd": 558.11,
+        "actualWorstFoldMaxDdPct": 5.21,
+        "fixed060ChainedMaxDdPct": 5.54,
+        "fixed060WorstFoldMaxDdPct": 5.26,
+        "minLotDdAmplificationRatio": 0.97,
+        "forcedMinLotTroughUsd": 0,
+        "normalLotTroughUsd": -558.11,
+        "troughContribBySym": {
+          "XAUUSD": -286.16,
+          "EURJPY": -44.52,
+          "USDCHF": 5.62,
+          "GBPJPY": -16.45,
+          "EURUSD": -187.93,
+          "USDJPY": 18.89,
+          "AUDUSD": 15.69,
+          "NZDUSD": -63.25
+        },
+        "fixed060ByFold": {
+          "fold1": {
+            "actualMaxDdPct": 4.48,
+            "fixed060PctRiskMaxDdPct": 4.82
+          },
+          "fold2": {
+            "actualMaxDdPct": 5.21,
+            "fixed060PctRiskMaxDdPct": 5.26
+          },
+          "fold3": {
+            "actualMaxDdPct": 2.42,
+            "fixed060PctRiskMaxDdPct": 2.71
+          },
+          "fold4": {
+            "actualMaxDdPct": 2.98,
+            "fixed060PctRiskMaxDdPct": 3.31
+          }
+        }
+      },
+      "bySymbol": [
+        {
+          "symbol": "XAUUSD",
+          "trades": 215,
+          "winRatePct": 58.14,
+          "netR": 16.01,
+          "expectancyR": 0.074,
+          "profitFactor": 1.18,
+          "netPnlUsd": 830.41,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.53,
+          "maxActualRiskPct": 0.6,
+          "troughContribUsd": -286.16
+        },
+        {
+          "symbol": "AUDUSD",
+          "trades": 11,
+          "winRatePct": 81.82,
+          "netR": 3.3,
+          "expectancyR": 0.3,
+          "profitFactor": 2.53,
+          "netPnlUsd": 198.8,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.59,
+          "maxActualRiskPct": 0.6,
+          "troughContribUsd": 15.69
+        },
+        {
+          "symbol": "USDJPY",
+          "trades": 3,
+          "winRatePct": 100,
+          "netR": 2.02,
+          "expectancyR": 0.673,
+          "profitFactor": 99.99,
+          "netPnlUsd": 116.85,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.58,
+          "maxActualRiskPct": 0.59,
+          "troughContribUsd": 18.89
+        },
+        {
+          "symbol": "GBPUSD",
+          "trades": 4,
+          "winRatePct": 75,
+          "netR": 1.75,
+          "expectancyR": 0.437,
+          "profitFactor": 2.59,
+          "netPnlUsd": 93.93,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.57,
+          "maxActualRiskPct": 0.59,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "AUDJPY",
+          "trades": 1,
+          "winRatePct": 100,
+          "netR": 1.45,
+          "expectancyR": 1.45,
+          "profitFactor": 99.99,
+          "netPnlUsd": 88.93,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.58,
+          "maxActualRiskPct": 0.58,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "GBPJPY",
+          "trades": 6,
+          "winRatePct": 66.67,
+          "netR": 0.95,
+          "expectancyR": 0.158,
+          "profitFactor": 1.45,
+          "netPnlUsd": 50.42,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.57,
+          "maxActualRiskPct": 0.59,
+          "troughContribUsd": -16.45
+        },
+        {
+          "symbol": "EURUSD",
+          "trades": 8,
+          "winRatePct": 50,
+          "netR": 0.12,
+          "expectancyR": 0.015,
+          "profitFactor": 1.03,
+          "netPnlUsd": 2.49,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.58,
+          "maxActualRiskPct": 0.59,
+          "troughContribUsd": -187.93
+        },
+        {
+          "symbol": "EURJPY",
+          "trades": 11,
+          "winRatePct": 54.55,
+          "netR": -1.27,
+          "expectancyR": -0.115,
+          "profitFactor": 0.76,
+          "netPnlUsd": -72.23,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.58,
+          "maxActualRiskPct": 0.6,
+          "troughContribUsd": -44.52
+        },
+        {
+          "symbol": "USDCHF",
+          "trades": 9,
+          "winRatePct": 44.44,
+          "netR": -2.17,
+          "expectancyR": -0.241,
+          "profitFactor": 0.54,
+          "netPnlUsd": -128.9,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.58,
+          "maxActualRiskPct": 0.6,
+          "troughContribUsd": 5.62
+        },
+        {
+          "symbol": "NZDUSD",
+          "trades": 5,
+          "winRatePct": 20,
+          "netR": -3.31,
+          "expectancyR": -0.662,
+          "profitFactor": 0.24,
+          "netPnlUsd": -201.77,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.59,
+          "maxActualRiskPct": 0.6,
+          "troughContribUsd": -63.25
+        }
+      ],
+      "byArchetype": {
+        "REGIME_CONFLUENCE": {
+          "trades": 273,
+          "winRatePct": 58.61,
+          "netR": 18.85,
+          "expectancyR": 0.069,
+          "profitFactor": 1.16,
+          "netPnlUsd": 978.93
+        }
+      },
+      "stage2Passed": false,
+      "absoluteFloorsPassed": false,
+      "verdict": "REJECTED_STAGE2_ABSOLUTE_FLOOR",
+      "passedGates": 4,
+      "totalGates": 7,
+      "maxAllowedDDPct": 4.5,
+      "gates": [
+        {
+          "name": "SECURITY_AND_RISK_INTEGRITY",
+          "passed": false,
+          "detail": "Integrity breach (valid=true, astPassed=true, sandboxErrors=0, riskViolations=1)"
+        },
+        {
+          "name": "MIN_OOS_TRADE_COUNT",
+          "passed": true,
+          "detail": "OOS sample sufficient (273 >= 60 trades, minFold=51 >= 10)"
+        },
+        {
+          "name": "WFA_FOLD_CONSISTENCY",
+          "passed": true,
+          "detail": "Consistent positive expectancy across 3/4 OOS folds"
+        },
+        {
+          "name": "RISK_ADJUSTED_OUTPERFORMANCE",
+          "passed": true,
+          "detail": "Outperformed baseline (Exp 0.069R vs -0.084R, PF 1.16 vs 0.82, Sharpe 0.88 vs -1.39, Sortino 1.34 vs -1.89, score delta +1.538)"
+        },
+        {
+          "name": "DRAWDOWN_DISCIPLINE",
+          "passed": false,
+          "detail": "OOS Max Drawdown exceeds dual hybrid ceiling (chained=5.37%, worstFold=5.21% vs maxAllowedDDPct=4.5%, baseline=30.84%, Tier B cap=4.5%)"
+        },
+        {
+          "name": "STRESS_2X_FRICTION_SURVIVAL",
+          "passed": false,
+          "detail": "Failed 2.0x spread/slippage stress (NetR -3.29R, PF 0.97, ksFolds=0)"
+        },
+        {
+          "name": "PERTURBATION_STABILITY",
+          "passed": true,
+          "detail": "Perturbation stable (2/3 4-fold OOS scenarios positive = 66.67%)"
+        }
+      ],
+      "absoluteFloorChecks": [
+        {
+          "code": "ABS_OOS_NET_R_POSITIVE",
+          "passed": true,
+          "detail": "Combined OOS Net R 18.85R (requires > 0)"
+        },
+        {
+          "code": "ABS_OOS_PROFIT_FACTOR",
+          "passed": true,
+          "detail": "Combined OOS PF 1.16 (requires >= 1.15)"
+        },
+        {
+          "code": "ABS_SAMPLE_FLOOR",
+          "passed": true,
+          "detail": "Combined OOS trades=273 (>=60), minFold=51 (>=10)"
+        },
+        {
+          "code": "ABS_STRESS_2X_SURVIVAL",
+          "passed": false,
+          "detail": "STRESS_2X survived=false, netR=-3.29R, PF=0.97, ksFolds=0"
+        },
+        {
+          "code": "ABS_PERTURBATION_2_OF_3",
+          "passed": true,
+          "detail": "Perturbation clean positive=2/3 (requires >= 2 with 0 kill-switch folds)"
+        },
+        {
+          "code": "ABS_DUAL_DRAWDOWN_CAP",
+          "passed": false,
+          "detail": "chainedDD=5.37%, worstFoldDD=5.21% (requires both <= 4.5%)"
+        }
+      ],
+      "failureReasons": [
+        "SECURITY_AND_RISK_INTEGRITY: Integrity breach (valid=true, astPassed=true, sandboxErrors=0, riskViolations=1)",
+        "DRAWDOWN_DISCIPLINE: OOS Max Drawdown exceeds dual hybrid ceiling (chained=5.37%, worstFold=5.21% vs maxAllowedDDPct=4.5%, baseline=30.84%, Tier B cap=4.5%)",
+        "STRESS_2X_FRICTION_SURVIVAL: Failed 2.0x spread/slippage stress (NetR -3.29R, PF 0.97, ksFolds=0)",
+        "ABS_STRESS_2X_SURVIVAL: STRESS_2X survived=false, netR=-3.29R, PF=0.97, ksFolds=0",
+        "ABS_DUAL_DRAWDOWN_CAP: chainedDD=5.37%, worstFoldDD=5.21% (requires both <= 4.5%)"
+      ]
+    },
+    {
+      "scenarioId": "M1_10K_MICRO_001_EX_NAS100",
+      "scenarioLabel": "Scenario M1-exNAS ($10k + 0.01 Micro-Lot, Ex-NAS100 10-Pair)",
+      "scenarioPriority": 2,
+      "initialEquityUsd": 10000,
+      "minLot": 0.01,
+      "lotStep": 0.01,
+      "excludeSymbols": [
+        "NAS100"
+      ],
+      "role": "GEN5_SLOT_1",
+      "slotLabel": "Gen-5 Slot #1 (adaptiveRegimeClassifier)",
+      "isControl": false,
+      "strategyKey": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.5.0",
+      "generation": 5,
+      "lineagePath": [
+        "strat_regime_adaptive_2026@1.0.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.1.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.2.0@1.2.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.3.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.4.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.5.0"
+      ],
+      "sha256": "777241aef38240091642a06859b768e01104c244505ca536fd9597bf3b3bc29a",
+      "changedDimensions": [
+        "adaptiveRegimeClassifier"
+      ],
+      "elapsedSeconds": 207.94,
+      "candidateOos": {
+        "totalTrades": 186,
+        "netR": 28.54,
+        "expectancyR": 0.153,
+        "profitFactor": 1.41,
+        "sharpeRatio": 1.63,
+        "sortinoRatio": 2.63,
+        "netPnlUsd": 1495.92,
+        "netReturnPct": 14.96,
+        "chainedMaxDrawdownPct": 3.48,
+        "worstFoldMaxDrawdownPct": 3.16,
+        "fullIsMaxDrawdownPct": 8.25,
+        "minTradesInFold": 30,
+        "profitableFolds": "4/4",
+        "profitableFoldRatio": 1,
+        "killSwitchFolds": 0,
+        "fullIsViolationsCount": 0,
+        "oosViolationsCount": 0,
+        "riskViolationsCount": 0,
+        "continuousScore": 1.664
+      },
+      "perFold": [
+        {
+          "fold": 1,
+          "oosStart": "2024-08-21",
+          "oosEnd": "2025-01-20",
+          "trades": 53,
+          "netR": 0.88,
+          "expectancyR": 0.02,
+          "profitFactor": 1.04,
+          "maxDrawdownPct": 3.16,
+          "killSwitchTripped": false
+        },
+        {
+          "fold": 2,
+          "oosStart": "2025-01-20",
+          "oosEnd": "2025-06-18",
+          "trades": 51,
+          "netR": 8.6,
+          "expectancyR": 0.17,
+          "profitFactor": 1.46,
+          "maxDrawdownPct": 3.07,
+          "killSwitchTripped": false
+        },
+        {
+          "fold": 3,
+          "oosStart": "2025-06-18",
+          "oosEnd": "2025-11-14",
+          "trades": 52,
+          "netR": 10.78,
+          "expectancyR": 0.21,
+          "profitFactor": 1.61,
+          "maxDrawdownPct": 2.06,
+          "killSwitchTripped": false
+        },
+        {
+          "fold": 4,
+          "oosStart": "2025-11-14",
+          "oosEnd": "2026-04-15",
+          "trades": 30,
+          "netR": 8.28,
+          "expectancyR": 0.28,
+          "profitFactor": 1.81,
+          "maxDrawdownPct": 1.91,
+          "killSwitchTripped": false
+        }
+      ],
+      "stress2x": {
+        "survived": true,
+        "trades": 185,
+        "netR": 12.69,
+        "expectancyR": 0.07,
+        "profitFactor": 1.17,
+        "chainedMaxDrawdownPct": 4.08,
+        "worstFoldMaxDrawdownPct": 3.65,
+        "killSwitchTrippedFolds": 0
+      },
+      "perturbation": {
+        "survivalCount": 3,
+        "totalRuns": 3,
+        "survivalPct": 100,
+        "runs": [
+          {
+            "scenario": "SCORE_MINUS_1",
+            "trades": 224,
+            "netR": 8.27,
+            "expectancyR": 0.04,
+            "profitFactor": 1.09,
+            "chainedMaxDrawdownPct": 5.97,
+            "worstFoldMaxDrawdownPct": 5.32,
+            "killSwitchTrippedFolds": 0,
+            "positive": true
+          },
+          {
+            "scenario": "SCORE_PLUS_1",
+            "trades": 149,
+            "netR": 21.5,
+            "expectancyR": 0.14,
+            "profitFactor": 1.37,
+            "chainedMaxDrawdownPct": 3.29,
+            "worstFoldMaxDrawdownPct": 2.77,
+            "killSwitchTrippedFolds": 0,
+            "positive": true
+          },
+          {
+            "scenario": "BAR_JITTER_NOISE",
+            "trades": 174,
+            "netR": 24.81,
+            "expectancyR": 0.14,
+            "profitFactor": 1.36,
+            "chainedMaxDrawdownPct": 3.26,
+            "worstFoldMaxDrawdownPct": 2.99,
+            "killSwitchTrippedFolds": 0,
+            "positive": true
+          }
+        ]
+      },
+      "dualDrawdown": {
+        "initialEquityUsd": 10000,
+        "actualChainedMaxDdPct": 3.48,
+        "actualChainedMaxDdUsd": 394.34,
+        "actualWorstFoldMaxDdPct": 3.16,
+        "fixed060ChainedMaxDdPct": 3.92,
+        "fixed060WorstFoldMaxDdPct": 3.59,
+        "minLotDdAmplificationRatio": 0.89,
+        "forcedMinLotTroughUsd": 0,
+        "normalLotTroughUsd": -394.34,
+        "troughContribBySym": {
+          "XAUUSD": -325.59,
+          "NZDUSD": -68.75
+        },
+        "fixed060ByFold": {
+          "fold1": {
+            "actualMaxDdPct": 3.16,
+            "fixed060PctRiskMaxDdPct": 3.59
+          },
+          "fold2": {
+            "actualMaxDdPct": 3.07,
+            "fixed060PctRiskMaxDdPct": 3.16
+          },
+          "fold3": {
+            "actualMaxDdPct": 2.06,
+            "fixed060PctRiskMaxDdPct": 2.28
+          },
+          "fold4": {
+            "actualMaxDdPct": 1.91,
+            "fixed060PctRiskMaxDdPct": 2.21
+          }
+        }
+      },
+      "bySymbol": [
+        {
+          "symbol": "XAUUSD",
+          "trades": 155,
+          "winRatePct": 63.23,
+          "netR": 25.31,
+          "expectancyR": 0.163,
+          "profitFactor": 1.44,
+          "netPnlUsd": 1310.87,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.52,
+          "maxActualRiskPct": 0.6,
+          "troughContribUsd": -325.59
+        },
+        {
+          "symbol": "GBPUSD",
+          "trades": 3,
+          "winRatePct": 100,
+          "netR": 2.84,
+          "expectancyR": 0.947,
+          "profitFactor": 99.99,
+          "netPnlUsd": 162.32,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.58,
+          "maxActualRiskPct": 0.6,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "AUDJPY",
+          "trades": 1,
+          "winRatePct": 100,
+          "netR": 1.45,
+          "expectancyR": 1.45,
+          "profitFactor": 99.99,
+          "netPnlUsd": 88.93,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.57,
+          "maxActualRiskPct": 0.57,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "GBPJPY",
+          "trades": 6,
+          "winRatePct": 66.67,
+          "netR": 0.96,
+          "expectancyR": 0.16,
+          "profitFactor": 1.46,
+          "netPnlUsd": 59.97,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.57,
+          "maxActualRiskPct": 0.59,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "USDJPY",
+          "trades": 2,
+          "winRatePct": 100,
+          "netR": 0.57,
+          "expectancyR": 0.285,
+          "profitFactor": 99.99,
+          "netPnlUsd": 34.69,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.59,
+          "maxActualRiskPct": 0.6,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "USDCHF",
+          "trades": 3,
+          "winRatePct": 66.67,
+          "netR": 0.27,
+          "expectancyR": 0.09,
+          "profitFactor": 1.25,
+          "netPnlUsd": 17.34,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.57,
+          "maxActualRiskPct": 0.58,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "EURUSD",
+          "trades": 6,
+          "winRatePct": 50,
+          "netR": 0.05,
+          "expectancyR": 0.008,
+          "profitFactor": 1.02,
+          "netPnlUsd": -3.96,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.58,
+          "maxActualRiskPct": 0.6,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "AUDUSD",
+          "trades": 4,
+          "winRatePct": 75,
+          "netR": -0.3,
+          "expectancyR": -0.075,
+          "profitFactor": 0.72,
+          "netPnlUsd": -15.98,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.59,
+          "maxActualRiskPct": 0.59,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "EURJPY",
+          "trades": 4,
+          "winRatePct": 50,
+          "netR": -0.43,
+          "expectancyR": -0.108,
+          "profitFactor": 0.8,
+          "netPnlUsd": -23.61,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.57,
+          "maxActualRiskPct": 0.59,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "NZDUSD",
+          "trades": 2,
+          "winRatePct": 0,
+          "netR": -2.18,
+          "expectancyR": -1.09,
+          "profitFactor": 0,
+          "netPnlUsd": -134.65,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.59,
+          "maxActualRiskPct": 0.6,
+          "troughContribUsd": -68.75
+        }
+      ],
+      "byArchetype": {
+        "REGIME_CONFLUENCE": {
+          "trades": 186,
+          "winRatePct": 63.44,
+          "netR": 28.54,
+          "expectancyR": 0.153,
+          "profitFactor": 1.41,
+          "netPnlUsd": 1495.92
+        }
+      },
+      "stage2Passed": true,
+      "absoluteFloorsPassed": true,
+      "verdict": "PASS_SCREENING",
+      "passedGates": 7,
+      "totalGates": 7,
+      "maxAllowedDDPct": 4.5,
+      "gates": [
+        {
+          "name": "SECURITY_AND_RISK_INTEGRITY",
+          "passed": true,
+          "detail": "Zero AST, sandbox, contract, and Tier B risk-constitution violations"
+        },
+        {
+          "name": "MIN_OOS_TRADE_COUNT",
+          "passed": true,
+          "detail": "OOS sample sufficient (186 >= 60 trades, minFold=30 >= 10)"
+        },
+        {
+          "name": "WFA_FOLD_CONSISTENCY",
+          "passed": true,
+          "detail": "Consistent positive expectancy across 4/4 OOS folds"
+        },
+        {
+          "name": "RISK_ADJUSTED_OUTPERFORMANCE",
+          "passed": true,
+          "detail": "Outperformed baseline (Exp 0.153R vs -0.084R, PF 1.41 vs 0.82, Sharpe 1.63 vs -1.39, Sortino 2.63 vs -1.89, score delta +2.477)"
+        },
+        {
+          "name": "DRAWDOWN_DISCIPLINE",
+          "passed": true,
+          "detail": "OOS Max Drawdown within dual hybrid ceiling (chained=3.48%, worstFold=3.16% <= maxAllowedDDPct=4.5%, baseline=30.84%, Tier B cap=4.5%)"
+        },
+        {
+          "name": "STRESS_2X_FRICTION_SURVIVAL",
+          "passed": true,
+          "detail": "Survived 2.0x spread/slippage stress across OOS folds (+12.69R, PF 1.17, 0 kill-switch halts)"
+        },
+        {
+          "name": "PERTURBATION_STABILITY",
+          "passed": true,
+          "detail": "Perturbation stable (3/3 4-fold OOS scenarios positive = 100%)"
+        }
+      ],
+      "absoluteFloorChecks": [
+        {
+          "code": "ABS_OOS_NET_R_POSITIVE",
+          "passed": true,
+          "detail": "Combined OOS Net R 28.54R (requires > 0)"
+        },
+        {
+          "code": "ABS_OOS_PROFIT_FACTOR",
+          "passed": true,
+          "detail": "Combined OOS PF 1.41 (requires >= 1.15)"
+        },
+        {
+          "code": "ABS_SAMPLE_FLOOR",
+          "passed": true,
+          "detail": "Combined OOS trades=186 (>=60), minFold=30 (>=10)"
+        },
+        {
+          "code": "ABS_STRESS_2X_SURVIVAL",
+          "passed": true,
+          "detail": "STRESS_2X survived=true, netR=12.69R, PF=1.17, ksFolds=0"
+        },
+        {
+          "code": "ABS_PERTURBATION_2_OF_3",
+          "passed": true,
+          "detail": "Perturbation clean positive=3/3 (requires >= 2 with 0 kill-switch folds)"
+        },
+        {
+          "code": "ABS_DUAL_DRAWDOWN_CAP",
+          "passed": true,
+          "detail": "chainedDD=3.48%, worstFoldDD=3.16% (requires both <= 4.5%)"
+        }
+      ],
+      "failureReasons": []
+    },
+    {
+      "scenarioId": "M1_10K_MICRO_001_EX_NAS100",
+      "scenarioLabel": "Scenario M1-exNAS ($10k + 0.01 Micro-Lot, Ex-NAS100 10-Pair)",
+      "scenarioPriority": 2,
+      "initialEquityUsd": 10000,
+      "minLot": 0.01,
+      "lotStep": 0.01,
+      "excludeSymbols": [
+        "NAS100"
+      ],
+      "role": "GEN5_SLOT_2",
+      "slotLabel": "Gen-5 Slot #2 (volatilityShockCeiling)",
+      "isControl": false,
+      "strategyKey": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2_jwwb_c2@1.5.0",
+      "generation": 5,
+      "lineagePath": [
+        "strat_regime_adaptive_2026@1.0.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.1.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.2.0@1.2.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.3.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.4.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2_jwwb_c2@1.5.0"
+      ],
+      "sha256": "34cb43a22af20395c9503f70da5857aafc49d45f82265f88bb2b31f57c370eed",
+      "changedDimensions": [
+        "volatilityShockCeiling"
+      ],
+      "elapsedSeconds": 239.86,
+      "candidateOos": {
+        "totalTrades": 200,
+        "netR": 21.74,
+        "expectancyR": 0.109,
+        "profitFactor": 1.27,
+        "sharpeRatio": 1.19,
+        "sortinoRatio": 1.86,
+        "netPnlUsd": 1202.31,
+        "netReturnPct": 12.02,
+        "chainedMaxDrawdownPct": 5.02,
+        "worstFoldMaxDrawdownPct": 4.98,
+        "fullIsMaxDrawdownPct": 9.07,
+        "minTradesInFold": 33,
+        "profitableFolds": "3/4",
+        "profitableFoldRatio": 0.75,
+        "killSwitchFolds": 0,
+        "fullIsViolationsCount": 0,
+        "oosViolationsCount": 0,
+        "riskViolationsCount": 0,
+        "continuousScore": 1.072
+      },
+      "perFold": [
+        {
+          "fold": 1,
+          "oosStart": "2024-08-21",
+          "oosEnd": "2025-01-20",
+          "trades": 54,
+          "netR": -1.68,
+          "expectancyR": -0.03,
+          "profitFactor": 0.93,
+          "maxDrawdownPct": 4.03,
+          "killSwitchTripped": false
+        },
+        {
+          "fold": 2,
+          "oosStart": "2025-01-20",
+          "oosEnd": "2025-06-18",
+          "trades": 52,
+          "netR": 5.65,
+          "expectancyR": 0.11,
+          "profitFactor": 1.26,
+          "maxDrawdownPct": 4.98,
+          "killSwitchTripped": false
+        },
+        {
+          "fold": 3,
+          "oosStart": "2025-06-18",
+          "oosEnd": "2025-11-14",
+          "trades": 61,
+          "netR": 13.76,
+          "expectancyR": 0.23,
+          "profitFactor": 1.67,
+          "maxDrawdownPct": 2.05,
+          "killSwitchTripped": false
+        },
+        {
+          "fold": 4,
+          "oosStart": "2025-11-14",
+          "oosEnd": "2026-04-15",
+          "trades": 33,
+          "netR": 4.01,
+          "expectancyR": 0.12,
+          "profitFactor": 1.3,
+          "maxDrawdownPct": 3.48,
+          "killSwitchTripped": false
+        }
+      ],
+      "stress2x": {
+        "survived": true,
+        "trades": 199,
+        "netR": 5.16,
+        "expectancyR": 0.03,
+        "profitFactor": 1.06,
+        "chainedMaxDrawdownPct": 6.03,
+        "worstFoldMaxDrawdownPct": 5.17,
+        "killSwitchTrippedFolds": 0
+      },
+      "perturbation": {
+        "survivalCount": 2,
+        "totalRuns": 3,
+        "survivalPct": 66.67,
+        "runs": [
+          {
+            "scenario": "SCORE_MINUS_1",
+            "trades": 247,
+            "netR": -3.03,
+            "expectancyR": -0.01,
+            "profitFactor": 0.97,
+            "chainedMaxDrawdownPct": 8.94,
+            "worstFoldMaxDrawdownPct": 7.64,
+            "killSwitchTrippedFolds": 0,
+            "positive": false
+          },
+          {
+            "scenario": "SCORE_PLUS_1",
+            "trades": 159,
+            "netR": 13.18,
+            "expectancyR": 0.08,
+            "profitFactor": 1.2,
+            "chainedMaxDrawdownPct": 5.3,
+            "worstFoldMaxDrawdownPct": 3.18,
+            "killSwitchTrippedFolds": 0,
+            "positive": true
+          },
+          {
+            "scenario": "BAR_JITTER_NOISE",
+            "trades": 183,
+            "netR": 18.42,
+            "expectancyR": 0.1,
+            "profitFactor": 1.24,
+            "chainedMaxDrawdownPct": 4.37,
+            "worstFoldMaxDrawdownPct": 3.92,
+            "killSwitchTrippedFolds": 0,
+            "positive": true
+          }
+        ]
+      },
+      "dualDrawdown": {
+        "initialEquityUsd": 10000,
+        "actualChainedMaxDdPct": 5.02,
+        "actualChainedMaxDdUsd": 530.81,
+        "actualWorstFoldMaxDdPct": 4.98,
+        "fixed060ChainedMaxDdPct": 5.38,
+        "fixed060WorstFoldMaxDdPct": 5.33,
+        "minLotDdAmplificationRatio": 0.93,
+        "forcedMinLotTroughUsd": 0,
+        "normalLotTroughUsd": -530.81,
+        "troughContribBySym": {
+          "XAUUSD": -281.64,
+          "GBPJPY": -123.12,
+          "EURUSD": -59.93,
+          "NZDUSD": -66.12
+        },
+        "fixed060ByFold": {
+          "fold1": {
+            "actualMaxDdPct": 4.03,
+            "fixed060PctRiskMaxDdPct": 4.42
+          },
+          "fold2": {
+            "actualMaxDdPct": 4.98,
+            "fixed060PctRiskMaxDdPct": 5.33
+          },
+          "fold3": {
+            "actualMaxDdPct": 2.05,
+            "fixed060PctRiskMaxDdPct": 2.22
+          },
+          "fold4": {
+            "actualMaxDdPct": 3.48,
+            "fixed060PctRiskMaxDdPct": 3.71
+          }
+        }
+      },
+      "bySymbol": [
+        {
+          "symbol": "XAUUSD",
+          "trades": 160,
+          "winRatePct": 61.25,
+          "netR": 19.83,
+          "expectancyR": 0.124,
+          "profitFactor": 1.31,
+          "netPnlUsd": 1086.72,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.54,
+          "maxActualRiskPct": 0.6,
+          "troughContribUsd": -281.64
+        },
+        {
+          "symbol": "AUDUSD",
+          "trades": 9,
+          "winRatePct": 88.89,
+          "netR": 3.07,
+          "expectancyR": 0.341,
+          "profitFactor": 3.84,
+          "netPnlUsd": 186.08,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.59,
+          "maxActualRiskPct": 0.6,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "GBPUSD",
+          "trades": 4,
+          "winRatePct": 75,
+          "netR": 1.75,
+          "expectancyR": 0.437,
+          "profitFactor": 2.59,
+          "netPnlUsd": 93.93,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.57,
+          "maxActualRiskPct": 0.59,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "AUDJPY",
+          "trades": 1,
+          "winRatePct": 100,
+          "netR": 1.49,
+          "expectancyR": 1.49,
+          "profitFactor": 99.99,
+          "netPnlUsd": 95.82,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.6,
+          "maxActualRiskPct": 0.6,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "EURUSD",
+          "trades": 5,
+          "winRatePct": 60,
+          "netR": 1.09,
+          "expectancyR": 0.218,
+          "profitFactor": 1.52,
+          "netPnlUsd": 64.07,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.57,
+          "maxActualRiskPct": 0.59,
+          "troughContribUsd": -59.93
+        },
+        {
+          "symbol": "USDJPY",
+          "trades": 2,
+          "winRatePct": 100,
+          "netR": 0.57,
+          "expectancyR": 0.285,
+          "profitFactor": 99.99,
+          "netPnlUsd": 34.69,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.59,
+          "maxActualRiskPct": 0.59,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "USDCHF",
+          "trades": 5,
+          "winRatePct": 60,
+          "netR": 0.23,
+          "expectancyR": 0.046,
+          "profitFactor": 1.11,
+          "netPnlUsd": 16.68,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.59,
+          "maxActualRiskPct": 0.6,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "GBPJPY",
+          "trades": 4,
+          "winRatePct": 50,
+          "netR": -0.73,
+          "expectancyR": -0.182,
+          "profitFactor": 0.65,
+          "netPnlUsd": -41.49,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.57,
+          "maxActualRiskPct": 0.6,
+          "troughContribUsd": -123.12
+        },
+        {
+          "symbol": "EURJPY",
+          "trades": 6,
+          "winRatePct": 50,
+          "netR": -1.22,
+          "expectancyR": -0.203,
+          "profitFactor": 0.61,
+          "netPnlUsd": -66.54,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.58,
+          "maxActualRiskPct": 0.6,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "NZDUSD",
+          "trades": 4,
+          "winRatePct": 0,
+          "netR": -4.34,
+          "expectancyR": -1.085,
+          "profitFactor": 0,
+          "netPnlUsd": -267.65,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.59,
+          "maxActualRiskPct": 0.6,
+          "troughContribUsd": -66.12
+        }
+      ],
+      "byArchetype": {
+        "REGIME_CONFLUENCE": {
+          "trades": 200,
+          "winRatePct": 61.5,
+          "netR": 21.74,
+          "expectancyR": 0.109,
+          "profitFactor": 1.27,
+          "netPnlUsd": 1202.31
+        }
+      },
+      "stage2Passed": false,
+      "absoluteFloorsPassed": false,
+      "verdict": "REJECTED_STAGE2_ABSOLUTE_FLOOR",
+      "passedGates": 6,
+      "totalGates": 7,
+      "maxAllowedDDPct": 4.5,
+      "gates": [
+        {
+          "name": "SECURITY_AND_RISK_INTEGRITY",
+          "passed": true,
+          "detail": "Zero AST, sandbox, contract, and Tier B risk-constitution violations"
+        },
+        {
+          "name": "MIN_OOS_TRADE_COUNT",
+          "passed": true,
+          "detail": "OOS sample sufficient (200 >= 60 trades, minFold=33 >= 10)"
+        },
+        {
+          "name": "WFA_FOLD_CONSISTENCY",
+          "passed": true,
+          "detail": "Consistent positive expectancy across 3/4 OOS folds"
+        },
+        {
+          "name": "RISK_ADJUSTED_OUTPERFORMANCE",
+          "passed": true,
+          "detail": "Outperformed baseline (Exp 0.109R vs -0.084R, PF 1.27 vs 0.82, Sharpe 1.19 vs -1.39, Sortino 1.86 vs -1.89, score delta +1.885)"
+        },
+        {
+          "name": "DRAWDOWN_DISCIPLINE",
+          "passed": false,
+          "detail": "OOS Max Drawdown exceeds dual hybrid ceiling (chained=5.02%, worstFold=4.98% vs maxAllowedDDPct=4.5%, baseline=30.84%, Tier B cap=4.5%)"
+        },
+        {
+          "name": "STRESS_2X_FRICTION_SURVIVAL",
+          "passed": true,
+          "detail": "Survived 2.0x spread/slippage stress across OOS folds (+5.16R, PF 1.06, 0 kill-switch halts)"
+        },
+        {
+          "name": "PERTURBATION_STABILITY",
+          "passed": true,
+          "detail": "Perturbation stable (2/3 4-fold OOS scenarios positive = 66.67%)"
+        }
+      ],
+      "absoluteFloorChecks": [
+        {
+          "code": "ABS_OOS_NET_R_POSITIVE",
+          "passed": true,
+          "detail": "Combined OOS Net R 21.74R (requires > 0)"
+        },
+        {
+          "code": "ABS_OOS_PROFIT_FACTOR",
+          "passed": true,
+          "detail": "Combined OOS PF 1.27 (requires >= 1.15)"
+        },
+        {
+          "code": "ABS_SAMPLE_FLOOR",
+          "passed": true,
+          "detail": "Combined OOS trades=200 (>=60), minFold=33 (>=10)"
+        },
+        {
+          "code": "ABS_STRESS_2X_SURVIVAL",
+          "passed": true,
+          "detail": "STRESS_2X survived=true, netR=5.16R, PF=1.06, ksFolds=0"
+        },
+        {
+          "code": "ABS_PERTURBATION_2_OF_3",
+          "passed": true,
+          "detail": "Perturbation clean positive=2/3 (requires >= 2 with 0 kill-switch folds)"
+        },
+        {
+          "code": "ABS_DUAL_DRAWDOWN_CAP",
+          "passed": false,
+          "detail": "chainedDD=5.02%, worstFoldDD=4.98% (requires both <= 4.5%)"
+        }
+      ],
+      "failureReasons": [
+        "DRAWDOWN_DISCIPLINE: OOS Max Drawdown exceeds dual hybrid ceiling (chained=5.02%, worstFold=4.98% vs maxAllowedDDPct=4.5%, baseline=30.84%, Tier B cap=4.5%)",
+        "ABS_DUAL_DRAWDOWN_CAP: chainedDD=5.02%, worstFoldDD=4.98% (requires both <= 4.5%)"
+      ]
+    },
+    {
+      "scenarioId": "M1_10K_MICRO_001_EX_NAS100",
+      "scenarioLabel": "Scenario M1-exNAS ($10k + 0.01 Micro-Lot, Ex-NAS100 10-Pair)",
+      "scenarioPriority": 2,
+      "initialEquityUsd": 10000,
+      "minLot": 0.01,
+      "lotStep": 0.01,
+      "excludeSymbols": [
+        "NAS100"
+      ],
+      "role": "GEN5_SLOT_3",
+      "slotLabel": "Gen-5 Slot #3 (adaptiveRegimeClassifier+volatilityShockCeiling)",
+      "isControl": false,
+      "strategyKey": "strat_regime_adaptive_2026_session_regime_combo_20bi_c2_k33f_c3@1.5.0",
+      "generation": 5,
+      "lineagePath": [
+        "strat_regime_adaptive_2026@1.0.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.1.0",
+        "strat_regime_adaptive_2026_session_regime_combo@1.2.0@1.2.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.3.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2@1.4.0",
+        "strat_regime_adaptive_2026_session_regime_combo_20bi_c2_k33f_c3@1.5.0"
+      ],
+      "sha256": "fde8d623a03927edf085181c88adf67586dad726a05a4eb2636c9b83ba84c43c",
+      "changedDimensions": [
+        "adaptiveRegimeClassifier",
+        "volatilityShockCeiling"
+      ],
+      "elapsedSeconds": 238.96,
+      "candidateOos": {
+        "totalTrades": 164,
+        "netR": 29.99,
+        "expectancyR": 0.183,
+        "profitFactor": 1.52,
+        "sharpeRatio": 1.85,
+        "sortinoRatio": 3.02,
+        "netPnlUsd": 1622.15,
+        "netReturnPct": 16.22,
+        "chainedMaxDrawdownPct": 3.91,
+        "worstFoldMaxDrawdownPct": 3.79,
+        "fullIsMaxDrawdownPct": 8.1,
+        "minTradesInFold": 21,
+        "profitableFolds": "3/4",
+        "profitableFoldRatio": 0.75,
+        "killSwitchFolds": 0,
+        "fullIsViolationsCount": 0,
+        "oosViolationsCount": 0,
+        "riskViolationsCount": 0,
+        "continuousScore": 1.898
+      },
+      "perFold": [
+        {
+          "fold": 1,
+          "oosStart": "2024-08-21",
+          "oosEnd": "2025-01-20",
+          "trades": 51,
+          "netR": -0.64,
+          "expectancyR": -0.01,
+          "profitFactor": 0.97,
+          "maxDrawdownPct": 3.79,
+          "killSwitchTripped": false
+        },
+        {
+          "fold": 2,
+          "oosStart": "2025-01-20",
+          "oosEnd": "2025-06-18",
+          "trades": 43,
+          "netR": 13.24,
+          "expectancyR": 0.31,
+          "profitFactor": 2.07,
+          "maxDrawdownPct": 2.21,
+          "killSwitchTripped": false
+        },
+        {
+          "fold": 3,
+          "oosStart": "2025-06-18",
+          "oosEnd": "2025-11-14",
+          "trades": 49,
+          "netR": 12.44,
+          "expectancyR": 0.25,
+          "profitFactor": 1.8,
+          "maxDrawdownPct": 1.74,
+          "killSwitchTripped": false
+        },
+        {
+          "fold": 4,
+          "oosStart": "2025-11-14",
+          "oosEnd": "2026-04-15",
+          "trades": 21,
+          "netR": 4.95,
+          "expectancyR": 0.24,
+          "profitFactor": 1.69,
+          "maxDrawdownPct": 1.74,
+          "killSwitchTripped": false
+        }
+      ],
+      "stress2x": {
+        "survived": true,
+        "trades": 163,
+        "netR": 15.32,
+        "expectancyR": 0.09,
+        "profitFactor": 1.24,
+        "chainedMaxDrawdownPct": 4.07,
+        "worstFoldMaxDrawdownPct": 3.98,
+        "killSwitchTrippedFolds": 0
+      },
+      "perturbation": {
+        "survivalCount": 3,
+        "totalRuns": 3,
+        "survivalPct": 100,
+        "runs": [
+          {
+            "scenario": "SCORE_MINUS_1",
+            "trades": 201,
+            "netR": 9.62,
+            "expectancyR": 0.05,
+            "profitFactor": 1.11,
+            "chainedMaxDrawdownPct": 5.52,
+            "worstFoldMaxDrawdownPct": 4.87,
+            "killSwitchTrippedFolds": 0,
+            "positive": true
+          },
+          {
+            "scenario": "SCORE_PLUS_1",
+            "trades": 132,
+            "netR": 21.14,
+            "expectancyR": 0.16,
+            "profitFactor": 1.43,
+            "chainedMaxDrawdownPct": 3.06,
+            "worstFoldMaxDrawdownPct": 2.96,
+            "killSwitchTrippedFolds": 0,
+            "positive": true
+          },
+          {
+            "scenario": "BAR_JITTER_NOISE",
+            "trades": 151,
+            "netR": 23.33,
+            "expectancyR": 0.15,
+            "profitFactor": 1.4,
+            "chainedMaxDrawdownPct": 3.91,
+            "worstFoldMaxDrawdownPct": 3.82,
+            "killSwitchTrippedFolds": 0,
+            "positive": true
+          }
+        ]
+      },
+      "dualDrawdown": {
+        "initialEquityUsd": 10000,
+        "actualChainedMaxDdPct": 3.91,
+        "actualChainedMaxDdUsd": 404.59,
+        "actualWorstFoldMaxDdPct": 3.79,
+        "fixed060ChainedMaxDdPct": 4.16,
+        "fixed060WorstFoldMaxDdPct": 4,
+        "minLotDdAmplificationRatio": 0.94,
+        "forcedMinLotTroughUsd": 0,
+        "normalLotTroughUsd": -404.59,
+        "troughContribBySym": {
+          "XAUUSD": -344.49,
+          "EURJPY": -60.1
+        },
+        "fixed060ByFold": {
+          "fold1": {
+            "actualMaxDdPct": 3.79,
+            "fixed060PctRiskMaxDdPct": 4
+          },
+          "fold2": {
+            "actualMaxDdPct": 2.21,
+            "fixed060PctRiskMaxDdPct": 2.27
+          },
+          "fold3": {
+            "actualMaxDdPct": 1.74,
+            "fixed060PctRiskMaxDdPct": 1.79
+          },
+          "fold4": {
+            "actualMaxDdPct": 1.74,
+            "fixed060PctRiskMaxDdPct": 1.8
+          }
+        }
+      },
+      "bySymbol": [
+        {
+          "symbol": "XAUUSD",
+          "trades": 136,
+          "winRatePct": 66.18,
+          "netR": 27.3,
+          "expectancyR": 0.201,
+          "profitFactor": 1.58,
+          "netPnlUsd": 1464.86,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.53,
+          "maxActualRiskPct": 0.6,
+          "troughContribUsd": -344.49
+        },
+        {
+          "symbol": "GBPUSD",
+          "trades": 2,
+          "winRatePct": 100,
+          "netR": 2.58,
+          "expectancyR": 1.29,
+          "profitFactor": 99.99,
+          "netPnlUsd": 145.86,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.57,
+          "maxActualRiskPct": 0.6,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "AUDJPY",
+          "trades": 1,
+          "winRatePct": 100,
+          "netR": 1.49,
+          "expectancyR": 1.49,
+          "profitFactor": 99.99,
+          "netPnlUsd": 95.82,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.6,
+          "maxActualRiskPct": 0.6,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "EURUSD",
+          "trades": 5,
+          "winRatePct": 60,
+          "netR": 1.09,
+          "expectancyR": 0.218,
+          "profitFactor": 1.52,
+          "netPnlUsd": 59.46,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.58,
+          "maxActualRiskPct": 0.58,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "USDJPY",
+          "trades": 2,
+          "winRatePct": 100,
+          "netR": 0.57,
+          "expectancyR": 0.285,
+          "profitFactor": 99.99,
+          "netPnlUsd": 34.69,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.59,
+          "maxActualRiskPct": 0.59,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "USDCHF",
+          "trades": 3,
+          "winRatePct": 66.67,
+          "netR": 0.27,
+          "expectancyR": 0.09,
+          "profitFactor": 1.25,
+          "netPnlUsd": 17.34,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.57,
+          "maxActualRiskPct": 0.58,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "AUDUSD",
+          "trades": 4,
+          "winRatePct": 75,
+          "netR": -0.3,
+          "expectancyR": -0.075,
+          "profitFactor": 0.72,
+          "netPnlUsd": -15.98,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.59,
+          "maxActualRiskPct": 0.6,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "GBPJPY",
+          "trades": 5,
+          "winRatePct": 60,
+          "netR": -0.4,
+          "expectancyR": -0.08,
+          "profitFactor": 0.81,
+          "netPnlUsd": -21.64,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.57,
+          "maxActualRiskPct": 0.59,
+          "troughContribUsd": 0
+        },
+        {
+          "symbol": "EURJPY",
+          "trades": 4,
+          "winRatePct": 50,
+          "netR": -0.43,
+          "expectancyR": -0.108,
+          "profitFactor": 0.8,
+          "netPnlUsd": -23.61,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.57,
+          "maxActualRiskPct": 0.59,
+          "troughContribUsd": -60.1
+        },
+        {
+          "symbol": "NZDUSD",
+          "trades": 2,
+          "winRatePct": 0,
+          "netR": -2.18,
+          "expectancyR": -1.09,
+          "profitFactor": 0,
+          "netPnlUsd": -134.65,
+          "forcedMinLotPct": 0,
+          "avgActualRiskPct": 0.59,
+          "maxActualRiskPct": 0.6,
+          "troughContribUsd": 0
+        }
+      ],
+      "byArchetype": {
+        "REGIME_CONFLUENCE": {
+          "trades": 164,
+          "winRatePct": 65.85,
+          "netR": 29.99,
+          "expectancyR": 0.183,
+          "profitFactor": 1.52,
+          "netPnlUsd": 1622.15
+        }
+      },
+      "stage2Passed": true,
+      "absoluteFloorsPassed": true,
+      "verdict": "PASS_SCREENING",
+      "passedGates": 7,
+      "totalGates": 7,
+      "maxAllowedDDPct": 4.5,
+      "gates": [
+        {
+          "name": "SECURITY_AND_RISK_INTEGRITY",
+          "passed": true,
+          "detail": "Zero AST, sandbox, contract, and Tier B risk-constitution violations"
+        },
+        {
+          "name": "MIN_OOS_TRADE_COUNT",
+          "passed": true,
+          "detail": "OOS sample sufficient (164 >= 60 trades, minFold=21 >= 10)"
+        },
+        {
+          "name": "WFA_FOLD_CONSISTENCY",
+          "passed": true,
+          "detail": "Consistent positive expectancy across 3/4 OOS folds"
+        },
+        {
+          "name": "RISK_ADJUSTED_OUTPERFORMANCE",
+          "passed": true,
+          "detail": "Outperformed baseline (Exp 0.183R vs -0.084R, PF 1.52 vs 0.82, Sharpe 1.85 vs -1.39, Sortino 3.02 vs -1.89, score delta +2.711)"
+        },
+        {
+          "name": "DRAWDOWN_DISCIPLINE",
+          "passed": true,
+          "detail": "OOS Max Drawdown within dual hybrid ceiling (chained=3.91%, worstFold=3.79% <= maxAllowedDDPct=4.5%, baseline=30.84%, Tier B cap=4.5%)"
+        },
+        {
+          "name": "STRESS_2X_FRICTION_SURVIVAL",
+          "passed": true,
+          "detail": "Survived 2.0x spread/slippage stress across OOS folds (+15.32R, PF 1.24, 0 kill-switch halts)"
+        },
+        {
+          "name": "PERTURBATION_STABILITY",
+          "passed": true,
+          "detail": "Perturbation stable (3/3 4-fold OOS scenarios positive = 100%)"
+        }
+      ],
+      "absoluteFloorChecks": [
+        {
+          "code": "ABS_OOS_NET_R_POSITIVE",
+          "passed": true,
+          "detail": "Combined OOS Net R 29.99R (requires > 0)"
+        },
+        {
+          "code": "ABS_OOS_PROFIT_FACTOR",
+          "passed": true,
+          "detail": "Combined OOS PF 1.52 (requires >= 1.15)"
+        },
+        {
+          "code": "ABS_SAMPLE_FLOOR",
+          "passed": true,
+          "detail": "Combined OOS trades=164 (>=60), minFold=21 (>=10)"
+        },
+        {
+          "code": "ABS_STRESS_2X_SURVIVAL",
+          "passed": true,
+          "detail": "STRESS_2X survived=true, netR=15.32R, PF=1.24, ksFolds=0"
+        },
+        {
+          "code": "ABS_PERTURBATION_2_OF_3",
+          "passed": true,
+          "detail": "Perturbation clean positive=3/3 (requires >= 2 with 0 kill-switch folds)"
+        },
+        {
+          "code": "ABS_DUAL_DRAWDOWN_CAP",
+          "passed": true,
+          "detail": "chainedDD=3.91%, worstFoldDD=3.79% (requires both <= 4.5%)"
+        }
+      ],
+      "failureReasons": []
+    }
+  ]
+}

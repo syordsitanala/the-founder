@@ -1,0 +1,24 @@
+# Cloud Build upload filter for `gcloud run deploy --source .`.
+# Everything .gitignore ignores stays out (secrets, generated VPS scripts,
+# runtime data mirrors, local strategy candidates). Tracked runtime files such
+# as data/evolution_registry.json and the promoted staging strategy are uploaded
+# like any other tracked file: nothing here force-includes untracked files.
+#!include:.gitignore
+.gcloudignore
+.git/
+.gitignore
+.gitattributes
+.agents/
+.claude/
+npm-debug.log
+scripts/__pycache__/
+tests/
+docs/
+README.md
+*.pdf
+*.zip
+*.log
+data/*_calibration.json
+data/*_forensics_blinded.json
+data/*_deep_dive_blinded.json
+data/*_audit_blinded.json

@@ -1,0 +1,19 @@
+[
+  {
+    "invoiceId": "INV-GT-20260101-1234",
+    "login": "10000001",
+    "clientName": "Example Investor",
+    "clientChatId": "100000001",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "netProfit": 1000,
+    "clientShare": 800,
+    "commissionUsd": 200,
+    "commissionIdr": 3250000,
+    "status": "PENDING_CONFIRMATION",
+    "usdtAddress": "T-EXAMPLE-USDT-TRC20-ADDRESS",
+    "bcaNumber": "0000-0000-00",
+    "bankName": "EXAMPLE BANK",
+    "accountHolder": "EXAMPLE ACCOUNT HOLDER",
+    "confirmedAt": "2026-01-02T00:00:00.000Z"
+  }
+]

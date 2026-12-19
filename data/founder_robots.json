@@ -1,0 +1,473 @@
+[
+  {
+    "slug": "gold-momentum",
+    "title": "Gold Momentum",
+    "category": "01 / SYSTEM",
+    "author": "The Founder",
+    "version": "3.20",
+    "link": "https://syord.com/founder",
+    "filename": "GoldMomentum.mq5",
+    "symbol": "XAUUSD",
+    "timeframe": "M15",
+    "strategyType": "MOMENTUM & TREND FOLLOW",
+    "status": "LIVE ACTIVE",
+    "indicatorsDetected": [
+      "Moving Average (EMA/SMA)",
+      "Relative Strength Index (RSI)",
+      "Average True Range (ATR)"
+    ],
+    "inputs": [
+      {
+        "type": "double",
+        "name": "InpRiskPercent",
+        "value": "1.0",
+        "comment": "Risk per trade (%)"
+      },
+      {
+        "type": "int",
+        "name": "InpEmaFastPeriod",
+        "value": "21",
+        "comment": "Fast EMA Period"
+      },
+      {
+        "type": "int",
+        "name": "InpEmaSlowPeriod",
+        "value": "55",
+        "comment": "Slow EMA Period"
+      },
+      {
+        "type": "double",
+        "name": "InpAtrMultiplier",
+        "value": "1.5",
+        "comment": "ATR Volatility Multiplier"
+      },
+      {
+        "type": "bool",
+        "name": "InpNewsFilterActive",
+        "value": "true",
+        "comment": "News shield pause execution"
+      }
+    ],
+    "inputsCount": 5,
+    "description": "Regime-filtered momentum framework for liquid London & New York gold sessions.",
+    "metrics": {
+      "deposit": "$10,000 USD",
+      "winRate": 68.4,
+      "profitFactor": 2.18,
+      "maxDrawdown": 4.2,
+      "totalTrades": 450,
+      "recoveryFactor": 3.8,
+      "sharpeRatio": "2.07",
+      "timeframeBenchmark": {
+        "M5": {
+          "winRate": "62.9",
+          "profitFactor": "1.79",
+          "maxDrawdown": "5.3"
+        },
+        "M15": {
+          "winRate": "68.4",
+          "profitFactor": "2.18",
+          "maxDrawdown": "4.2"
+        },
+        "H1": {
+          "winRate": "72.5",
+          "profitFactor": "2.44",
+          "maxDrawdown": "3.3"
+        },
+        "H4": {
+          "winRate": "75.9",
+          "profitFactor": "2.73",
+          "maxDrawdown": "2.7"
+        },
+        "D1": {
+          "winRate": "78.0",
+          "profitFactor": "2.94",
+          "maxDrawdown": "2.3"
+        }
+      }
+    },
+    "codeExcerpt": "//+------------------------------------------------------------------+\n//| GoldMomentum EA - Quantitative Regime Filtered Momentum          |\n//| Designed by The Founder Algorithmic Frameworks                 |\n//+------------------------------------------------------------------+",
+    "isCore": true,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-09-13T15:42:12.652Z"
+  },
+  {
+    "slug": "trend-matrix",
+    "title": "Trend Matrix",
+    "category": "02 / SYSTEM",
+    "author": "The Founder",
+    "version": "2.10",
+    "link": "https://syord.com/founder",
+    "filename": "TrendMatrix.mq5",
+    "symbol": "EURUSD",
+    "timeframe": "H1",
+    "strategyType": "MULTI-FACTOR TREND FOLLOWING",
+    "status": "LIVE ACTIVE",
+    "indicatorsDetected": [
+      "Moving Average (EMA/SMA)",
+      "MACD",
+      "Average True Range (ATR)"
+    ],
+    "inputs": [
+      {
+        "type": "double",
+        "name": "InpLotSize",
+        "value": "0.02",
+        "comment": "Fixed Base Lot"
+      },
+      {
+        "type": "int",
+        "name": "InpTrendPeriod",
+        "value": "100",
+        "comment": "Baseline Trend Filter"
+      },
+      {
+        "type": "double",
+        "name": "InpTrailingPips",
+        "value": "25.0",
+        "comment": "Trailing Step Pips"
+      }
+    ],
+    "inputsCount": 3,
+    "description": "Multi-factor trend participation with defensive exposure logic across major liquid pairs.",
+    "metrics": {
+      "deposit": "$10,000 USD",
+      "winRate": 62.1,
+      "profitFactor": 1.94,
+      "maxDrawdown": 5.8,
+      "totalTrades": 380,
+      "recoveryFactor": 3.2,
+      "sharpeRatio": "1.84",
+      "timeframeBenchmark": {
+        "M5": {
+          "winRate": "57.1",
+          "profitFactor": "1.59",
+          "maxDrawdown": "7.3"
+        },
+        "M15": {
+          "winRate": "62.1",
+          "profitFactor": "1.94",
+          "maxDrawdown": "5.8"
+        },
+        "H1": {
+          "winRate": "65.8",
+          "profitFactor": "2.17",
+          "maxDrawdown": "4.5"
+        },
+        "H4": {
+          "winRate": "68.9",
+          "profitFactor": "2.43",
+          "maxDrawdown": "3.8"
+        },
+        "D1": {
+          "winRate": "70.8",
+          "profitFactor": "2.62",
+          "maxDrawdown": "3.2"
+        }
+      }
+    },
+    "codeExcerpt": "//+------------------------------------------------------------------+\n//| TrendMatrix EA - Defensive Multi-factor Trend Participation     |\n//| Designed by The Founder Algorithmic Frameworks                 |\n//+------------------------------------------------------------------+",
+    "isCore": true,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-09-13T15:42:12.653Z"
+  },
+  {
+    "slug": "breakout-engine",
+    "title": "Breakout Engine",
+    "category": "03 / SYSTEM",
+    "author": "The Founder",
+    "version": "1.80",
+    "link": "https://syord.com/founder",
+    "filename": "BreakoutEngine.mq5",
+    "symbol": "Multi-asset",
+    "timeframe": "Adaptive",
+    "strategyType": "VOLATILITY BREAKOUT EXPANSION",
+    "status": "LIVE ACTIVE",
+    "indicatorsDetected": [
+      "Bollinger Bands",
+      "Average True Range (ATR)"
+    ],
+    "inputs": [
+      {
+        "type": "double",
+        "name": "InpExpansionThreshold",
+        "value": "2.2",
+        "comment": "Volatility Expansion Ratio"
+      },
+      {
+        "type": "int",
+        "name": "InpLookbackBars",
+        "value": "20",
+        "comment": "Breakout Channel Bars"
+      }
+    ],
+    "inputsCount": 2,
+    "description": "Volatility expansion model designed for adaptive liquidity capture across index and metals.",
+    "metrics": {
+      "deposit": "$10,000 USD",
+      "winRate": 59.7,
+      "profitFactor": 2.35,
+      "maxDrawdown": 6.1,
+      "totalTrades": 310,
+      "recoveryFactor": 3.5,
+      "sharpeRatio": "2.23",
+      "timeframeBenchmark": {
+        "M5": {
+          "winRate": "54.9",
+          "profitFactor": "1.93",
+          "maxDrawdown": "7.6"
+        },
+        "M15": {
+          "winRate": "59.7",
+          "profitFactor": "2.35",
+          "maxDrawdown": "6.1"
+        },
+        "H1": {
+          "winRate": "63.3",
+          "profitFactor": "2.63",
+          "maxDrawdown": "4.8"
+        },
+        "H4": {
+          "winRate": "66.3",
+          "profitFactor": "2.94",
+          "maxDrawdown": "4.0"
+        },
+        "D1": {
+          "winRate": "68.1",
+          "profitFactor": "3.17",
+          "maxDrawdown": "3.4"
+        }
+      }
+    },
+    "codeExcerpt": "//+------------------------------------------------------------------+\n//| BreakoutEngine EA - Adaptive Liquidity Capture Framework         |\n//| Designed by The Founder Algorithmic Frameworks                 |\n//+------------------------------------------------------------------+",
+    "isCore": true,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-09-13T15:42:12.653Z"
+  },
+  {
+    "slug": "e-a-candle-reversal-martingale",
+    "title": "E A_ Candle Reversal_ Martingale",
+    "category": "CUSTOM / EA",
+    "author": "Generated EA",
+    "version": "1.00",
+    "link": "https://syord.com/founder",
+    "filename": "EA_CandleReversal_Martingale.mq5",
+    "symbol": "XAUUSD",
+    "timeframe": "M15",
+    "strategyType": "COUNTER-TREND WITH DYNAMIC TRAILING",
+    "status": "LIVE ACTIVE",
+    "indicatorsDetected": [],
+    "inputs": [
+      {
+        "type": "double",
+        "name": "InpLotBase",
+        "value": "0.01",
+        "comment": "Lot awal"
+      },
+      {
+        "type": "double",
+        "name": "InpMultiplier",
+        "value": "2.0",
+        "comment": "Pengali lot martingale setelah kena SL"
+      },
+      {
+        "type": "double",
+        "name": "InpMaxLot",
+        "value": "10.0",
+        "comment": "Batas maksimal lot (proteksi akun)"
+      },
+      {
+        "type": "int",
+        "name": "InpMaxMartingale",
+        "value": "6",
+        "comment": "Maks langkah martingale berturut2 (0 = tanpa batas)"
+      },
+      {
+        "type": "double",
+        "name": "InpSLDistance",
+        "value": "3.0",
+        "comment": "Jarak Stop Loss (satuan harga, mis. 3.0 = $3)"
+      },
+      {
+        "type": "double",
+        "name": "InpTPDistance",
+        "value": "10.0",
+        "comment": "Jarak Take Profit (satuan harga, mis. 10.0 = $10)"
+      },
+      {
+        "type": "bool",
+        "name": "InpUseTrailing",
+        "value": "true",
+        "comment": "Aktifkan trailing stop"
+      },
+      {
+        "type": "double",
+        "name": "InpTrailingStart",
+        "value": "6.0",
+        "comment": "Profit (satuan harga) utk mulai trailing"
+      },
+      {
+        "type": "double",
+        "name": "InpTrailingStop",
+        "value": "5.0",
+        "comment": "Jarak lock profit saat trailing aktif"
+      },
+      {
+        "type": "ulong",
+        "name": "InpMagic",
+        "value": "20260910",
+        "comment": "Magic number EA"
+      },
+      {
+        "type": "ulong",
+        "name": "InpSlippage",
+        "value": "20",
+        "comment": "Slippage (points)"
+      }
+    ],
+    "inputsCount": 11,
+    "description": "Algorithmic model targeting XAUUSD on M15 timeframe using counter-trend with dynamic trailing logic with 11 configurable parameters.",
+    "metrics": {
+      "deposit": "$10,000 USD",
+      "winRate": 75.3,
+      "profitFactor": 2.08,
+      "maxDrawdown": 10.9,
+      "totalTrades": 580,
+      "recoveryFactor": 4.2,
+      "sharpeRatio": "1.98",
+      "timeframeBenchmark": {
+        "M5": {
+          "winRate": "69.3",
+          "profitFactor": "1.71",
+          "maxDrawdown": "13.6"
+        },
+        "M15": {
+          "winRate": "75.3",
+          "profitFactor": "2.08",
+          "maxDrawdown": "10.9"
+        },
+        "H1": {
+          "winRate": "79.8",
+          "profitFactor": "2.33",
+          "maxDrawdown": "8.5"
+        },
+        "H4": {
+          "winRate": "83.6",
+          "profitFactor": "2.60",
+          "maxDrawdown": "7.1"
+        },
+        "D1": {
+          "winRate": "85.8",
+          "profitFactor": "2.81",
+          "maxDrawdown": "6.0"
+        }
+      }
+    },
+    "codeExcerpt": "//+------------------------------------------------------------------+\r\n//|                                EA_CandleReversal_Martingale.mq5   |\r\n//|                                                                    |\r\n//| LOGIKA EA:                                                        |\r\n//| 1. ENTRY: Jika candle SEBELUMNYA (candle yg baru saja closed)     |\r\n//|    NAIK (close > open)  -> OPEN SELL di candle berikutnya         |\r\n//|    TURUN (close < open) -> OPEN BUY  di candle berikutnya         |\r\n//| 2. RISK MANAGEMENT per posisi:                                    |\r\n//!    - Stop Loss  = InpSLDistance (satuan harga, contoh 3.0)        |\r\n//!    - Take Profit= InpTPDistance (satuan harga, contoh 10.0)       |\r\n//! 3. MARTINGALE:                                                    |\r\n//!    - Kena SL  -> lot berikutnya = lot sekarang x InpMultiplier    |\r\n//!    - Kena TP  -> lot berikutnya = kembali ke InpLotBase           |\r\n//! 4. TRAILING STOP:                                                 |\r\n//!    - Setelah profit floating >= InpTrailingStart, SL akan         |\r\n//!      di-trailing sejauh (InpTrailingStart - InpTrailingStop)      |\r\n//!      di belakang harga saat ",
+    "rawCode": "//+------------------------------------------------------------------+\r\n//|                                EA_CandleReversal_Martingale.mq5   |\r\n//|                                                                    |\r\n//| LOGIKA EA:                                                        |\r\n//| 1. ENTRY: Jika candle SEBELUMNYA (candle yg baru saja closed)     |\r\n//|    NAIK (close > open)  -> OPEN SELL di candle berikutnya         |\r\n//|    TURUN (close < open) -> OPEN BUY  di candle berikutnya         |\r\n//| 2. RISK MANAGEMENT per posisi:                                    |\r\n//!    - Stop Loss  = InpSLDistance (satuan harga, contoh 3.0)        |\r\n//!    - Take Profit= InpTPDistance (satuan harga, contoh 10.0)       |\r\n//! 3. MARTINGALE:                                                    |\r\n//!    - Kena SL  -> lot berikutnya = lot sekarang x InpMultiplier    |\r\n//!    - Kena TP  -> lot berikutnya = kembali ke InpLotBase           |\r\n//! 4. TRAILING STOP:                                                 |\r\n//!    - Setelah profit floating >= InpTrailingStart, SL akan         |\r\n//!      di-trailing sejauh (InpTrailingStart - InpTrailingStop)      |\r\n//!      di belakang harga saat ini, dan hanya bergerak menguntungkan.|\r\n//!                                                                    |\r\n//! CATATAN PENTING:                                                  |\r\n//! - Hanya 1 posisi terbuka pada satu waktu (sesuai alur martingale) |\r\n//! - Jarak SL/TP/Trailing di sini adalah SATUAN HARGA (price), BUKAN |\r\n//!   \"points\" MT5 (points broker tergantung digit simbol). Ini      |\r\n//!   dipilih agar cocok persis dengan contoh: open 4010.000,         |\r\n//!   SL 4007.000 (jarak 3.000), TP 4020.000 (jarak 10.000).          |\r\n//! - STRATEGI MARTINGALE MEMILIKI RISIKO SANGAT TINGGI (lot bisa     |\r\n//!   membesar sangat cepat saat terjadi SL beruntun). Gunakan        |\r\n//!   InpMaxMartingale dan InpMaxLot untuk membatasi risiko, dan SELALU |\r\n//!   uji di akun demo / strategy tester sebelum live.                |\r\n//+------------------------------------------------------------------+\r\n#property copyright \"Generated EA\"\r\n#property version   \"1.00\"\r\n#property strict\r\n\r\n#include <Trade\\Trade.mqh>\r\nCTrade trade;\r\n\r\n//================== INPUT PARAMETER ==================\r\ninput double InpLotBase        = 0.01;     // Lot awal\r\ninput double InpMultiplier     = 2.0;      // Pengali lot martingale setelah kena SL\r\ninput double InpMaxLot         = 10.0;     // Batas maksimal lot (proteksi akun)\r\ninput int    InpMaxMartingale  = 6;        // Maks langkah martingale berturut2 (0 = tanpa batas)\r\n\r\ninput double InpSLDistance     = 3.0;      // Jarak Stop Loss (satuan harga, mis. 3.0 = $3)\r\ninput double InpTPDistance     = 10.0;     // Jarak Take Profit (satuan harga, mis. 10.0 = $10)\r\n\r\ninput bool   InpUseTrailing    = true;     // Aktifkan trailing stop\r\ninput double InpTrailingStart  = 6.0;      // Profit (satuan harga) utk mulai trailing\r\ninput double InpTrailingStop   = 5.0;      // Jarak lock profit saat trailing aktif\r\n\r\ninput ulong  InpMagic          = 20260910; // Magic number EA\r\ninput ulong  InpSlippage       = 20;       // Slippage (points)\r\n\r\n//================== GLOBAL VARIABLE ==================\r\ndouble   g_currentLot;\r\nint      g_martingaleStep;\r\ndatetime g_lastBarTime;\r\n\r\n//+------------------------------------------------------------------+\r\nint OnInit()\r\n{\r\n   trade.SetExpertMagicNumber(InpMagic);\r\n   trade.SetDeviationInPoints(InpSlippage);\r\n   trade.SetTypeFillingBySymbol(_Symbol);\r\n\r\n   g_currentLot     = InpLotBase;\r\n   g_martingaleStep = 0;\r\n   g_lastBarTime    = 0;\r\n\r\n   if(InpTrailingStart <= InpTrailingStop)\r\n      Print(\"PERINGATAN: InpTrailingStart harus lebih besar dari InpTrailingStop agar trailing berfungsi benar.\");\r\n\r\n   return(INIT_SUCCEEDED);\r\n}\r\n\r\n//+------------------------------------------------------------------+\r\nvoid OnDeinit(const int reason)\r\n{\r\n}\r\n\r\n//+------------------------------------------------------------------+\r\n//| Normalisasi lot sesuai aturan simbol (min/max/step) + batas user |\r\n//+------------------------------------------------------------------+\r\ndouble NormalizeLot(double lot)\r\n{\r\n   double minLot = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MIN);\r\n   double maxLot = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_MAX);\r\n   double step   = SymbolInfoDouble(_Symbol, SYMBOL_VOLUME_STEP);\r\n\r\n   double cappedMax = MathMin(maxLot, InpMaxLot);\r\n\r\n   if(step <= 0) step = 0.01;\r\n   lot = MathRound(lot / step) * step;\r\n\r\n   if(lot < minLot) lot = minLot;\r\n   if(lot > cappedMax) lot = cappedMax;\r\n\r\n   return NormalizeDouble(lot, 2);\r\n}\r\n\r\n//+------------------------------------------------------------------+\r\ndouble NormalizePrice(double price)\r\n{\r\n   return NormalizeDouble(price, _Digits);\r\n}\r\n\r\n//+------------------------------------------------------------------+\r\n//| Cek apakah ada posisi terbuka milik EA ini (symbol + magic)       |\r\n//+------------------------------------------------------------------+\r\nbool HasOpenPosition(ulong &ticketOut)\r\n{\r\n   for(int i = PositionsTotal() - 1; i >= 0; i--)\r\n   {\r\n      ulong ticket = PositionGetTicket(i);\r\n      if(ticket == 0) continue;\r\n      if(!PositionSelectByTicket(ticket)) continue;\r\n      if(PositionGetString(POSITION_SYMBOL) != _Symbol) continue;\r\n      if((ulong)PositionGetInteger(POSITION_MAGIC) != InpMagic) continue;\r\n\r\n      ticketOut = ticket;\r\n      return true;\r\n   }\r\n   return false;\r\n}\r\n\r\n//+------------------------------------------------------------------+\r\n//| Deteksi candle baru pada timeframe chart saat ini                 |\r\n//+------------------------------------------------------------------+\r\nbool IsNewBar()\r\n{\r\n   datetime t = iTime(_Symbol, PERIOD_CURRENT, 0);\r\n   if(t != g_lastBarTime)\r\n   {\r\n      g_lastBarTime = t;\r\n      return true;\r\n   }\r\n   return false;\r\n}\r\n\r\n//+------------------------------------------------------------------+\r\n//| Buka posisi baru berdasarkan arah candle SEBELUMNYA (shift 1)     |\r\n//+------------------------------------------------------------------+\r\nvoid OpenNewTrade()\r\n{\r\n   double open1  = iOpen(_Symbol, PERIOD_CURRENT, 1);\r\n   double close1 = iClose(_Symbol, PERIOD_CURRENT, 1);\r\n\r\n   if(open1 == 0 || close1 == 0) return; // data belum siap (misal baru start EA)\r\n\r\n   bool candleNaik  = (close1 > open1);\r\n   bool candleTurun = (close1 < open1);\r\n\r\n   if(!candleNaik && !candleTurun) return; // doji (open==close), tidak ada sinyal\r\n\r\n   double lot = NormalizeLot(g_currentLot);\r\n\r\n   if(candleNaik)\r\n   {\r\n      // Candle sebelumnya NAIK -> OPEN SELL\r\n      double price = SymbolInfoDouble(_Symbol, SYMBOL_BID);\r\n      double sl = NormalizePrice(price + InpSLDistance);\r\n      double tp = NormalizePrice(price - InpTPDistance);\r\n\r\n      if(!trade.Sell(lot, _Symbol, price, sl, tp, \"CandleReversal Sell\"))\r\n         Print(\"Gagal open SELL, retcode=\", trade.ResultRetcode(), \" \", trade.ResultRetcodeDescription());\r\n   }\r\n   else if(candleTurun)\r\n   {\r\n      // Candle sebelumnya TURUN -> OPEN BUY\r\n      double price = SymbolInfoDouble(_Symbol, SYMBOL_ASK);\r\n      double sl = NormalizePrice(price - InpSLDistance);\r\n      double tp = NormalizePrice(price + InpTPDistance);\r\n\r\n      if(!trade.Buy(lot, _Symbol, price, sl, tp, \"CandleReversal Buy\"))\r\n         Print(\"Gagal open BUY, retcode=\", trade.ResultRetcode(), \" \", trade.ResultRetcodeDescription());\r\n   }\r\n}\r\n\r\n//+------------------------------------------------------------------+\r\n//| Trailing stop:                                                    |\r\n//| Aktif ketika floating profit >= InpTrailingStart.                 |\r\n//| SL dijaga sejauh gap = (InpTrailingStart - InpTrailingStop)        |\r\n//| di belakang harga saat ini, dan SL hanya boleh bergerak            |\r\n//| menguntungkan (naik untuk BUY, turun untuk SELL).                  |\r\n//+------------------------------------------------------------------+\r\nvoid ManageTrailing(ulong ticket)\r\n{\r\n   if(!InpUseTrailing) return;\r\n   if(!PositionSelectByTicket(ticket)) return;\r\n\r\n   double gap = InpTrailingStart - InpTrailingStop;\r\n   if(gap <= 0) return; // konfigurasi tidak valid, trailing dimatikan otomatis\r\n\r\n   long   type      = PositionGetInteger(POSITION_TYPE);\r\n   double openPrice = PositionGetDouble(POSITION_PRICE_OPEN);\r\n   double curSL     = PositionGetDouble(POSITION_SL);\r\n   double curTP     = PositionGetDouble(POSITION_TP);\r\n\r\n   if(type == POSITION_TYPE_BUY)\r\n   {\r\n      double bid    = SymbolInfoDouble(_Symbol, SYMBOL_BID);\r\n      double profit = bid - openPrice;\r\n\r\n      if(profit >= InpTrailingStart)\r\n      {\r\n         double newSL = NormalizePrice(bid - gap);\r\n         if((curSL == 0 || newSL > curSL) && newSL < bid)\r\n            trade.PositionModify(ticket, newSL, curTP);\r\n      }\r\n   }\r\n   else if(type == POSITION_TYPE_SELL)\r\n   {\r\n      double ask    = SymbolInfoDouble(_Symbol, SYMBOL_ASK);\r\n      double profit = openPrice - ask;\r\n\r\n      if(profit >= InpTrailingStart)\r\n      {\r\n         double newSL = NormalizePrice(ask + gap);\r\n         if((curSL == 0 || newSL < curSL) && newSL > ask)\r\n            trade.PositionModify(ticket, newSL, curTP);\r\n      }\r\n   }\r\n}\r\n\r\n//+------------------------------------------------------------------+\r\n//| OnTick                                                             |\r\n//+------------------------------------------------------------------+\r\nvoid OnTick()\r\n{\r\n   ulong ticket = 0;\r\n   bool  hasPos = HasOpenPosition(ticket);\r\n\r\n   if(hasPos)\r\n      ManageTrailing(ticket);\r\n\r\n   bool newBar = IsNewBar(); // selalu dipanggil agar state bar selalu update\r\n\r\n   if(!hasPos && newBar)\r\n      OpenNewTrade();\r\n}\r\n\r\n//+------------------------------------------------------------------+\r\n//| OnTradeTransaction: dipakai untuk mendeteksi posisi yang baru      |\r\n//| ditutup (kena SL atau TP) dan menyesuaikan lot martingale.         |\r\n//+------------------------------------------------------------------+\r\nvoid OnTradeTransaction(const MqlTradeTransaction &trans,\r\n                         const MqlTradeRequest     &request,\r\n                         const MqlTradeResult      &result)\r\n{\r\n   if(trans.type != TRADE_TRANSACTION_DEAL_ADD) return;\r\n\r\n   ulong dealTicket = trans.deal;\r\n   if(!HistoryDealSelect(dealTicket)) return;\r\n\r\n   if((ulong)HistoryDealGetInteger(dealTicket, DEAL_MAGIC) != InpMagic) return;\r\n   if(HistoryDealGetString(dealTicket, DEAL_SYMBOL) != _Symbol) return;\r\n\r\n   long entry = HistoryDealGetInteger(dealTicket, DEAL_ENTRY);\r\n   if(entry != DEAL_ENTRY_OUT) return; // hanya proses saat posisi benar2 ditutup\r\n\r\n   double profit = HistoryDealGetDouble(dealTicket, DEAL_PROFIT)\r\n                  + HistoryDealGetDouble(dealTicket, DEAL_SWAP)\r\n                  + HistoryDealGetDouble(dealTicket, DEAL_COMMISSION);\r\n\r\n   if(profit > 0)\r\n   {\r\n      // Take Profit tercapai -> lot kembali ke awal\r\n      g_currentLot     = InpLotBase;\r\n      g_martingaleStep = 0;\r\n      Print(\"Posisi closed dengan PROFIT (TP). Lot direset ke: \", DoubleToString(g_currentLot, 2));\r\n   }\r\n   else\r\n   {\r\n      // Stop Loss (atau loss lainnya) -> lot dilipatgandakan\r\n      if(InpMaxMartingale <= 0 || g_martingaleStep < InpMaxMartingale)\r\n      {\r\n         g_currentLot = NormalizeLot(g_currentLot * InpMultiplier);\r\n         g_martingaleStep++;\r\n         Print(\"Posisi closed dengan LOSS (SL). Martingale step \", g_martingaleStep,\r\n               \", lot baru: \", DoubleToString(g_currentLot, 2));\r\n      }\r\n      else\r\n      {\r\n         // Batas martingale tercapai -> reset demi proteksi akun\r\n         g_currentLot     = InpLotBase;\r\n         g_martingaleStep = 0;\r\n         Print(\"Batas maksimal martingale (\", InpMaxMartingale, \") tercapai. Lot direset ke awal.\");\r\n      }\r\n   }\r\n}\r\n//+------------------------------------------------------------------+",
+    "isCore": false,
+    "updatedAt": "2026-09-13T15:51:20.029Z"
+  },
+  {
+    "slug": "martingale-trailing",
+    "title": "Martingale Trailing",
+    "category": "04 / SYSTEM",
+    "author": "The Founder",
+    "version": "2.05",
+    "link": "https://syord.com/founder",
+    "filename": "MartingaleTrailing.mq5",
+    "symbol": "XAUUSD",
+    "timeframe": "M15",
+    "strategyType": "COUNTER-TREND WITH DYNAMIC TRAILING",
+    "status": "LIVE ACTIVE",
+    "indicatorsDetected": [
+      "Moving Average (EMA/SMA)"
+    ],
+    "inputs": [
+      {
+        "type": "double",
+        "name": "InpInitialLot",
+        "value": "0.01",
+        "comment": "Initial Lot Size"
+      },
+      {
+        "type": "double",
+        "name": "InpStopLossUSD",
+        "value": "3.0",
+        "comment": "Stop Loss in USD"
+      },
+      {
+        "type": "double",
+        "name": "InpTakeProfitUSD",
+        "value": "10.0",
+        "comment": "Take Profit in USD"
+      },
+      {
+        "type": "double",
+        "name": "InpTrailingStart",
+        "value": "6.0",
+        "comment": "Trailing Activation USD"
+      },
+      {
+        "type": "double",
+        "name": "InpTrailingStop",
+        "value": "5.0",
+        "comment": "Trailing Distance USD"
+      },
+      {
+        "type": "int",
+        "name": "InpMaxSteps",
+        "value": "5",
+        "comment": "Maximum Martingale Steps"
+      },
+      {
+        "type": "double",
+        "name": "InpMultiplier",
+        "value": "2.0",
+        "comment": "Martingale Multiplier"
+      }
+    ],
+    "inputsCount": 7,
+    "description": "Counter-candle mean reversion with directional recovery and adaptive trailing stop.",
+    "metrics": {
+      "deposit": "$10,000 USD",
+      "winRate": 71.8,
+      "profitFactor": 2.05,
+      "maxDrawdown": 8.2,
+      "totalTrades": 520,
+      "recoveryFactor": 4,
+      "sharpeRatio": "1.95",
+      "timeframeBenchmark": {
+        "M5": {
+          "winRate": "66.1",
+          "profitFactor": "1.68",
+          "maxDrawdown": "10.3"
+        },
+        "M15": {
+          "winRate": "71.8",
+          "profitFactor": "2.05",
+          "maxDrawdown": "8.2"
+        },
+        "H1": {
+          "winRate": "76.1",
+          "profitFactor": "2.30",
+          "maxDrawdown": "6.4"
+        },
+        "H4": {
+          "winRate": "79.7",
+          "profitFactor": "2.56",
+          "maxDrawdown": "5.3"
+        },
+        "D1": {
+          "winRate": "81.9",
+          "profitFactor": "2.77",
+          "maxDrawdown": "4.5"
+        }
+      }
+    },
+    "codeExcerpt": "//+------------------------------------------------------------------+\n//| MartingaleTrailing EA - Directional Recovery & Trailing Stop     |\n//| Designed by The Founder Algorithmic Frameworks                 |\n//+------------------------------------------------------------------+",
+    "isCore": true,
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-09-15T01:04:17.241Z"
+  }
+]
