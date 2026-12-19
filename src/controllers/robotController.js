@@ -47,7 +47,7 @@ export async function handleParseMq5(req, res) {
 
 /**
  * POST /api/tenants/founder/robots/upload
- * Menerima data robot terurai, menyimpannya ke katalog, dan grounding ke Timmy AI
+ * Menerima data robot terurai, menyimpannya ke katalog, dan grounding ke TheFounderAI
  */
 export async function handleUploadRobot(req, res) {
   try {
@@ -62,7 +62,7 @@ export async function handleUploadRobot(req, res) {
     const saved = await saveRobot(robotData);
     res.status(201).json({
       success: true,
-      message: `Robot "${saved.title}" berhasil dipublikasikan dan dipelajari oleh Timmy AI!`,
+      message: `Robot "${saved.title}" berhasil dipublikasikan dan dipelajari oleh TheFounderAI!`,
       data: saved
     });
   } catch (error) {

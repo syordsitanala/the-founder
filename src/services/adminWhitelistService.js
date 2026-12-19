@@ -2,7 +2,7 @@
  * ============================================================
  * adminWhitelistService.js — Multi-Channel Admin Whitelist Manager
  * ============================================================
- * Mengelola otorisasi hak akses Admin untuk ekosistem The Founder & Timmy Bot.
+ * Mengelola otorisasi hak akses Admin untuk ekosistem The Founder & TheFounderAI bot.
  * Mendukung otorisasi melalui:
  * 1. Telegram Chat ID (e.g. 1419274257)
  * 2. Nomor Telepon Telegram / WhatsApp (e.g. 6283890824280 / +628xxx)

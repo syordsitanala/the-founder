@@ -119,7 +119,7 @@ async function runTests() {
     const html = await res.text();
     if (!html.includes('Martingale Trailing v2 Pro')) throw new Error('Dynamic page missing robot title');
     if (!html.includes('MQL5 Input Variables')) throw new Error('Dynamic page missing input variables table');
-    if (!html.includes('Discuss with Timmy AI')) throw new Error('Dynamic page missing Timmy AI CTA');
+    if (!html.includes('Discuss with TheFounderAI')) throw new Error('Dynamic page missing TheFounderAI CTA');
 
     console.log(`✅ PASS: GET /founder/robots/${uploadedSlug} dynamically served rendered model inspection page!`);
   } catch (err) {

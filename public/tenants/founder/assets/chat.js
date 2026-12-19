@@ -1,6 +1,6 @@
 /**
  * ============================================================
- * Timmy AI — Unified Chat Studio Client Logic
+ * TheFounderAI — Unified Chat Studio Client Logic
  * Canonical Mount: /founder/chat
  * ============================================================
  */
@@ -349,7 +349,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (count === 0) {
           brainItemsList.innerHTML = `
             <div class="empty-brain-state" id="empty-brain-state">
-              Belum ada dokumen brain. Unggah file untuk memberi memori cerdas kepada Timmy AI!
+              Belum ada dokumen brain. Unggah file untuk memberi memori cerdas kepada TheFounderAI!
             </div>
           `;
           return;
@@ -559,7 +559,7 @@ document.addEventListener('DOMContentLoaded', () => {
     header.className = 'model-header';
     header.innerHTML = `
       <div class="model-avatar-icon">T</div>
-      <span class="model-name">Timmy AI</span>
+      <span class="model-name">TheFounderAI</span>
     `;
 
     const contentElem = document.createElement('div');

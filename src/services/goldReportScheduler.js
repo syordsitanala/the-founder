@@ -1032,7 +1032,7 @@ async function evaluateAndDeliverMultiPair(config, t, slot, options = {}) {
     };
   }
 
-  // 5. Hanya untuk PEMENANG klaster: panggil Timmy AI untuk 5 kalimat narasi & kirim ke channel!
+  // 5. Hanya untuk PEMENANG klaster: panggil TheFounderAI untuk 5 kalimat narasi & kirim ke channel!
   const releasedSignals = [];
   const deliveryErrors = [];
 

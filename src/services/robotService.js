@@ -5,7 +5,7 @@
  * Mengurai file source code MetaTrader 5 (.mq5), mendeteksi
  * input parameter, indikator, dan aturan risiko, kemudian
  * menyimpannya ke katalog The Founder dan membumikannya
- * (grounding) ke otak Timmy AI (founder_brain).
+ * (grounding) ke otak TheFounderAI (founder_brain).
  * ============================================================
  */
 
@@ -420,7 +420,7 @@ export async function seedDefaultRobotsIfEmpty() {
 }
 
 /**
- * Menyimpan robot ke storage dan membumikannya ke Timmy AI Brain
+ * Menyimpan robot ke storage dan membumikannya ke TheFounderAI Brain
  */
 export async function saveRobot(robotData) {
   if (!robotData || !robotData.title) {
@@ -502,7 +502,7 @@ export async function saveRobot(robotData) {
     logger.warn(`⚠️ Firestore save warning: ${err.message}`);
   }
 
-  // 3. Grounding Otomatis ke Timmy AI Brain (`founder_brain`)
+  // 3. Grounding Otomatis ke TheFounderAI Brain (`founder_brain`)
   try {
     const brainKnowledgeText = `
 # SPECIFICATION & SYSTEM DESIGN: ${record.title}
@@ -542,9 +542,9 @@ This EA operates on algorithmic discipline. Position sizing and recovery calcula
       size: brainKnowledgeText.length
     });
 
-    logger.info(`🧠 Berhasil membumikan (grounding) EA "${record.title}" ke Timmy AI Brain!`);
+    logger.info(`🧠 Berhasil membumikan (grounding) EA "${record.title}" ke TheFounderAI Brain!`);
   } catch (err) {
-    logger.warn(`⚠️ Gagal grounding EA ke brain Timmy AI: ${err.message}`);
+    logger.warn(`⚠️ Gagal grounding EA ke brain TheFounderAI: ${err.message}`);
   }
 
   return record;
@@ -643,7 +643,7 @@ export async function deleteRobotBySlug(slug) {
       const snap = await db.collection('founder_brain').where('filename', '==', `${slug}.mq5`).get();
       for (const doc of snap.docs) {
         await doc.ref.delete();
-        logger.info(`🗑️ Berhasil menghapus grounding brain Timmy AI untuk ${slug}`);
+        logger.info(`🗑️ Berhasil menghapus grounding brain TheFounderAI untuk ${slug}`);
       }
     }
   } catch (err) {

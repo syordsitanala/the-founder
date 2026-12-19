@@ -38,7 +38,7 @@ function requestWithHost(pathname, host) {
 
 try {
   await expectPage('/founder', 'Market data');
-  await expectPage('/founder/chat', 'TIMMY AI');
+  await expectPage('/founder/chat', 'THEFOUNDERAI');
   await expectPage('/founder/robots', 'Robot arsenal');
   await expectPage('/founder/robots/gold-momentum', 'Gold Momentum');
   await expectPage('/founder/robots/martingale-trailing', 'Martingale Trailing');
@@ -52,7 +52,7 @@ try {
   assert.match(customDomainHome.body, /Market data/);
   const customDomainChat = await requestWithHost('/chat', 'founder.local');
   assert.equal(customDomainChat.status, 200);
-  assert.match(customDomainChat.body, /TIMMY AI/);
+  assert.match(customDomainChat.body, /THEFOUNDERAI/);
 
   // Layanan berdiri sendiri: situs menjawab di root pada host mana pun
   // (URL Cloud Run, localhost), bukan hanya di FOUNDER_DOMAINS.

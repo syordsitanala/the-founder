@@ -108,7 +108,7 @@ function renderCustomRobotHtml(robot) {
       <a data-route="/performance" href="/founder/performance">Performance</a>
       <a data-route="/research" href="/founder/research">Research</a>
       <a data-route="/about" href="/founder/about">About</a>
-      <a class="nav-cta" data-route="/chat" href="/founder/chat">Talk to Timmy AI</a>
+      <a class="nav-cta" data-route="/chat" href="/founder/chat">Talk to TheFounderAI</a>
     </div>
   </nav>
 </header>
@@ -125,7 +125,7 @@ function renderCustomRobotHtml(robot) {
       <p>${escapeHtml(robot.description || 'Systematic model parsed from MQL5 source code.')}</p>
       <div class="actions">
         <a class="button primary" data-route="/robots" href="/founder/robots">&larr; Back to Robot Arsenal</a>
-        <a class="button" data-route="/chat?prompt=Explain%20the%20${encodeURIComponent(robot.title)}%20strategy%20and%20its%20risk%20parameters" href="/founder/chat">Discuss with Timmy AI &rarr;</a>
+        <a class="button" data-route="/chat?prompt=Explain%20the%20${encodeURIComponent(robot.title)}%20strategy%20and%20its%20risk%20parameters" href="/founder/chat">Discuss with TheFounderAI &rarr;</a>
         <a class="btn-import-ea" data-route="/robots?openUpload=1" href="/founder/robots?openUpload=1">+ Import EA (.mq5)</a>
       </div>
     </div>
@@ -133,7 +133,7 @@ function renderCustomRobotHtml(robot) {
   <section class="section">
     <div class="container">
       <div class="notice">
-        System specifications shown here are parsed directly from source file <strong>${escapeHtml(robot.filename || 'EA.mq5')}</strong> (Version ${escapeHtml(robot.version || '1.00')}). Grounded into Timmy AI's knowledge base.
+        System specifications shown here are parsed directly from source file <strong>${escapeHtml(robot.filename || 'EA.mq5')}</strong> (Version ${escapeHtml(robot.version || '1.00')}). Grounded into TheFounderAI's knowledge base.
       </div>
       <div class="spec-grid">
         <div class="spec">
@@ -175,7 +175,7 @@ function renderCustomRobotHtml(robot) {
             <div class="eyebrow">Parameters / Source Code Declaration</div>
             <h2>MQL5 Input Variables.</h2>
           </div>
-          <p class="section-intro">Parameters parsed from ${escapeHtml(robot.filename || 'source')}. Read and referenced by Timmy AI when answering strategy inquiries.</p>
+          <p class="section-intro">Parameters parsed from ${escapeHtml(robot.filename || 'source')}. Read and referenced by TheFounderAI when answering strategy inquiries.</p>
         </div>
         <div class="ea-inputs-preview" style="max-height: 380px; border: 1px solid var(--line);">
           <table class="ea-inputs-table">

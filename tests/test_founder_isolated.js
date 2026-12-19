@@ -21,7 +21,7 @@ async function runTests() {
   try {
     const resFounder = await axios.get(`${BASE_URL}/founder/chat`);
     if (resFounder.status === 200 && resFounder.data.includes("What's the vibe, The Founder?")) {
-      console.log('✅ [1/5] GET /founder/chat berhasil menyajikan UI Timmy AI / The Founder (Status: 200).');
+      console.log('✅ [1/5] GET /founder/chat berhasil menyajikan UI TheFounderAI / The Founder (Status: 200).');
       passed++;
     } else {
       console.error('❌ [1/5] GET /founder/chat tidak memuat konten yang diharapkan.');

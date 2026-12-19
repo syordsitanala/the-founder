@@ -334,7 +334,7 @@ export async function runTechnicalAnalysis(options = {}) {
  * @returns {Promise<Object>}
  */
 /**
- * Menghasilkan narasi kesimpulan 5 kalimat Timmy AI (resep tertutup) untuk satu setup sinyal.
+ * Menghasilkan narasi kesimpulan 5 kalimat TheFounderAI (resep tertutup) untuk satu setup sinyal.
  * Dipisahkan agar penjadwal multi-pair bisa memilih pemenang klaster lebih dulu,
  * lalu HANYA memanggil AI untuk setup yang benar-benar disiarkan ke channel.
  */

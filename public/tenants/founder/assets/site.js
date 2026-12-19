@@ -433,7 +433,7 @@ function initEaUploader() {
     publishBtn.addEventListener('click', async () => {
       if (!currentParsedEa) return;
       publishBtn.disabled = true;
-      publishBtn.textContent = 'Menyimpan ke Firestore & Timmy AI...';
+      publishBtn.textContent = 'Menyimpan ke Firestore & TheFounderAI...';
 
       try {
         const res = await fetch('/api/tenants/founder/robots/upload', {
@@ -445,7 +445,7 @@ function initEaUploader() {
         const result = await res.json();
         if (!result.success) throw new Error(result.error || 'Gagal menyimpan robot');
 
-        showAlert(`✓ "${result.data.title}" berhasil disimpan di Firestore dan dipelajari oleh Timmy AI!`, 'success');
+        showAlert(`✓ "${result.data.title}" berhasil disimpan di Firestore dan dipelajari oleh TheFounderAI!`, 'success');
         publishBtn.textContent = 'Tersimpan ✓';
 
         window.currentRobotsCache[result.data.slug] = result.data;
@@ -456,7 +456,7 @@ function initEaUploader() {
       } catch (err) {
         showAlert(`Error: ${err.message}`, 'error');
         publishBtn.disabled = false;
-        publishBtn.textContent = 'Publish ke Firestore & Sync Timmy AI';
+        publishBtn.textContent = 'Publish ke Firestore & Sync TheFounderAI';
       }
     });
   }
@@ -508,7 +508,7 @@ function initEaUploader() {
         const result = await res.json();
         if (!result.success) throw new Error(result.error || 'Gagal menyimpan robot');
 
-        showAlert(`✓ "${result.data.title}" berhasil disimpan di Firestore & Timmy AI!`, 'success');
+        showAlert(`✓ "${result.data.title}" berhasil disimpan di Firestore & TheFounderAI!`, 'success');
         if (submitBtn) submitBtn.textContent = 'Tersimpan ✓';
 
         window.currentRobotsCache[result.data.slug] = result.data;
@@ -518,7 +518,7 @@ function initEaUploader() {
           closeModal();
           if (submitBtn) {
             submitBtn.disabled = false;
-            submitBtn.textContent = 'Simpan ke Firestore & Sync Timmy AI';
+            submitBtn.textContent = 'Simpan ke Firestore & Sync TheFounderAI';
           }
           loadRobotsCatalog();
         }, 1100);
@@ -526,7 +526,7 @@ function initEaUploader() {
         showAlert(`Error: ${err.message}`, 'error');
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Simpan ke Firestore & Sync Timmy AI';
+          submitBtn.textContent = 'Simpan ke Firestore & Sync TheFounderAI';
         }
       }
     });
@@ -739,7 +739,7 @@ function initTimmyEaAnimation() {
     'CIRCUIT ARMED // 5-step capital preservation with bar-open execution.',
     'MARTINGALE ENGINE // Counter-trend dynamic trailing with adaptive lot multiplier.',
     'MQL5 COMPILER ONLINE // Upload your .mq5 source code for instant audit.',
-    'TIMMY AI READY // Click to discuss quantitative strategies and risk parameters.'
+    'THEFOUNDERAI READY // Click to discuss quantitative strategies and risk parameters.'
   ];
 
   let phraseIdx = 0;
@@ -1586,7 +1586,7 @@ function initMt5Terminal() {
       if (eqLegDd) eqLegDd.innerHTML = `<span class="dot red"></span> Max Drawdown ($${fmtMt5(rep.maxBalanceDrawdown || 0)})`;
       if (eqLegTr) eqLegTr.innerHTML = `<span class="dot white"></span> ${fmtInt(eqTrades)} Closed Trades`;
 
-      // Timmy AI Assessment Box
+      // TheFounderAI Assessment Box
       const timmyTextEl = document.getElementById('timmy-audit-text');
       const verdictTitle = document.getElementById('audit-verdict-title');
       if (timmyTextEl) {
